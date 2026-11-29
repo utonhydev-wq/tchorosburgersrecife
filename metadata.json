@@ -1,0 +1,6 @@
+{
+  "name": "Tchoro's Burger",
+  "description": "A 1ª Hamburgueria na Brasa de Cajueiro Seco. Confira nossas 4 unidades, horários em tempo real e cardápio completo para retirada no balcão.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

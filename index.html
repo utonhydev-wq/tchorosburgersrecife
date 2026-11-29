@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="pt-BR" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tchoro’s Burger — A 1ª Hamburgueria na Brasa de Cajueiro Seco</title>
+    <meta
+      name="description"
+      content="Olá! Bem-vindo(a) ao Tchoro’s Burger! Aqui é pediu, pagou e levou! Confira nossas 4 unidades em Cajueiro Seco e Nova Divinéia, horários em tempo real e cardápio completo."
+    />
+    <meta name="theme-color" content="#0f0f0f" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
+    />
+
+    <!-- Open Graph / WhatsApp / Instagram -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Tchoro’s Burger" />
+    <meta
+      property="og:title"
+      content="Tchoro’s Burger 🔥 A 1ª Hamburgueria na Brasa de Cajueiro Seco"
+    />
+    <meta
+      property="og:description"
+      content="Pediu, pagou e levou! Veja a localização das nossas 4 unidades, confira se estamos abertos agora e explore o cardápio na brasa. 🧡🔥"
+    />
+    <meta
+      property="og:image"
+      content="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
+    />
+    <meta property="og:image:alt" content="Logo Tchoro’s Burger" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Tchoro’s Burger 🔥 A 1ª Hamburgueria na Brasa de Cajueiro Seco"
+    />
+    <meta
+      name="twitter:description"
+      content="Pediu, pagou e levou! Localização das 4 unidades, status em tempo real e cardápio completo para retirada no local."
+    />
+    <meta
+      name="twitter:image"
+      content="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
+    />
+
+    <!-- Google Fonts: Outfit (Display) + Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              charcoal: {
+                950: '#0f0f0f',
+                900: '#18181b',
+                850: '#1f1f24',
+                800: '#27272a',
+              },
+              ember: {
+                400: '#ff8a33',
+                500: '#FF6B00',
+                600: '#e05500',
+                red: '#dc2626',
+                gold: '#f59e0b',
+              },
+            },
+            fontFamily: {
+              display: ['"Outfit"', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        background-color: #0f0f0f;
+        color: #f4f4f5;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+      }
+
+      /* Subtle charcoal-grill ambient glow at the top */
+      .ember-backdrop {
+        background-image:
+          radial-gradient(
+            ellipse 85% 420px at 50% -110px,
+            rgba(255, 107, 0, 0.2),
+            rgba(220, 38, 38, 0.06) 50%,
+            transparent 80%
+          ),
+          radial-gradient(
+            circle at 50% 100%,
+            rgba(245, 158, 11, 0.05),
+            transparent 55%
+          );
+      }
+
+      /* Smooth entrance animations (compositor-only: transform & opacity) */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes tabFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes statusPulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.75;
+        }
+        70% {
+          transform: scale(2.1);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(2.1);
+          opacity: 0;
+        }
+      }
+
+      .animate-fade-up {
+        animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .delay-1 {
+        animation-delay: 70ms;
+      }
+
+      .delay-2 {
+        animation-delay: 140ms;
+      }
+
+      .delay-3 {
+        animation-delay: 210ms;
+      }
+
+      .delay-4 {
+        animation-delay: 280ms;
+      }
+
+      .menu-panel-enter {
+        animation: tabFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .pulse-ring {
+        animation: statusPulse 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      }
+
+      /* Hide scrollbar for mobile horizontal tab bar */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Optical compensation and clean headline balance */
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* iOS Safari & Android touch / sticky compatibility */
+      .sticky-ios {
+        position: -webkit-sticky;
+        position: sticky;
+      }
+
+      .tap-clean {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95) translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .modal-enter {
+        animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      /* Plaquinha pendurada de Aberto / Fechado */
+      @keyframes signSwing {
+        0%,
+        100% {
+          transform: rotate(-1.4deg);
+        }
+        50% {
+          transform: rotate(1.4deg);
+        }
+      }
+
+      @keyframes openGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 12px rgba(52, 211, 153, 0.35), inset 0 0 8px rgba(52, 211, 153, 0.12);
+          border-color: rgba(52, 211, 153, 0.78);
+        }
+        50% {
+          box-shadow: 0 0 20px rgba(52, 211, 153, 0.6), inset 0 0 12px rgba(52, 211, 153, 0.22);
+          border-color: rgba(110, 231, 183, 0.95);
+        }
+      }
+
+      @keyframes closedBreathe {
+        0%,
+        100% {
+          opacity: 0.86;
+          box-shadow: 0 0 8px rgba(239, 68, 68, 0.2), inset 0 0 6px rgba(239, 68, 68, 0.08);
+          border-color: rgba(239, 68, 68, 0.55);
+        }
+        50% {
+          opacity: 1;
+          box-shadow: 0 0 14px rgba(239, 68, 68, 0.36), inset 0 0 9px rgba(239, 68, 68, 0.14);
+          border-color: rgba(248, 113, 113, 0.8);
+        }
+      }
+
+      @keyframes closedDotPulse {
+        0%,
+        100% {
+          opacity: 0.55;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .sign-open-swing {
+        transform-origin: top center;
+        animation: signSwing 3.6s ease-in-out infinite;
+      }
+
+      .sign-open-glow {
+        animation: openGlow 2.4s ease-in-out infinite;
+      }
+
+      .sign-closed-breathe {
+        animation: closedBreathe 3.4s ease-in-out infinite;
+      }
+
+      .sign-closed-dot {
+        animation: closedDotPulse 3.4s ease-in-out infinite;
+      }
+
+      /* Explosão leve de emojis nas categorias */
+      @keyframes emojiBurst {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+        }
+        18% {
+          opacity: 1;
+          transform: translate3d(calc(var(--tx) * 0.35), calc(var(--ty) * 0.45), 0)
+            scale(var(--sc, 1.08)) rotate(calc(var(--rot) * 0.4));
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(var(--tx), var(--ty), 0) scale(0.75)
+            rotate(var(--rot));
+        }
+      }
+
+      @keyframes emojiPop {
+        0% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.36) rotate(-8deg);
+        }
+        75% {
+          transform: scale(0.92) rotate(4deg);
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+      }
+
+      .emoji-burst-particle {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+        z-index: 50;
+        line-height: 1;
+        will-change: transform, opacity;
+        animation: emojiBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .tab-emoji {
+        display: inline-block;
+        transform-origin: center;
+      }
+
+      .tab-emoji-pop {
+        animation: emojiPop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      /* Respect reduced motion preferences */
+      @media (prefers-reduced-motion: reduce) {
+        .animate-fade-up,
+        .menu-panel-enter,
+        .pulse-ring,
+        .modal-enter,
+        .sign-open-swing,
+        .sign-open-glow,
+        .sign-closed-breathe,
+        .sign-closed-dot,
+        .emoji-burst-particle,
+        .tab-emoji-pop {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="ember-backdrop min-h-screen selection:bg-ember-500/30 selection:text-white">
+    <div class="relative mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8">
+      <!-- Botões de Ação Rápida (Canto Superior Direito) -->
+      <div
+        class="mb-2 flex w-full items-center justify-end gap-2 sm:mb-0"
+        style="padding-right: env(safe-area-inset-right, 0px);"
+      >
+        <button
+          id="btn-share"
+          type="button"
+          aria-label="Compartilhar Bio Site"
+          title="Compartilhar"
+          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-zinc-100 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-400 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-[18px] w-[18px]"
+            aria-hidden="true"
+          >
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+            <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+          </svg>
+        </button>
+
+        <button
+          id="btn-qrcode"
+          type="button"
+          aria-label="Exibir QR Code do Bio Site"
+          title="QR Code"
+          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-ember-400 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-[18px] w-[18px]"
+            aria-hidden="true"
+          >
+            <rect width="5" height="5" x="3" y="3" rx="1"></rect>
+            <rect width="5" height="5" x="16" y="3" rx="1"></rect>
+            <rect width="5" height="5" x="3" y="16" rx="1"></rect>
+            <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+            <path d="M21 21v.01"></path>
+            <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+            <path d="M3 12h.01"></path>
+            <path d="M12 3h.01"></path>
+            <path d="M12 16v.01"></path>
+            <path d="M16 12h1"></path>
+            <path d="M21 12v.01"></path>
+            <path d="M12 21v-1"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 1. CABEÇALHO (HEADER)                                     -->
+      <!-- ========================================================= -->
+      <header class="animate-fade-up flex flex-col items-center text-center sm:-mt-3">
+        <!-- Logo Circular com borda laranja sutil, brilho e fallback elegante -->
+        <div class="relative mb-5">
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -inset-2 rounded-full bg-gradient-to-tr from-ember-red/30 via-ember-500/35 to-ember-gold/25 blur-xl"
+          ></div>
+          <div
+            class="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-ember-500/70 bg-charcoal-900 shadow-[0_0_28px_rgba(255,107,0,0.28)] sm:h-32 sm:w-32"
+          >
+            <img
+              id="brand-logo-img"
+              src="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
+              alt="Logo Tchoro’s Burger"
+              referrerpolicy="no-referrer"
+              class="h-full w-full object-cover"
+              onerror="handleLogoFallback()"
+            />
+            <!-- Fallback elegante caso a imagem falhe -->
+            <div
+              id="brand-logo-fallback"
+              class="hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-charcoal-850 via-charcoal-900 to-ember-600/35 px-2 text-center"
+            >
+              <span class="text-2xl leading-none" aria-hidden="true">🔥</span>
+              <span
+                class="mt-1 font-display text-lg font-extrabold tracking-tight text-white"
+                >TCHORO’S</span
+              >
+              <span class="text-[10px] font-semibold tracking-widest text-ember-gold"
+                >BURGER</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Nome da Marca -->
+        <h1
+          class="text-balance font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+        >
+          Tchoro’s Burger
+        </h1>
+
+        <!-- Slogan -->
+        <p
+          class="text-balance mt-2 max-w-md font-display text-base font-semibold tracking-[0.01em] text-ember-400 sm:text-lg"
+        >
+          🔥 A 1ª Hamburgueria na Brasa de Cajueiro Seco
+        </p>
+
+        <!-- Boas-vindas -->
+        <p
+          class="text-balance mt-3 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-[15px]"
+        >
+          Olá! Bem-vindo(a) ao Tchoro’s! Aqui é pediu, pagou e levou! 🧡🔥
+        </p>
+
+        <!-- Aviso em Destaque: NÃO FAZEMOS ENTREGAS -->
+        <div
+          role="note"
+          aria-label="Aviso importante sobre entregas"
+          class="mt-6 w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#2a0c0a] via-[#140a09] to-[#0f0f0f] px-5 pb-5 pt-6 text-center shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+        >
+          <div class="flex flex-col items-center">
+            <p
+              class="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FACC15]"
+            >
+              <i data-lucide="shopping-bag" class="h-3.5 w-3.5 shrink-0"></i>
+              <span>RETIRADA NO LOCAL</span>
+            </p>
+            <p
+              class="mt-2 font-display text-2xl font-black uppercase leading-none tracking-tight text-white sm:text-[32px]"
+            >
+              NÃO FAZEMOS ENTREGAS!
+            </p>
+            <p class="mt-2.5 text-sm font-medium text-[#FB923C] sm:text-base">
+              “Aqui é pediu, pagou e levou!”
+            </p>
+          </div>
+          <div
+            aria-hidden="true"
+            class="mx-auto mt-5 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent"
+          ></div>
+        </div>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- 2. GRADE DE LOJAS — LAYOUT 2x2                            -->
+      <!-- ========================================================= -->
+      <main class="mt-8 space-y-10 sm:mt-10 sm:space-y-12">
+        <section aria-labelledby="stores-heading" class="animate-fade-up delay-1">
+          <div class="mb-4 flex flex-col items-center justify-between gap-1 text-center sm:flex-row sm:text-left">
+            <h2
+              id="stores-heading"
+              class="font-display text-lg font-bold tracking-tight text-white sm:text-xl"
+            >
+              Nossas Unidades 📍
+            </h2>
+            <p class="text-xs text-zinc-400">
+              Status em tempo real · Horário de Brasília (<span
+                id="brasilia-clock"
+                class="tabular-nums font-medium text-zinc-300"
+                >--:--</span
+              >)
+            </p>
+          </div>
+
+          <!-- Grid estritamente 2x2 (2 colunas no celular e desktop) -->
+          <div id="stores-grid" class="grid grid-cols-2 gap-3 sm:gap-4">
+            <!-- LOJA 1 -->
+            <article
+              data-store-id="loja1"
+              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
+            >
+              <div>
+                <h3
+                  class="font-display text-sm font-bold leading-snug text-white sm:text-base"
+                >
+                  🍔 Loja 1 — Cajueiro Seco
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+                  Praça de Cajueiro Seco, em frente ao Leve Mais
+                </p>
+                <p class="mt-2 text-[11px] font-medium text-zinc-400 sm:text-xs">
+                  Ter a Dom · 18h às 00h
+                </p>
+              </div>
+
+              <div class="mt-4 flex flex-col items-center">
+                <a
+                  href="https://maps.app.goo.gl/fw4QEdniSHUpZb3t6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                >
+                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
+                  <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
+                </a>
+
+                <div
+                  class="store-status mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]"
+                  aria-live="polite"
+                >
+                  <span class="text-zinc-400">Verificando...</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- LOJA 2 -->
+            <article
+              data-store-id="loja2"
+              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
+            >
+              <div>
+                <h3
+                  class="font-display text-sm font-bold leading-snug text-white sm:text-base"
+                >
+                  🍔 Loja 2 — Nova Divinéia (Canal)
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+                  Rua Nova Divinéia, 227
+                </p>
+                <p class="mt-2 text-[11px] font-medium text-zinc-400 sm:text-xs">
+                  Seg e Qua a Dom · 18h às 00h
+                </p>
+              </div>
+
+              <div class="mt-4 flex flex-col items-center">
+                <a
+                  href="https://maps.app.goo.gl/rJJm7aXWDivH3CCv7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                >
+                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
+                  <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
+                </a>
+
+                <div
+                  class="store-status mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]"
+                  aria-live="polite"
+                >
+                  <span class="text-zinc-400">Verificando...</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- LOJA 3 -->
+            <article
+              data-store-id="loja3"
+              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
+            >
+              <div>
+                <h3
+                  class="font-display text-sm font-bold leading-snug text-white sm:text-base"
+                >
+                  🍔 Loja 3 — Praça de Nova Divinéia
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+                  Praça de Nova Divinéia
+                </p>
+                <p class="mt-2 text-[11px] font-medium text-zinc-400 sm:text-xs">
+                  Seg, Ter e Qui a Dom · 17h às 23h
+                </p>
+              </div>
+
+              <div class="mt-4 flex flex-col items-center">
+                <a
+                  href="https://maps.app.goo.gl/u9Bmorizg9qujyfM7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                >
+                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
+                  <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
+                </a>
+
+                <div
+                  class="store-status mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]"
+                  aria-live="polite"
+                >
+                  <span class="text-zinc-400">Verificando...</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- LOJA 4 (DESTAQUE NOVA 🔥) -->
+            <article
+              data-store-id="loja4"
+              class="group relative flex flex-col justify-between rounded-2xl border border-ember-500/50 bg-gradient-to-b from-ember-500/[0.12] via-charcoal-900 to-charcoal-900 p-3.5 shadow-[0_0_24px_rgba(255,107,0,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-400 sm:p-5"
+            >
+              <div>
+                <div class="mb-1.5 flex items-center justify-between gap-1">
+                  <span
+                    class="inline-flex items-center gap-0.5 rounded-md bg-gradient-to-r from-[#dc2626] via-[#FF6B00] to-[#f59e0b] px-2 py-0.5 font-display text-[10px] font-extrabold tracking-wider text-white shadow-[0_2px_10px_rgba(255,107,0,0.35)] sm:text-[11px]"
+                  >
+                    NOVA 🔥
+                  </span>
+                </div>
+                <h3
+                  class="font-display text-sm font-bold leading-snug text-white sm:text-base"
+                >
+                  🔥 Loja 4 — (Vila) Prazeres
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+                  Vila Prazeres
+                </p>
+                <p class="mt-2 text-[11px] font-medium text-zinc-400 sm:text-xs">
+                  Qui a Dom · 18h às 00h
+                </p>
+              </div>
+
+              <div class="mt-4 flex flex-col items-center">
+                <a
+                  href="https://maps.app.goo.gl/ULRNtcQGoqSBEphU6?g_st=ac"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-ember-500 to-ember-gold px-3 py-2 text-xs font-extrabold tracking-wide text-charcoal-950 shadow-[0_6px_20px_rgba(255,107,0,0.34)] transition-all duration-200 hover:brightness-110 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-gold sm:text-sm"
+                >
+                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
+                  <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
+                </a>
+
+                <div
+                  class="store-status mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]"
+                  aria-live="polite"
+                >
+                  <span class="text-zinc-400">Verificando...</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Divisor Sutil -->
+        <div
+          aria-hidden="true"
+          class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"
+        ></div>
+
+        <!-- ========================================================= -->
+        <!-- 4. SEÇÃO CARDÁPIO (COM ABAS POR CATEGORIA)                -->
+        <!-- ========================================================= -->
+        <section
+          id="cardapio-section"
+          aria-labelledby="menu-heading"
+          class="animate-fade-up delay-2 scroll-mt-4"
+        >
+          <div class="text-center">
+            <h2
+              id="menu-heading"
+              class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+            >
+              CARDÁPIO 🔥
+            </h2>
+            <p class="mt-1.5 text-sm text-zinc-400">
+              Pedidos e retirada diretamente no balcão
+            </p>
+          </div>
+
+          <!-- Layout Cardápio à Esquerda + Categorias Verticais Sticky no Canto Direito -->
+          <div
+            class="mt-6 flex items-start gap-2.5 sm:gap-4"
+            style="padding-right: env(safe-area-inset-right, 0px);"
+          >
+            <!-- Lista de Itens do Cardápio (Espaço Principal à Esquerda) -->
+            <div
+              id="menu-container"
+              class="min-w-0 flex-1 space-y-5 sm:space-y-6"
+              role="tabpanel"
+            ></div>
+
+            <!-- Barra Vertical de Categorias Fixa (Sticky) no Canto Direito -->
+            <div
+              role="tablist"
+              aria-label="Categorias do cardápio"
+              aria-orientation="vertical"
+              class="sticky-ios sticky top-20 flex shrink-0 flex-col items-end gap-2 self-start"
+            >
+              <button
+                type="button"
+                role="tab"
+                data-category="todos"
+                aria-selected="true"
+                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-2 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+              >
+                <span class="tab-emoji">Todos</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-category="burgers"
+                aria-selected="false"
+                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+              >
+                <span class="tab-emoji">🍔</span> Burgers
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-category="hotdog"
+                aria-selected="false"
+                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+              >
+                <span class="tab-emoji">🌭</span> Hot Dog
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-category="porcoes"
+                aria-selected="false"
+                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+              >
+                <span class="tab-emoji">🍟</span> Porções
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-category="espetinhos"
+                aria-selected="false"
+                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+              >
+                <span class="tab-emoji">🍢</span> Espetinhos
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-category="bebidas"
+                aria-selected="false"
+                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+              >
+                <span class="tab-emoji">🥤</span> Bebidas
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Divisor Sutil -->
+        <div
+          aria-hidden="true"
+          class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"
+        ></div>
+
+        <!-- ========================================================= -->
+        <!-- 5. BOTÕES DE AÇÃO (INSTAGRAM + TRABALHE CONOSCO)          -->
+        <!-- ========================================================= -->
+        <section
+          aria-label="Redes sociais e vagas"
+          class="animate-fade-up delay-3 space-y-4"
+        >
+          <!-- Botão Instagram -->
+          <a
+            href="https://www.instagram.com/tchorosburgers_recife?knvt=Z29xNW02b3Y2Zzd5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-ember-500/35 bg-gradient-to-r from-charcoal-900 via-[#22171a] to-charcoal-900 px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/70 hover:shadow-[0_10px_28px_rgba(255,107,0,0.18)] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+          >
+            <div class="flex items-center gap-3.5">
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-ember-gold via-ember-500 to-rose-600 text-white shadow-md"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-5 w-5 text-white"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </span>
+              <div class="text-left">
+                <span class="block font-display text-sm font-bold text-white sm:text-base">
+                  Siga no Instagram (@tchorosburgers_recife) 📸
+                </span>
+                <span class="block text-xs text-zinc-400">
+                  Novidades, bastidores na brasa e avisos das lojas
+                </span>
+              </div>
+            </div>
+            <i
+              data-lucide="external-link"
+              class="h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ember-400"
+            ></i>
+          </a>
+
+          <!-- INÍCIO TRABALHE CONOSCO -->
+          <div
+            class="rounded-2xl border border-white/[0.08] bg-charcoal-900 p-4 sm:p-5"
+          >
+            <a
+              href="https://wa.me/558193931111?text=Ol%C3%A1!%20Gostaria%20de%20enviar%20meu%20curr%C3%ADculo%20para%20trabalhar%20no%20Tchoro's."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-600/15 px-4 py-3.5 text-center font-display text-sm font-bold text-emerald-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-600/25 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:text-base"
+            >
+              <i
+                data-lucide="file-text"
+                class="h-4 w-4 shrink-0 text-emerald-400 sm:h-5 sm:w-5"
+              ></i>
+              <span>Trabalhe Conosco — Envie seu currículo! 📄</span>
+            </a>
+            <p class="mt-2.5 text-center text-xs leading-relaxed text-zinc-400">
+              WhatsApp exclusivo para envio de currículos (não realizamos pedidos por aqui).
+            </p>
+          </div>
+          <!-- FIM TRABALHE CONOSCO -->
+        </section>
+      </main>
+
+      <!-- ========================================================= -->
+      <!-- RODAPÉ                                                    -->
+      <!-- ========================================================= -->
+      <footer class="animate-fade-up delay-4 mt-12 border-t border-white/[0.06] pt-6 text-center">
+        <p class="font-display text-sm font-bold text-zinc-200">
+          Tchoro’s Burger 🧡🔥
+        </p>
+        <p class="mt-1 text-xs text-zinc-500">
+          Pediu, pagou e levou · Cajueiro Seco &amp; Nova Divinéia
+        </p>
+        <p class="mt-2 text-[11px] text-zinc-600">
+          &copy; <span id="footer-year"></span> Tchoro’s Burger. Todos os direitos reservados.
+        </p>
+      </footer>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- MODAL QR CODE                                               -->
+    <!-- =========================================================== -->
+    <div
+      id="qr-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qr-modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+    >
+      <div
+        id="qr-modal-card"
+        class="modal-enter relative w-full max-w-sm rounded-3xl border border-white/10 bg-charcoal-900 p-6 text-center shadow-[0_24px_64px_rgba(0,0,0,0.75)]"
+      >
+        <button
+          id="qr-modal-close-x"
+          type="button"
+          aria-label="Fechar modal"
+          class="tap-clean absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-zinc-800/80 text-zinc-300 transition-colors hover:border-ember-500/50 hover:text-white active:scale-95"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+
+        <h3
+          id="qr-modal-title"
+          class="pr-6 font-display text-xl font-extrabold tracking-tight text-white"
+        >
+          Acesse pelo QR Code 📱
+        </h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+          Aponte a câmera para abrir o Bio Site do Tchoro’s
+        </p>
+
+        <div class="mt-5 inline-flex items-center justify-center rounded-2xl bg-white p-3.5 shadow-lg">
+          <img
+            id="qr-code-img"
+            src=""
+            alt="QR Code do Bio Site Tchoro’s Burger"
+            width="240"
+            height="240"
+            class="h-52 w-52 rounded-lg object-contain sm:h-56 sm:w-56"
+          />
+        </div>
+
+        <div class="mt-6 flex items-center gap-2.5">
+          <button
+            id="qr-copy-link-btn"
+            type="button"
+            class="tap-clean inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF6B00] px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 hover:bg-ember-400 active:scale-[0.98]"
+          >
+            Copiar Link
+          </button>
+          <button
+            id="qr-modal-close-btn"
+            type="button"
+            class="tap-clean inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/10 bg-zinc-800 px-4 py-2.5 font-display text-sm font-semibold text-zinc-200 transition-colors hover:border-white/20 hover:bg-zinc-700 active:scale-[0.98]"
+          >
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- TOAST FLUTUANTE (LINK COPIADO)                              -->
+    <!-- =========================================================== -->
+    <div
+      id="copy-toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-full border border-white/15 bg-zinc-900/95 px-5 py-2.5 text-sm font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-250"
+    >
+      Link copiado! ✅
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- JAVASCRIPT PURO EMBUTIDO (HORÁRIOS BRASÍLIA + CARDÁPIO)     -->
+    <!-- =========================================================== -->
+    <script>
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. FALLBACK DA LOGO
+      --------------------------------------------------------- */
+      function handleLogoFallback() {
+        var img = document.getElementById('brand-logo-img');
+        var fallback = document.getElementById('brand-logo-fallback');
+        if (img) img.classList.add('hidden');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      }
+
+      /* ---------------------------------------------------------
+         2. LÓGICA AUTOMÁTICA DE HORÁRIOS (HORÁRIO DE BRASÍLIA)
+         Dias: 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+         Nota: closeHour = 24 representa 00h00 (até 23:59:59 do dia)
+      --------------------------------------------------------- */
+      var STORE_SCHEDULES = {
+        // Loja 1 (Cajueiro Seco): Ter a Dom, 18h00 às 00h00 (Fecha Seg)
+        loja1: {
+          days: [0, 2, 3, 4, 5, 6],
+          openMinutes: 18 * 60,
+          closeMinutes: 24 * 60,
+        },
+        // Loja 2 (Nova Divinéia - Canal): Seg e Qua a Dom, 18h00 às 00h00 (Fecha Ter)
+        loja2: {
+          days: [0, 1, 3, 4, 5, 6],
+          openMinutes: 18 * 60,
+          closeMinutes: 24 * 60,
+        },
+        // Loja 3 (Praça de Nova Divinéia): Seg, Ter e Qui a Dom, 17h00 às 23h00 (Fecha Qua)
+        loja3: {
+          days: [0, 1, 2, 4, 5, 6],
+          openMinutes: 17 * 60,
+          closeMinutes: 23 * 60,
+        },
+        // Loja 4 (Nova Unidade): Qui a Dom, 18h00 às 00h00 (Fecha Seg a Qua)
+        loja4: {
+          days: [0, 4, 5, 6],
+          openMinutes: 18 * 60,
+          closeMinutes: 24 * 60,
+        },
+      };
+
+      var WEEKDAY_MAP = {
+        Sun: 0,
+        Mon: 1,
+        Tue: 2,
+        Wed: 3,
+        Thu: 4,
+        Fri: 5,
+        Sat: 6,
+      };
+
+      function getBrasiliaTimeInfo() {
+        var now = new Date();
+        var formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Sao_Paulo',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        });
+
+        var parts = formatter.formatToParts(now);
+        var weekdayStr = 'Sun';
+        var hour = 0;
+        var minute = 0;
+
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'weekday') weekdayStr = parts[i].value;
+          if (parts[i].type === 'hour') hour = parseInt(parts[i].value, 10) % 24;
+          if (parts[i].type === 'minute') minute = parseInt(parts[i].value, 10);
+        }
+
+        return {
+          dayIndex: WEEKDAY_MAP[weekdayStr],
+          hour: hour,
+          minute: minute,
+          totalMinutes: hour * 60 + minute,
+          formattedTime:
+            String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0'),
+        };
+      }
+
+      function isStoreOpen(storeId, timeInfo) {
+        var schedule = STORE_SCHEDULES[storeId];
+        if (!schedule) return false;
+
+        var isOpenDay = schedule.days.indexOf(timeInfo.dayIndex) !== -1;
+        if (!isOpenDay) return false;
+
+        return (
+          timeInfo.totalMinutes >= schedule.openMinutes &&
+          timeInfo.totalMinutes < schedule.closeMinutes
+        );
+      }
+
+      function updateStoreStatuses() {
+        var timeInfo = getBrasiliaTimeInfo();
+
+        var clockEl = document.getElementById('brasilia-clock');
+        if (clockEl) {
+          clockEl.textContent = timeInfo.formattedTime;
+        }
+
+        var cards = document.querySelectorAll('[data-store-id]');
+        cards.forEach(function (card) {
+          var storeId = card.getAttribute('data-store-id');
+          var statusEl = card.querySelector('.store-status');
+          if (!statusEl) return;
+
+          var open = isStoreOpen(storeId, timeInfo);
+
+          if (open) {
+            statusEl.innerHTML =
+              '<div class="sign-open-swing inline-flex flex-col items-center select-none">' +
+              '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
+              '<path d="M9 10L21 2.5L33 10" stroke="rgba(110,231,183,0.45)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="21" cy="2.5" r="2" fill="#34d399"/>' +
+              '</svg>' +
+              '<div class="sign-open-glow inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/80 bg-emerald-950/60 px-3 py-1 shadow-[0_0_12px_rgba(52,211,153,0.35)] backdrop-blur-sm sm:px-3.5 sm:py-1.5">' +
+              '<span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">' +
+              '<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>' +
+              '<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>' +
+              '</span>' +
+              '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-emerald-300 sm:text-xs">ABERTO</span>' +
+              '</div>' +
+              '</div>';
+          } else {
+            statusEl.innerHTML =
+              '<div class="inline-flex flex-col items-center select-none">' +
+              '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
+              '<path d="M9 10L21 2.5L33 10" stroke="rgba(248,113,113,0.4)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="21" cy="2.5" r="2" fill="#ef4444"/>' +
+              '</svg>' +
+              '<div class="sign-closed-breathe inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/70 bg-red-950/60 px-3 py-1 shadow-[0_0_10px_rgba(239,68,68,0.25)] backdrop-blur-sm sm:px-3.5 sm:py-1.5">' +
+              '<span class="sign-closed-dot inline-flex h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.85)]" aria-hidden="true"></span>' +
+              '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-red-300 sm:text-xs">FECHADO</span>' +
+              '</div>' +
+              '</div>';
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------
+         3. DADOS COMPLETOS DO CARDÁPIO
+      --------------------------------------------------------- */
+      var MENU_DATA = [
+        {
+          id: 'burgers',
+          title: '🍔 HAMBÚRGUERES ARTESANAIS',
+          subtitle: 'Feito na churrasqueira',
+          items: [
+            {
+              name: 'Tchoros X-Burger 🍔',
+              desc: 'Pão, burger, maionese e mussarela',
+              price: 'R$ 10,00',
+            },
+            {
+              name: 'Tchoros X-Salada 🍔',
+              desc: 'Pão, burger, maionese, mussarela, alface e tomate',
+              price: 'R$ 12,50',
+            },
+            {
+              name: 'Tchoros X-Bacon 🍔',
+              desc: 'Pão, burger, maionese, mussarela, bacon, alface e tomate',
+              price: 'R$ 15,00',
+            },
+            {
+              name: 'Tchoro’s X Calabresa 🍔',
+              desc: 'Pão, maionese, hambúrguer, queijo, alface, tomate e calabresa grelhada',
+              price: 'R$ 15,00',
+            },
+            {
+              name: 'Tchoros Burger Tradicional 🍔',
+              desc: 'Pão, burger, maionese, mussarela, cheddar, bacon, cebola roxa, picles, tomate e alface',
+              price: 'R$ 17,50',
+            },
+            {
+              name: 'Tchoros Burger Croks Crispy 🍔',
+              desc: 'Pão, burger, maionese, mussarela, cheddar, bacon, picles, tomate, alface e crispy',
+              price: 'R$ 20,00',
+            },
+            {
+              name: 'Tchoros Burger Caramelizado 🍔',
+              desc: 'Pão, burger, maionese, mussarela, cheddar, bacon, picles, tomate, alface e cebola caramelizada',
+              price: 'R$ 20,00',
+            },
+            {
+              name: 'Tchoro’s Doce de Leite 🍔',
+              desc: 'Pão, burger, maionese, queijos, doce de leite e bacon',
+              price: 'R$ 20,00',
+            },
+            {
+              name: 'Tchoro’s Romeu e Julieta 🍔',
+              desc: 'Pão, maionese, hambúrguer, queijos, goiabada e cream cheese',
+              price: 'R$ 20,00',
+            },
+            {
+              name: 'Tchoro’s Especial 🍔',
+              desc: 'Carne desfiada, pão, maionese, hambúrguer, queijos e catupiry',
+              price: 'R$ 25,00',
+            },
+            {
+              name: 'Tchoros Burger Furioso 🔥',
+              desc: 'Pão, burger, linguiça apimentada, geleia de pimenta, maionese, mussarela, cheddar, bacon, cebola roxa, picles, tomate e alface',
+              price: 'R$ 25,00',
+            },
+            {
+              name: 'Tchoros Burger Duplo Cheddar 🍔',
+              desc: 'Pão, 2 burgers, maionese, mussarela, cheddar, bacon, cebola roxa, picles, tomate e alface',
+              price: 'R$ 25,00',
+            },
+            {
+              name: 'Tchoros Burger Belga 🍔',
+              desc: 'Pão, burger, maionese, mussarela, cheddar, bacon, linguiça toscana, cebola roxa, picles, tomate, alface e 2 anéis de cebola',
+              price: 'R$ 28,00',
+            },
+          ],
+        },
+        {
+          id: 'hotdog',
+          title: '🌭 MONTE SEU HOT DOG',
+          subtitle: 'Caprichado do seu jeito',
+          items: [
+            {
+              name: 'Hot Dog Completo 🌭',
+              desc: '1 pão, 1 salsicha + acompanhamentos à vontade, até onde couber no pão!',
+              price: 'R$ 10,00',
+            },
+          ],
+        },
+        {
+          id: 'porcoes',
+          title: '🍟 BATATA FRITA & PORÇÕES',
+          subtitle: 'Crocantes e quentinhas',
+          items: [
+            {
+              name: 'Batata Frita Simples 🍟',
+              desc: 'Porção crocante na medida certa',
+              sizes: [
+                { label: 'Pequena', price: 'R$ 10,00' },
+                { label: 'Grande', price: 'R$ 20,00' },
+              ],
+            },
+            {
+              name: 'Batata Frita com Cheddar e Bacon 🍟',
+              desc: 'Batata crocante coberta com cheddar cremoso e bacon',
+              sizes: [
+                { label: 'Pequena', price: 'R$ 15,00' },
+                { label: 'Grande', price: 'R$ 25,00' },
+              ],
+            },
+            {
+              name: 'Cebola Empanada 🧅',
+              desc: 'Anéis de cebola empanados e dourados',
+              sizes: [
+                { label: 'Pequena', price: 'R$ 15,00' },
+                { label: 'Grande', price: 'R$ 25,00' },
+              ],
+            },
+            {
+              name: 'Adicionais (Turbine sua batata) 🧀',
+              desc: 'Cheddar, Cream Cheese, Catupiry ou Bacon',
+              price: 'R$ 5,00',
+              priceNote: 'cada',
+            },
+            {
+              name: 'Potinho de Maionese 🥣',
+              desc: 'Maionese especial da casa',
+              price: 'R$ 2,50',
+            },
+          ],
+        },
+        {
+          id: 'espetinhos',
+          title: '🍢 ESPETINHOS',
+          subtitle: 'Todos por R$ 10,00 cada',
+          compactGrid: true,
+          items: [
+            { name: 'Carne 🍢', price: 'R$ 10,00' },
+            { name: 'Coração 🍢', price: 'R$ 10,00' },
+            { name: 'Carne de Sol com Queijo 🍢', price: 'R$ 10,00' },
+            { name: 'Carne com Bacon 🍢', price: 'R$ 10,00' },
+            { name: 'Frango 🍢', price: 'R$ 10,00' },
+            { name: 'Frango com Queijo 🍢', price: 'R$ 10,00' },
+            { name: 'Frango com Bacon 🍢', price: 'R$ 10,00' },
+            { name: 'Salsichão 🍢', price: 'R$ 10,00' },
+          ],
+        },
+        {
+          id: 'bebidas',
+          title: '🥤 BEBIDAS',
+          subtitle: 'Bem geladas para acompanhar',
+          items: [
+            { name: 'Água 💧', price: 'R$ 3,00' },
+            { name: 'Refrigerante Lata 🥫', price: 'R$ 6,00' },
+            { name: 'Guaraná Antarctica 1 Litro 🍾', price: 'R$ 10,00' },
+          ],
+        },
+      ];
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderPriceBlock(item) {
+        if (item.sizes && item.sizes.length) {
+          var sizeHtml = item.sizes
+            .map(function (s) {
+              return (
+                '<div class="flex items-baseline justify-end gap-2 whitespace-nowrap">' +
+                '<span class="text-[11px] font-medium text-zinc-400">' +
+                escapeHtml(s.label) +
+                '</span>' +
+                '<span class="tabular-nums font-display text-sm font-bold text-ember-gold sm:text-[15px]">' +
+                escapeHtml(s.price) +
+                '</span>' +
+                '</div>'
+              );
+            })
+            .join('');
+          return '<div class="shrink-0 space-y-1 text-right">' + sizeHtml + '</div>';
+        }
+
+        return (
+          '<div class="shrink-0 text-right">' +
+          '<span class="tabular-nums block whitespace-nowrap font-display text-sm font-bold text-ember-gold sm:text-base">' +
+          escapeHtml(item.price) +
+          '</span>' +
+          (item.priceNote
+            ? '<span class="block text-[11px] text-zinc-400">' +
+              escapeHtml(item.priceNote) +
+              '</span>'
+            : '') +
+          '</div>'
+        );
+      }
+
+      function renderMenu(activeCategory) {
+        var container = document.getElementById('menu-container');
+        if (!container) return;
+
+        var filtered =
+          activeCategory === 'todos'
+            ? MENU_DATA
+            : MENU_DATA.filter(function (cat) {
+                return cat.id === activeCategory;
+              });
+
+        var html = filtered
+          .map(function (category) {
+            var listClass = category.compactGrid
+              ? 'grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6'
+              : 'divide-y divide-white/[0.06]';
+
+            var totalItems = category.items.length;
+            var desktopLastRowStart =
+              totalItems % 2 === 0 ? totalItems - 2 : totalItems - 1;
+
+            var itemsHtml = category.items
+              .map(function (item, idx) {
+                var rowBorder = '';
+                if (category.compactGrid) {
+                  var isLastMobile = idx === totalItems - 1;
+                  var isLastRowDesktop = idx >= desktopLastRowStart;
+                  if (!isLastMobile && !isLastRowDesktop) {
+                    rowBorder = 'border-b border-white/[0.06]';
+                  } else if (!isLastMobile && isLastRowDesktop) {
+                    rowBorder = 'border-b border-white/[0.06] sm:border-b-0';
+                  }
+                }
+                var formattedName = escapeHtml(item.name).replace(
+                  /(\S+)\s+(\S+)$/,
+                  '<span class="whitespace-nowrap">$1&nbsp;$2</span>'
+                );
+                return (
+                  '<li class="flex items-start justify-between gap-2.5 py-3 transition-colors duration-150 hover:bg-white/[0.02] sm:gap-4 sm:px-2 sm:py-3.5 ' +
+                  rowBorder +
+                  '">' +
+                  '<div class="min-w-0 flex-1">' +
+                  '<h4 class="font-display text-[13px] font-bold leading-snug text-zinc-100 sm:text-base">' +
+                  formattedName +
+                  '</h4>' +
+                  (item.desc
+                    ? '<p class="mt-1 text-[11px] leading-relaxed text-zinc-400 sm:text-[13px]">' +
+                      escapeHtml(item.desc) +
+                      '</p>'
+                    : '') +
+                  '</div>' +
+                  renderPriceBlock(item) +
+                  '</li>'
+                );
+              })
+              .join('');
+
+            return (
+              '<section data-menu-section="' +
+              escapeHtml(category.id) +
+              '" class="menu-panel-enter rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
+              '<div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-b border-white/[0.08] pb-2.5 sm:mb-3 sm:gap-x-3 sm:pb-3">' +
+              '<h3 class="font-display text-sm font-extrabold tracking-tight text-white sm:text-lg">' +
+              escapeHtml(category.title) +
+              '</h3>' +
+              (category.subtitle
+                ? '<span class="text-[11px] font-medium text-ember-400 sm:text-xs">' +
+                  escapeHtml(category.subtitle) +
+                  '</span>'
+                : '') +
+              '</div>' +
+              '<ul class="' +
+              listClass +
+              '">' +
+              itemsHtml +
+              '</ul>' +
+              '</section>'
+            );
+          })
+          .join('');
+
+        container.innerHTML = html;
+      }
+
+      var currentMenuFilter = 'all';
+      var lastHighlightedCategory = null;
+      var scrollSpyRafId = null;
+      var lastEmojiBurstTime = 0;
+
+      var CATEGORY_EMOJIS = {
+        todos: '🔥',
+        all: '🔥',
+        burgers: '🍔',
+        hotdog: '🌭',
+        porcoes: '🍟',
+        espetinhos: '🍢',
+        bebidas: '🥤',
+      };
+
+      var TAB_ACTIVE_CLASS =
+        'menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-2 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm';
+      var TAB_INACTIVE_CLASS =
+        'menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm';
+
+      function triggerCategoryEmojiBurst(category, sourceBtn, isManualClick) {
+        if (!sourceBtn) return;
+
+        // Respeita prefers-reduced-motion
+        if (
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          return;
+        }
+
+        // Cooldown de 400ms apenas na rolagem (clique sempre dispara imediatamente)
+        var now = Date.now();
+        if (!isManualClick && now - lastEmojiBurstTime < 400) {
+          return;
+        }
+        lastEmojiBurstTime = now;
+
+        // Feedback elástico (pop de 300ms) no emoji do botão
+        var tabEmoji = sourceBtn.querySelector('.tab-emoji');
+        if (tabEmoji) {
+          tabEmoji.classList.remove('tab-emoji-pop');
+          void tabEmoji.offsetWidth;
+          tabEmoji.classList.add('tab-emoji-pop');
+        }
+
+        var rect = sourceBtn.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.width === 0 || rect.bottom < 0 || rect.top > vh) return;
+
+        var emoji = CATEGORY_EMOJIS[category] || '🔥';
+        var originX = rect.left + rect.width * 0.42;
+        var originY = rect.top + rect.height * 0.45;
+        var maxRight = Math.max(
+          4,
+          Math.min(18, (window.innerWidth || 375) - originX - 28)
+        );
+
+        // 5 partículas em arco para cima e principalmente para a esquerda (sem sair da borda direita)
+        var slots = [
+          { dx: -64 + (Math.random() * 14 - 7), dy: -38 - Math.random() * 14, rot: -26 - Math.random() * 12 },
+          { dx: -44 + (Math.random() * 12 - 6), dy: -66 - Math.random() * 14, rot: -16 - Math.random() * 10 },
+          { dx: -20 + (Math.random() * 12 - 6), dy: -76 - Math.random() * 14, rot: Math.random() * 20 - 10 },
+          { dx: -4 + Math.random() * (maxRight * 0.6), dy: -62 - Math.random() * 14, rot: 12 + Math.random() * 12 },
+          { dx: 2 + Math.random() * maxRight, dy: -36 - Math.random() * 14, rot: 22 + Math.random() * 14 },
+        ];
+
+        slots.forEach(function (slot, idx) {
+          var particle = document.createElement('span');
+          particle.className = 'emoji-burst-particle';
+          particle.textContent = emoji;
+          particle.setAttribute('aria-hidden', 'true');
+          particle.style.left = Math.round(originX) + 'px';
+          particle.style.top = Math.round(originY) + 'px';
+          particle.style.fontSize = 15 + Math.floor(Math.random() * 5) + 'px';
+          particle.style.setProperty('--tx', Math.round(slot.dx) + 'px');
+          particle.style.setProperty('--ty', Math.round(slot.dy) + 'px');
+          particle.style.setProperty('--rot', Math.round(slot.rot) + 'deg');
+          particle.style.setProperty('--sc', (0.96 + Math.random() * 0.24).toFixed(2));
+          particle.style.animationDelay = idx * 20 + 'ms';
+
+          var removed = false;
+          function cleanup() {
+            if (removed) return;
+            removed = true;
+            if (particle.parentNode) {
+              particle.parentNode.removeChild(particle);
+            }
+          }
+
+          particle.addEventListener('animationend', cleanup, { once: true });
+          setTimeout(cleanup, 800);
+          document.body.appendChild(particle);
+        });
+      }
+
+      function highlightSidebarCategory(activeCat, options) {
+        var opts = options || {};
+        var isManualClick = Boolean(opts.isManualClick);
+        var silent = Boolean(opts.silent);
+
+        if (!isManualClick && lastHighlightedCategory === activeCat) return;
+        lastHighlightedCategory = activeCat;
+
+        var matchedBtn = null;
+        var tabs = document.querySelectorAll('.menu-tab');
+        tabs.forEach(function (btn) {
+          var btnCat = btn.getAttribute('data-category');
+          var isMatch =
+            btnCat === activeCat || (activeCat === 'all' && btnCat === 'todos');
+
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          btn.className = isMatch ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS;
+          if (isMatch) matchedBtn = btn;
+        });
+
+        if (!silent && matchedBtn) {
+          triggerCategoryEmojiBurst(activeCat, matchedBtn, isManualClick);
+        }
+      }
+
+      function updateActiveCategoryOnScroll(silent) {
+        if (currentMenuFilter !== 'all') return;
+
+        var sections = document.querySelectorAll('[data-menu-section]');
+        if (!sections.length) return;
+
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var refLine = vh * 0.4;
+        var spyOpts = { isManualClick: false, silent: Boolean(silent) };
+
+        // 1. Regra obrigatória para Bebidas (topo acima de 75% da tela ou fim da página)
+        var bebidasSection = document.querySelector('[data-menu-section="bebidas"]');
+        var scrollTop =
+          window.scrollY ||
+          window.pageYOffset ||
+          document.documentElement.scrollTop ||
+          0;
+        var docHeight = Math.max(
+          document.documentElement.scrollHeight,
+          document.body.scrollHeight
+        );
+        var nearPageBottom = scrollTop + vh >= docHeight - 80;
+
+        if (bebidasSection) {
+          var bebidasRect = bebidasSection.getBoundingClientRect();
+          if (bebidasRect.top < vh * 0.75 || nearPageBottom) {
+            highlightSidebarCategory('bebidas', spyOpts);
+            return;
+          }
+        } else if (nearPageBottom) {
+          highlightSidebarCategory('bebidas', spyOpts);
+          return;
+        }
+
+        // Se ainda estiver no topo da página (antes de entrar no cardápio), destaca "Todos"
+        var firstRect = sections[0].getBoundingClientRect();
+        if (firstRect.top > vh * 0.75) {
+          highlightSidebarCategory('todos', spyOpts);
+          return;
+        }
+
+        // 2. Verifica qual seção está mais próxima da linha de referência (40% da tela)
+        var closestCategory = 'burgers';
+        var minDistance = Infinity;
+
+        sections.forEach(function (sec) {
+          var rect = sec.getBoundingClientRect();
+          var distance = 0;
+
+          if (rect.top > refLine) {
+            distance = rect.top - refLine;
+          } else if (rect.bottom < refLine) {
+            distance = refLine - rect.bottom;
+          } else {
+            distance = 0;
+          }
+
+          if (distance < minDistance) {
+            minDistance = distance;
+            closestCategory = sec.getAttribute('data-menu-section') || 'burgers';
+          }
+        });
+
+        highlightSidebarCategory(closestCategory, spyOpts);
+      }
+
+      function scheduleScrollSpyUpdate() {
+        if (currentMenuFilter !== 'all') return;
+        if (scrollSpyRafId !== null) return;
+
+        scrollSpyRafId = window.requestAnimationFrame(function () {
+          scrollSpyRafId = null;
+          updateActiveCategoryOnScroll(false);
+        });
+      }
+
+      function setupMenuTabs() {
+        var tabs = document.querySelectorAll('.menu-tab');
+
+        function setActiveTab(selectedBtn, shouldScroll) {
+          var rawCategory = selectedBtn.getAttribute('data-category') || 'todos';
+          currentMenuFilter = rawCategory === 'todos' ? 'all' : rawCategory;
+
+          renderMenu(rawCategory);
+          lastHighlightedCategory = null;
+          highlightSidebarCategory(rawCategory, { isManualClick: true });
+
+          if (shouldScroll) {
+            var menuSection = document.getElementById('cardapio-section');
+            if (menuSection) {
+              menuSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        }
+
+        tabs.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setActiveTab(btn, true);
+          });
+        });
+
+        // Dispara no scroll da window e de qualquer container rolável (capture: true)
+        window.addEventListener('scroll', scheduleScrollSpyUpdate, {
+          passive: true,
+        });
+        document.addEventListener('scroll', scheduleScrollSpyUpdate, {
+          passive: true,
+          capture: true,
+        });
+        window.addEventListener('resize', scheduleScrollSpyUpdate, {
+          passive: true,
+        });
+
+        currentMenuFilter = 'all';
+        renderMenu('todos');
+        updateActiveCategoryOnScroll(true);
+      }
+
+      /* ---------------------------------------------------------
+         4. COMPARTILHAR, COPIAR LINK & MODAL QR CODE
+      --------------------------------------------------------- */
+      var toastTimer = null;
+
+      function showCopyToast() {
+        var toast = document.getElementById('copy-toast');
+        if (!toast) return;
+
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2500);
+      }
+
+      function copyCurrentUrl() {
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(url).catch(function () {
+            fallbackCopyText(url);
+          });
+        }
+        fallbackCopyText(url);
+        return Promise.resolve();
+      }
+
+      function fallbackCopyText(text) {
+        var tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(tempInput);
+      }
+
+      function setupShareAndQr() {
+        var shareBtn = document.getElementById('btn-share');
+        var qrBtn = document.getElementById('btn-qrcode');
+        var qrModal = document.getElementById('qr-modal');
+        var qrImg = document.getElementById('qr-code-img');
+        var closeX = document.getElementById('qr-modal-close-x');
+        var closeBtn = document.getElementById('qr-modal-close-btn');
+        var copyBtn = document.getElementById('qr-copy-link-btn');
+        var copyBtnTimer = null;
+
+        if (shareBtn) {
+          shareBtn.addEventListener('click', function () {
+            var shareData = {
+              title: 'Tchoro’s Burger 🧡🔥',
+              text: 'Confira o cardápio, endereços e horários das lojas do Tchoro’s Burger!',
+              url: window.location.href,
+            };
+
+            if (navigator.share) {
+              navigator.share(shareData).catch(function (err) {
+                if (err && err.name === 'AbortError') return;
+                copyCurrentUrl().then(showCopyToast);
+              });
+            } else {
+              copyCurrentUrl().then(showCopyToast);
+            }
+          });
+        }
+
+        function openQrModal() {
+          if (!qrModal) return;
+          if (qrImg) {
+            qrImg.src =
+              'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' +
+              encodeURIComponent(window.location.href);
+          }
+          qrModal.classList.remove('hidden');
+          qrModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeQrModal() {
+          if (!qrModal) return;
+          qrModal.classList.add('hidden');
+          qrModal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        if (qrBtn) qrBtn.addEventListener('click', openQrModal);
+        if (closeX) closeX.addEventListener('click', closeQrModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeQrModal);
+
+        if (qrModal) {
+          qrModal.addEventListener('click', function (e) {
+            if (e.target === qrModal) {
+              closeQrModal();
+            }
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && qrModal && !qrModal.classList.contains('hidden')) {
+            closeQrModal();
+          }
+        });
+
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            copyCurrentUrl().then(function () {
+              showCopyToast();
+              copyBtn.textContent = 'Link copiado! ✅';
+              if (copyBtnTimer) clearTimeout(copyBtnTimer);
+              copyBtnTimer = setTimeout(function () {
+                copyBtn.textContent = 'Copiar Link';
+              }, 2500);
+            });
+          });
+        }
+      }
+
+      /* ---------------------------------------------------------
+         5. INICIALIZAÇÃO
+      --------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        setupMenuTabs();
+        setupShareAndQr();
+        updateStoreStatuses();
+
+        // Atualiza automaticamente a cada minuto (e ao voltar para a aba)
+        setInterval(updateStoreStatuses, 60000);
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) {
+            updateStoreStatuses();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
