@@ -101,13 +101,17 @@
         color-scheme: dark;
       }
 
+      html,
+      body {
+        overflow-x: clip;
+      }
+
       body {
         background-color: #0f0f0f;
         color: #f4f4f5;
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        overflow-x: clip;
       }
 
       /* Subtle charcoal-grill ambient glow at the top */
@@ -211,9 +215,13 @@
       }
 
       /* iOS Safari & Android touch / sticky compatibility */
-      .sticky-ios {
+      .sticky-menu-bar {
         position: -webkit-sticky;
         position: sticky;
+        top: 18vh;
+        align-self: flex-start;
+        z-index: 20;
+        padding-right: env(safe-area-inset-right, 0px);
       }
 
       .tap-clean {
@@ -729,9 +737,9 @@
         <section
           id="cardapio-section"
           aria-labelledby="menu-heading"
-          class="animate-fade-up delay-2 scroll-mt-4"
+          class="scroll-mt-4"
         >
-          <div class="text-center">
+          <div class="animate-fade-up delay-2 text-center">
             <h2
               id="menu-heading"
               class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
@@ -744,10 +752,7 @@
           </div>
 
           <!-- Layout Cardápio à Esquerda + Categorias Verticais Sticky no Canto Direito -->
-          <div
-            class="mt-6 flex items-start gap-2.5 sm:gap-4"
-            style="padding-right: env(safe-area-inset-right, 0px);"
-          >
+          <div class="mt-6 flex items-start gap-2.5 sm:gap-4">
             <!-- Lista de Itens do Cardápio (Espaço Principal à Esquerda) -->
             <div
               id="menu-container"
@@ -760,14 +765,14 @@
               role="tablist"
               aria-label="Categorias do cardápio"
               aria-orientation="vertical"
-              class="sticky-ios sticky top-20 flex shrink-0 flex-col items-end gap-2 self-start"
+              class="sticky-menu-bar flex shrink-0 flex-col items-end gap-2"
             >
               <button
                 type="button"
                 role="tab"
                 data-category="todos"
                 aria-selected="true"
-                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-2 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">Todos</span>
               </button>
@@ -776,7 +781,7 @@
                 role="tab"
                 data-category="burgers"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🍔</span> Burgers
               </button>
@@ -785,7 +790,7 @@
                 role="tab"
                 data-category="hotdog"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🌭</span> Hot Dog
               </button>
@@ -794,7 +799,7 @@
                 role="tab"
                 data-category="porcoes"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🍟</span> Porções
               </button>
@@ -803,7 +808,7 @@
                 role="tab"
                 data-category="espetinhos"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🍢</span> Espetinhos
               </button>
@@ -812,7 +817,7 @@
                 role="tab"
                 data-category="bebidas"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🥤</span> Bebidas
               </button>
@@ -1454,9 +1459,9 @@
       };
 
       var TAB_ACTIVE_CLASS =
-        'menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-2 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm';
+        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
       var TAB_INACTIVE_CLASS =
-        'menu-tab tap-clean touch-manipulation min-h-[38px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:px-3.5 sm:text-sm';
+        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
 
       function triggerCategoryEmojiBurst(category, sourceBtn, isManualClick) {
         if (!sourceBtn) return;
