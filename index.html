@@ -1015,6 +1015,19 @@
       'use strict';
 
       /* ---------------------------------------------------------
+         DATAS ESPECIAIS / FERIADOS (TODAS AS 4 LOJAS FECHADAS)
+         Formato: 'YYYY-MM-DD' (Horário oficial de Brasília)
+         Para editar no futuro, basta adicionar ou remover datas abaixo.
+      --------------------------------------------------------- */
+      const DATAS_FECHADAS = [
+        '2026-12-07',
+        '2026-12-24',
+        '2026-12-25',
+        '2026-12-31',
+        '2027-01-01',
+      ];
+
+      /* ---------------------------------------------------------
          1. FALLBACK DA LOGO
       --------------------------------------------------------- */
       function handleLogoFallback() {
@@ -1073,6 +1086,9 @@
         var now = new Date();
         var formatter = new Intl.DateTimeFormat('en-US', {
           timeZone: 'America/Sao_Paulo',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
           weekday: 'short',
           hour: '2-digit',
           minute: '2-digit',
@@ -1080,17 +1096,24 @@
         });
 
         var parts = formatter.formatToParts(now);
+        var year = '1970';
+        var month = '01';
+        var day = '01';
         var weekdayStr = 'Sun';
         var hour = 0;
         var minute = 0;
 
         for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'year') year = parts[i].value;
+          if (parts[i].type === 'month') month = parts[i].value;
+          if (parts[i].type === 'day') day = parts[i].value;
           if (parts[i].type === 'weekday') weekdayStr = parts[i].value;
           if (parts[i].type === 'hour') hour = parseInt(parts[i].value, 10) % 24;
           if (parts[i].type === 'minute') minute = parseInt(parts[i].value, 10);
         }
 
         return {
+          dateKey: year + '-' + month + '-' + day,
           dayIndex: WEEKDAY_MAP[weekdayStr],
           hour: hour,
           minute: minute,
@@ -1101,6 +1124,11 @@
       }
 
       function isStoreOpen(storeId, timeInfo) {
+        // Prioridade máxima: se a data atual (Brasília) estiver em DATAS_FECHADAS, todas as 4 lojas ficam fechadas o dia inteiro
+        if (DATAS_FECHADAS.indexOf(timeInfo.dateKey) !== -1) {
+          return false;
+        }
+
         var schedule = STORE_SCHEDULES[storeId];
         if (!schedule) return false;
 
