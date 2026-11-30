@@ -54,7 +54,8 @@
       content="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
     />
 
-    <!-- Google Fonts: Outfit (Display) + Plus Jakarta Sans (Body) -->
+    <!-- Preconnect para carregamento rápido da logo e fontes -->
+    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -93,8 +94,8 @@
       };
     </script>
 
-    <!-- Lucide Icons via CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Lucide Icons via CDN (defer para não bloquear a renderização inicial) -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
 
     <style>
       :root {
@@ -102,8 +103,17 @@
       }
 
       html,
-      body {
+      body,
+      .main-shell {
         overflow-x: clip;
+      }
+
+      a,
+      button,
+      [role='button'],
+      [role='tab'] {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
       }
 
       body {
@@ -134,7 +144,7 @@
       @keyframes fadeUp {
         from {
           opacity: 0;
-          transform: translateY(12px);
+          transform: translate3d(0, 12px, 0);
         }
         to {
           opacity: 1;
@@ -145,11 +155,11 @@
       @keyframes tabFadeIn {
         from {
           opacity: 0;
-          transform: translateY(6px);
+          transform: translate3d(0, 6px, 0);
         }
         to {
           opacity: 1;
-          transform: translateY(0);
+          transform: translate3d(0, 0, 0);
         }
       }
 
@@ -232,11 +242,11 @@
       @keyframes modalIn {
         from {
           opacity: 0;
-          transform: scale(0.95) translateY(8px);
+          transform: translate3d(0, 8px, 0) scale(0.95);
         }
         to {
           opacity: 1;
-          transform: scale(1) translateY(0);
+          transform: translate3d(0, 0, 0) scale(1);
         }
       }
 
@@ -244,40 +254,40 @@
         animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
 
-      /* Plaquinha pendurada de Aberto / Fechado */
+      /* Renderização sob demanda para seções inferiores do cardápio */
+      .menu-section-lazy {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 280px;
+      }
+
+      /* Plaquinha pendurada de Aberto / Fechado (100% GPU: transform & opacity) */
       @keyframes signSwing {
         0%,
         100% {
-          transform: rotate(-1.4deg);
+          transform: translate3d(0, 0, 0) rotate(-1.4deg);
         }
         50% {
-          transform: rotate(1.4deg);
+          transform: translate3d(0, 0, 0) rotate(1.4deg);
         }
       }
 
-      @keyframes openGlow {
+      @keyframes openGlowOpacity {
         0%,
         100% {
-          box-shadow: 0 0 12px rgba(52, 211, 153, 0.35), inset 0 0 8px rgba(52, 211, 153, 0.12);
-          border-color: rgba(52, 211, 153, 0.78);
+          opacity: 0;
         }
         50% {
-          box-shadow: 0 0 20px rgba(52, 211, 153, 0.6), inset 0 0 12px rgba(52, 211, 153, 0.22);
-          border-color: rgba(110, 231, 183, 0.95);
+          opacity: 1;
         }
       }
 
       @keyframes closedBreathe {
         0%,
         100% {
-          opacity: 0.86;
-          box-shadow: 0 0 8px rgba(239, 68, 68, 0.2), inset 0 0 6px rgba(239, 68, 68, 0.08);
-          border-color: rgba(239, 68, 68, 0.55);
+          opacity: 0.84;
         }
         50% {
           opacity: 1;
-          box-shadow: 0 0 14px rgba(239, 68, 68, 0.36), inset 0 0 9px rgba(239, 68, 68, 0.14);
-          border-color: rgba(248, 113, 113, 0.8);
         }
       }
 
@@ -297,10 +307,25 @@
       }
 
       .sign-open-glow {
-        animation: openGlow 2.4s ease-in-out infinite;
+        position: relative;
+        box-shadow: 0 0 12px rgba(52, 211, 153, 0.35), inset 0 0 8px rgba(52, 211, 153, 0.12);
+      }
+
+      .sign-open-glow::before,
+      .christmas-sign-open::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        border: 1px solid rgba(110, 231, 183, 0.95);
+        box-shadow: 0 0 20px rgba(52, 211, 153, 0.58), inset 0 0 12px rgba(52, 211, 153, 0.22);
+        pointer-events: none;
+        opacity: 0;
+        animation: openGlowOpacity 2.4s ease-in-out infinite;
       }
 
       .sign-closed-breathe {
+        box-shadow: 0 0 12px rgba(239, 68, 68, 0.3), inset 0 0 7px rgba(239, 68, 68, 0.12);
         animation: closedBreathe 3.4s ease-in-out infinite;
       }
 
@@ -328,16 +353,16 @@
 
       @keyframes emojiPop {
         0% {
-          transform: scale(1);
+          transform: translate3d(0, 0, 0) scale(1);
         }
         40% {
-          transform: scale(1.36) rotate(-8deg);
+          transform: translate3d(0, 0, 0) scale(1.36) rotate(-8deg);
         }
         75% {
-          transform: scale(0.92) rotate(4deg);
+          transform: translate3d(0, 0, 0) scale(0.92) rotate(4deg);
         }
         100% {
-          transform: scale(1) rotate(0deg);
+          transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
         }
       }
 
@@ -350,7 +375,6 @@
         -webkit-user-select: none;
         z-index: 50;
         line-height: 1;
-        will-change: transform, opacity;
         animation: emojiBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
@@ -411,14 +435,14 @@
           rgba(248, 113, 113, 0.28) 55%,
           transparent 80%
         );
-        transform: translateX(-125%);
+        transform: translate3d(-125%, 0, 0);
         transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
         pointer-events: none;
       }
 
       body.christmas-theme .christmas-btn:hover::after,
       body.christmas-theme .christmas-btn:active::after {
-        transform: translateX(125%);
+        transform: translate3d(125%, 0, 0);
       }
 
       body.christmas-theme .christmas-btn:hover,
@@ -495,11 +519,15 @@
 
       @keyframes signSnowDrift {
         0% {
-          background-position: 0 0, 12px 6px;
+          transform: translate3d(0, 0, 0);
         }
         100% {
-          background-position: 0 24px, 12px 30px;
+          transform: translate3d(0, 24px, 0);
         }
+      }
+
+      #christmas-atmosphere {
+        contain: layout style;
       }
 
       .fairy-a {
@@ -532,7 +560,6 @@
         border-radius: 9999px;
         background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 70%, transparent 100%);
         pointer-events: none;
-        will-change: transform, opacity;
         animation: snowFall var(--dur, 12s) linear var(--delay, 0s) infinite;
       }
 
@@ -543,24 +570,55 @@
         background: radial-gradient(circle, #fde047 0%, #ff6b00 55%, transparent 100%);
         box-shadow: 0 0 6px rgba(255, 107, 0, 0.65);
         pointer-events: none;
-        will-change: transform, opacity;
         animation: emberRise var(--dur, 9s) ease-in var(--delay, 0s) infinite;
       }
 
-      /* Plaquinhas Natalinas (madeira/metal + luzes de Natal + nevasca) */
+      /* Plaquinhas Natalinas (madeira/metal + luzes de Natal + nevasca acelerada por GPU) */
       .christmas-sign-open {
+        background-image: linear-gradient(180deg, rgba(6, 78, 59, 0.94) 0%, rgba(4, 47, 38, 0.97) 100%);
+        box-shadow: 0 0 14px rgba(52, 211, 153, 0.38), inset 0 0 8px rgba(52, 211, 153, 0.12);
+      }
+
+      .christmas-sign-snow {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .christmas-sign-snow::before {
+        content: '';
+        position: absolute;
+        inset: -24px 0 0 0;
         background-image:
           radial-gradient(1.5px 1.5px at 18% 25%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
-          radial-gradient(1.2px 1.2px at 76% 65%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
-          linear-gradient(180deg, rgba(6, 78, 59, 0.92) 0%, rgba(4, 47, 38, 0.96) 100%);
-        background-size: 24px 24px, 24px 24px, 100% 100%;
-        animation: openGlow 2.4s ease-in-out infinite, signSnowDrift 4.5s linear infinite;
+          radial-gradient(1.2px 1.2px at 76% 65%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+        background-size: 24px 24px, 24px 24px;
+        animation: signSnowDrift 4.5s linear infinite;
       }
 
       .christmas-sign-closed {
-        background-image: linear-gradient(180deg, rgba(69, 10, 10, 0.92) 0%, rgba(31, 7, 7, 0.96) 100%);
+        background-image: linear-gradient(180deg, rgba(69, 10, 10, 0.94) 0%, rgba(31, 7, 7, 0.97) 100%);
       }
       /* === FIM TEMA DE NATAL === */
+
+      /* Pausa automática das animações contínuas quando a aba está em segundo plano */
+      body.animations-paused .pulse-ring,
+      body.animations-paused .sign-open-swing,
+      body.animations-paused .sign-open-glow::before,
+      body.animations-paused .christmas-sign-open::before,
+      body.animations-paused .christmas-sign-snow::before,
+      body.animations-paused .sign-closed-breathe,
+      body.animations-paused .sign-closed-dot,
+      body.animations-paused .fairy-a,
+      body.animations-paused .fairy-b,
+      body.animations-paused .fairy-c,
+      body.animations-paused .ornament-sway,
+      body.animations-paused .snow-particle,
+      body.animations-paused .ember-spark {
+        animation-play-state: paused !important;
+      }
 
       /* Respect reduced motion preferences */
       @media (prefers-reduced-motion: reduce) {
@@ -569,7 +627,9 @@
         .pulse-ring,
         .modal-enter,
         .sign-open-swing,
-        .sign-open-glow,
+        .sign-open-glow::before,
+        .christmas-sign-open::before,
+        .christmas-sign-snow::before,
         .sign-closed-breathe,
         .sign-closed-dot,
         .emoji-burst-particle,
@@ -579,8 +639,7 @@
         .fairy-c,
         .ornament-sway,
         .snow-particle,
-        .ember-spark,
-        .christmas-sign-open {
+        .ember-spark {
           animation: none !important;
           transition: none !important;
         }
@@ -715,7 +774,7 @@
     </div>
     <!-- === FIM DECORAÇÃO NATAL === -->
 
-    <div class="relative z-10 mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8">
+    <div class="main-shell relative z-10 mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8">
       <!-- Botões de Ação Rápida (Canto Superior Direito) -->
       <div
         class="mb-2 flex w-full items-center justify-end gap-2 sm:mb-0"
@@ -726,7 +785,7 @@
           type="button"
           aria-label="Compartilhar Bio Site"
           title="Compartilhar"
-          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-zinc-100 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-400 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/95 text-zinc-100 transition-colors duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-400 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -752,7 +811,7 @@
           type="button"
           aria-label="Exibir QR Code do Bio Site"
           title="QR Code"
-          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-ember-400 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/95 text-ember-400 transition-colors duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -839,6 +898,10 @@
               id="brand-logo-img"
               src="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
               alt="Logo Tchoro’s Burger"
+              width="128"
+              height="128"
+              fetchpriority="high"
+              decoding="async"
               referrerpolicy="no-referrer"
               class="h-full w-full object-cover"
               onerror="handleLogoFallback()"
@@ -1402,10 +1465,11 @@
         <div class="mt-5 inline-flex items-center justify-center rounded-2xl bg-white p-3.5 shadow-lg">
           <img
             id="qr-code-img"
-            src=""
             alt="QR Code do Bio Site Tchoro’s Burger"
             width="240"
             height="240"
+            loading="lazy"
+            decoding="async"
             class="h-52 w-52 rounded-lg object-contain sm:h-56 sm:w-56"
           />
         </div>
@@ -1414,7 +1478,7 @@
           <button
             id="qr-copy-link-btn"
             type="button"
-            class="tap-clean inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF6B00] px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 hover:bg-ember-400 active:scale-[0.98]"
+            class="tap-clean inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF6B00] px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-colors duration-200 hover:bg-ember-400 active:scale-[0.98]"
           >
             Copiar Link
           </button>
@@ -1436,7 +1500,7 @@
       id="copy-toast"
       role="status"
       aria-live="polite"
-      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-full border border-white/15 bg-zinc-900/95 px-5 py-2.5 text-sm font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-250"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-full border border-white/15 bg-zinc-900/95 px-5 py-2.5 text-sm font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-[transform,opacity] duration-200"
     >
       Link copiado! ✅
     </div>
@@ -1581,48 +1645,74 @@
         );
       }
 
+      var cachedClockEl = null;
+      var cachedStoreCards = null;
+      var reducedMotionQuery = window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+
+      function prefersReducedMotion() {
+        return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+      }
+
       function updateStoreStatuses() {
         var timeInfo = getBrasiliaTimeInfo();
 
-        var clockEl = document.getElementById('brasilia-clock');
-        if (clockEl) {
-          clockEl.textContent = timeInfo.formattedTime;
+        if (!cachedClockEl) {
+          cachedClockEl = document.getElementById('brasilia-clock');
+        }
+        if (cachedClockEl && cachedClockEl.textContent !== timeInfo.formattedTime) {
+          cachedClockEl.textContent = timeInfo.formattedTime;
         }
 
-        var cards = document.querySelectorAll('[data-store-id]');
-        cards.forEach(function (card) {
-          var storeId = card.getAttribute('data-store-id');
-          var statusEl = card.querySelector('.store-status');
-          if (!statusEl) return;
+        if (!cachedStoreCards) {
+          cachedStoreCards = Array.prototype.slice
+            .call(document.querySelectorAll('[data-store-id]'))
+            .map(function (card) {
+              return {
+                storeId: card.getAttribute('data-store-id'),
+                statusEl: card.querySelector('.store-status'),
+                lastState: null,
+              };
+            });
+        }
 
-          var open = isStoreOpen(storeId, timeInfo);
+        for (var i = 0; i < cachedStoreCards.length; i++) {
+          var entry = cachedStoreCards[i];
+          if (!entry.statusEl) continue;
+
+          var open = isStoreOpen(entry.storeId, timeInfo);
+          var stateKey = (open ? 'open' : 'closed') + (MODO_NATAL ? '-xmas' : '');
+          if (entry.lastState === stateKey) continue;
+          entry.lastState = stateKey;
 
           if (open) {
             if (MODO_NATAL) {
-              statusEl.innerHTML =
+              entry.statusEl.innerHTML =
                 '<div class="sign-open-swing inline-flex flex-col items-center select-none">' +
                 '<svg width="46" height="11" viewBox="0 0 46 11" fill="none" class="block -mb-px" aria-hidden="true">' +
                 '<path d="M10 11L23 2.5L36 11" stroke="rgba(250,204,21,0.55)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                 '<circle cx="23" cy="2.5" r="2.2" fill="#FACC15"/>' +
                 '</svg>' +
-                '<div class="christmas-sign-open relative inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/90 px-3 py-1.5 shadow-[0_0_14px_rgba(52,211,153,0.4)] backdrop-blur-sm sm:px-3.5">' +
+                '<div class="christmas-sign-open relative inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/90 px-3 py-1.5 sm:px-3.5">' +
+                '<span class="christmas-sign-snow" aria-hidden="true"></span>' +
                 '<span class="fairy-a pointer-events-none absolute -top-1 left-2 h-1.5 w-1.5 rounded-full bg-yellow-300 shadow-[0_0_5px_#fde047]" aria-hidden="true"></span>' +
                 '<span class="fairy-b pointer-events-none absolute -top-1 right-2 h-1.5 w-1.5 rounded-full bg-red-400 shadow-[0_0_5px_#f87171]" aria-hidden="true"></span>' +
                 '<span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">' +
                 '<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>' +
                 '<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.95)]"></span>' +
                 '</span>' +
-                '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-emerald-200 sm:text-xs">ABERTO</span>' +
+                '<span class="relative font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-emerald-200 sm:text-xs">ABERTO</span>' +
                 '</div>' +
                 '</div>';
             } else {
-              statusEl.innerHTML =
+              entry.statusEl.innerHTML =
                 '<div class="sign-open-swing inline-flex flex-col items-center select-none">' +
                 '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
                 '<path d="M9 10L21 2.5L33 10" stroke="rgba(110,231,183,0.45)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                 '<circle cx="21" cy="2.5" r="2" fill="#34d399"/>' +
                 '</svg>' +
-                '<div class="sign-open-glow inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/80 bg-emerald-950/60 px-3 py-1 shadow-[0_0_12px_rgba(52,211,153,0.35)] backdrop-blur-sm sm:px-3.5 sm:py-1.5">' +
+                '<div class="sign-open-glow inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/80 bg-emerald-950/90 px-3 py-1 sm:px-3.5 sm:py-1.5">' +
                 '<span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">' +
                 '<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>' +
                 '<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>' +
@@ -1633,13 +1723,13 @@
             }
           } else {
             if (MODO_NATAL) {
-              statusEl.innerHTML =
+              entry.statusEl.innerHTML =
                 '<div class="inline-flex flex-col items-center select-none">' +
                 '<svg width="46" height="11" viewBox="0 0 46 11" fill="none" class="block -mb-px" aria-hidden="true">' +
                 '<path d="M10 11L23 2.5L36 11" stroke="rgba(250,204,21,0.42)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                 '<circle cx="23" cy="2.5" r="2.2" fill="#ef4444"/>' +
                 '</svg>' +
-                '<div class="christmas-sign-closed sign-closed-breathe relative inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/80 px-3 py-1.5 shadow-[0_0_12px_rgba(239,68,68,0.28)] backdrop-blur-sm sm:px-3.5">' +
+                '<div class="christmas-sign-closed sign-closed-breathe relative inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/80 px-3 py-1.5 sm:px-3.5">' +
                 '<span class="fairy-b pointer-events-none absolute -top-1 left-2 h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_4px_#fbbf24]" aria-hidden="true"></span>' +
                 '<span class="fairy-c pointer-events-none absolute -top-1 right-2 h-1.5 w-1.5 rounded-full bg-red-400 shadow-[0_0_4px_#f87171]" aria-hidden="true"></span>' +
                 '<span class="sign-closed-dot inline-flex h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.9)]" aria-hidden="true"></span>' +
@@ -1647,20 +1737,20 @@
                 '</div>' +
                 '</div>';
             } else {
-              statusEl.innerHTML =
+              entry.statusEl.innerHTML =
                 '<div class="inline-flex flex-col items-center select-none">' +
                 '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
                 '<path d="M9 10L21 2.5L33 10" stroke="rgba(248,113,113,0.4)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
                 '<circle cx="21" cy="2.5" r="2" fill="#ef4444"/>' +
                 '</svg>' +
-                '<div class="sign-closed-breathe inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/70 bg-red-950/60 px-3 py-1 shadow-[0_0_10px_rgba(239,68,68,0.25)] backdrop-blur-sm sm:px-3.5 sm:py-1.5">' +
+                '<div class="sign-closed-breathe inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/70 bg-red-950/90 px-3 py-1 sm:px-3.5 sm:py-1.5">' +
                 '<span class="sign-closed-dot inline-flex h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.85)]" aria-hidden="true"></span>' +
                 '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-red-300 sm:text-xs">FECHADO</span>' +
                 '</div>' +
                 '</div>';
             }
           }
-        });
+        }
       }
 
       /* ---------------------------------------------------------
@@ -1862,9 +1952,29 @@
         );
       }
 
+      var cachedMenuContainer = null;
+      var cachedMenuSectionEl = null;
+      var cachedMenuTabs = [];
+      var cachedMenuSections = [];
+      var cachedBebidasSection = null;
+      var cachedViewportHeight =
+        window.innerHeight || document.documentElement.clientHeight || 667;
+      var cachedDocHeight = 0;
+
+      function refreshScrollMetrics() {
+        cachedViewportHeight =
+          window.innerHeight || document.documentElement.clientHeight || 667;
+        cachedDocHeight = Math.max(
+          document.documentElement.scrollHeight,
+          document.body.scrollHeight
+        );
+      }
+
       function renderMenu(activeCategory) {
-        var container = document.getElementById('menu-container');
-        if (!container) return;
+        if (!cachedMenuContainer) {
+          cachedMenuContainer = document.getElementById('menu-container');
+        }
+        if (!cachedMenuContainer) return;
 
         var filtered =
           activeCategory === 'todos'
@@ -1874,7 +1984,7 @@
               });
 
         var html = filtered
-          .map(function (category) {
+          .map(function (category, sectionIdx) {
             var listClass = category.compactGrid
               ? 'grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6'
               : 'divide-y divide-white/[0.06]';
@@ -1919,10 +2029,14 @@
               })
               .join('');
 
+            var lazyClass = sectionIdx > 0 ? ' menu-section-lazy' : '';
+
             return (
               '<section data-menu-section="' +
               escapeHtml(category.id) +
-              '" class="menu-panel-enter rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
+              '" class="menu-panel-enter' +
+              lazyClass +
+              ' rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
               '<div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-b border-white/[0.08] pb-2.5 sm:mb-3 sm:gap-x-3 sm:pb-3">' +
               '<h3 class="font-display text-sm font-extrabold tracking-tight text-white sm:text-lg">' +
               escapeHtml(category.title) +
@@ -1943,7 +2057,21 @@
           })
           .join('');
 
-        container.innerHTML = html;
+        cachedMenuContainer.innerHTML = html;
+
+        // Armazena referências das seções fora do evento de rolagem (evita querySelectorAll no scroll)
+        var nodeList = cachedMenuContainer.querySelectorAll('[data-menu-section]');
+        cachedMenuSections = [];
+        cachedBebidasSection = null;
+        for (var i = 0; i < nodeList.length; i++) {
+          var secEl = nodeList[i];
+          var secCat = secEl.getAttribute('data-menu-section') || 'burgers';
+          cachedMenuSections.push({ el: secEl, cat: secCat });
+          if (secCat === 'bebidas') {
+            cachedBebidasSection = secEl;
+          }
+        }
+        refreshScrollMetrics();
       }
 
       var currentMenuFilter = 'all';
@@ -1962,21 +2090,18 @@
       };
 
       var TAB_ACTIVE_CLASS = MODO_NATAL
-        ? 'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-amber-300/70 bg-gradient-to-r from-[#dc2626] to-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-red-600/30 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm'
-        : 'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
+        ? 'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-amber-300/70 bg-gradient-to-r from-[#dc2626] to-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-red-600/30 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm'
+        : 'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
       var TAB_INACTIVE_CLASS =
-        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
+        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
 
       var CHRISTMAS_BURST_EXTRAS = ['❄️', '🎁', '🎄'];
 
-      function triggerCategoryEmojiBurst(category, sourceBtn, isManualClick) {
+      function triggerCategoryEmojiBurst(category, sourceBtn, tabEmoji, isManualClick) {
         if (!sourceBtn) return;
 
         // Respeita prefers-reduced-motion
-        if (
-          window.matchMedia &&
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
+        if (prefersReducedMotion()) {
           return;
         }
 
@@ -1988,7 +2113,6 @@
         lastEmojiBurstTime = now;
 
         // Feedback elástico (pop de 300ms) no emoji do botão
-        var tabEmoji = sourceBtn.querySelector('.tab-emoji');
         if (tabEmoji) {
           tabEmoji.classList.remove('tab-emoji-pop');
           void tabEmoji.offsetWidth;
@@ -1996,7 +2120,7 @@
         }
 
         var rect = sourceBtn.getBoundingClientRect();
-        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var vh = cachedViewportHeight;
         if (rect.width === 0 || rect.bottom < 0 || rect.top > vh) return;
 
         var baseEmoji = CATEGORY_EMOJIS[category] || '🔥';
@@ -2016,38 +2140,51 @@
           { dx: 2 + Math.random() * maxRight, dy: -36 - Math.random() * 14, rot: 22 + Math.random() * 14 },
         ];
 
-        slots.forEach(function (slot, idx) {
-          var particle = document.createElement('span');
-          particle.className = 'emoji-burst-particle';
-          // No modo Natal, mistura o emoji da categoria com ❄️, 🎁 e 🎄
-          var particleEmoji =
-            MODO_NATAL && (idx === 1 || idx === 3)
-              ? CHRISTMAS_BURST_EXTRAS[Math.floor(Math.random() * CHRISTMAS_BURST_EXTRAS.length)]
-              : baseEmoji;
-          particle.textContent = particleEmoji;
-          particle.setAttribute('aria-hidden', 'true');
-          particle.style.left = Math.round(originX) + 'px';
-          particle.style.top = Math.round(originY) + 'px';
-          particle.style.fontSize = 15 + Math.floor(Math.random() * 5) + 'px';
-          particle.style.setProperty('--tx', Math.round(slot.dx) + 'px');
-          particle.style.setProperty('--ty', Math.round(slot.dy) + 'px');
-          particle.style.setProperty('--rot', Math.round(slot.rot) + 'deg');
-          particle.style.setProperty('--sc', (0.96 + Math.random() * 0.24).toFixed(2));
-          particle.style.animationDelay = idx * 20 + 'ms';
+        var frag = document.createDocumentFragment();
 
-          var removed = false;
-          function cleanup() {
-            if (removed) return;
-            removed = true;
-            if (particle.parentNode) {
-              particle.parentNode.removeChild(particle);
+        for (var idx = 0; idx < slots.length; idx++) {
+          (function (slot, i) {
+            var particle = document.createElement('span');
+            particle.className = 'emoji-burst-particle';
+            // No modo Natal, mistura o emoji da categoria com ❄️, 🎁 e 🎄
+            var particleEmoji =
+              MODO_NATAL && (i === 1 || i === 3)
+                ? CHRISTMAS_BURST_EXTRAS[Math.floor(Math.random() * CHRISTMAS_BURST_EXTRAS.length)]
+                : baseEmoji;
+            particle.textContent = particleEmoji;
+            particle.setAttribute('aria-hidden', 'true');
+            particle.style.left = Math.round(originX) + 'px';
+            particle.style.top = Math.round(originY) + 'px';
+            particle.style.fontSize = 15 + Math.floor(Math.random() * 5) + 'px';
+            particle.style.setProperty('--tx', Math.round(slot.dx) + 'px');
+            particle.style.setProperty('--ty', Math.round(slot.dy) + 'px');
+            particle.style.setProperty('--rot', Math.round(slot.rot) + 'deg');
+            particle.style.setProperty('--sc', (0.96 + Math.random() * 0.24).toFixed(2));
+            particle.style.animationDelay = i * 20 + 'ms';
+
+            var removed = false;
+            var fallbackTimer = null;
+
+            function cleanup() {
+              if (removed) return;
+              removed = true;
+              if (fallbackTimer !== null) {
+                clearTimeout(fallbackTimer);
+                fallbackTimer = null;
+              }
+              if (particle.parentNode) {
+                particle.parentNode.removeChild(particle);
+              }
             }
-          }
 
-          particle.addEventListener('animationend', cleanup, { once: true });
-          setTimeout(cleanup, 800);
-          document.body.appendChild(particle);
-        });
+            particle.addEventListener('animationend', cleanup, { once: true });
+            particle.addEventListener('animationcancel', cleanup, { once: true });
+            fallbackTimer = setTimeout(cleanup, 760);
+            frag.appendChild(particle);
+          })(slots[idx], idx);
+        }
+
+        document.body.appendChild(frag);
       }
 
       function highlightSidebarCategory(activeCat, options) {
@@ -2058,63 +2195,64 @@
         if (!isManualClick && lastHighlightedCategory === activeCat) return;
         lastHighlightedCategory = activeCat;
 
-        var matchedBtn = null;
-        var tabs = document.querySelectorAll('.menu-tab');
-        tabs.forEach(function (btn) {
-          var btnCat = btn.getAttribute('data-category');
+        var matchedEntry = null;
+        for (var i = 0; i < cachedMenuTabs.length; i++) {
+          var tab = cachedMenuTabs[i];
           var isMatch =
-            btnCat === activeCat || (activeCat === 'all' && btnCat === 'todos');
+            tab.cat === activeCat || (activeCat === 'all' && tab.cat === 'todos');
 
-          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-          btn.className = isMatch ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS;
+          tab.btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          tab.btn.className = isMatch ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS;
 
           // Enfeite sutil de floco de neve ao lado da aba ativa no Modo Natal
-          var existingBadge = btn.querySelector('.christmas-tab-badge');
           if (MODO_NATAL && isMatch) {
-            if (!existingBadge) {
+            if (!tab.badgeEl) {
               var badge = document.createElement('span');
               badge.className = 'christmas-tab-badge ml-1 text-[11px]';
               badge.setAttribute('aria-hidden', 'true');
-              badge.textContent = btnCat === 'todos' ? '🎅' : '❄️';
-              btn.appendChild(badge);
+              badge.textContent = tab.cat === 'todos' ? '🎅' : '❄️';
+              tab.btn.appendChild(badge);
+              tab.badgeEl = badge;
             }
-          } else if (existingBadge) {
-            existingBadge.parentNode.removeChild(existingBadge);
+          } else if (tab.badgeEl) {
+            if (tab.badgeEl.parentNode) {
+              tab.badgeEl.parentNode.removeChild(tab.badgeEl);
+            }
+            tab.badgeEl = null;
           }
 
-          if (isMatch) matchedBtn = btn;
-        });
+          if (isMatch) matchedEntry = tab;
+        }
 
-        if (!silent && matchedBtn) {
-          triggerCategoryEmojiBurst(activeCat, matchedBtn, isManualClick);
+        if (!silent && matchedEntry) {
+          triggerCategoryEmojiBurst(
+            activeCat,
+            matchedEntry.btn,
+            matchedEntry.emojiEl,
+            isManualClick
+          );
         }
       }
 
       function updateActiveCategoryOnScroll(silent) {
         if (currentMenuFilter !== 'all') return;
+        if (!cachedMenuSections.length) return;
 
-        var sections = document.querySelectorAll('[data-menu-section]');
-        if (!sections.length) return;
-
-        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var vh = cachedViewportHeight;
         var refLine = vh * 0.4;
         var spyOpts = { isManualClick: false, silent: Boolean(silent) };
 
         // 1. Regra obrigatória para Bebidas (topo acima de 75% da tela ou fim da página)
-        var bebidasSection = document.querySelector('[data-menu-section="bebidas"]');
         var scrollTop =
           window.scrollY ||
           window.pageYOffset ||
           document.documentElement.scrollTop ||
           0;
-        var docHeight = Math.max(
-          document.documentElement.scrollHeight,
-          document.body.scrollHeight
-        );
+        var docHeight = document.documentElement.scrollHeight;
         var nearPageBottom = scrollTop + vh >= docHeight - 80;
 
-        if (bebidasSection) {
-          var bebidasRect = bebidasSection.getBoundingClientRect();
+        if (cachedBebidasSection) {
+          var bebidasRect = cachedBebidasSection.getBoundingClientRect();
           if (bebidasRect.top < vh * 0.75 || nearPageBottom) {
             highlightSidebarCategory('bebidas', spyOpts);
             return;
@@ -2125,7 +2263,7 @@
         }
 
         // Se ainda estiver no topo da página (antes de entrar no cardápio), destaca "Todos"
-        var firstRect = sections[0].getBoundingClientRect();
+        var firstRect = cachedMenuSections[0].el.getBoundingClientRect();
         if (firstRect.top > vh * 0.75) {
           highlightSidebarCategory('todos', spyOpts);
           return;
@@ -2135,8 +2273,9 @@
         var closestCategory = 'burgers';
         var minDistance = Infinity;
 
-        sections.forEach(function (sec) {
-          var rect = sec.getBoundingClientRect();
+        for (var i = 0; i < cachedMenuSections.length; i++) {
+          var sec = cachedMenuSections[i];
+          var rect = sec.el.getBoundingClientRect();
           var distance = 0;
 
           if (rect.top > refLine) {
@@ -2149,9 +2288,9 @@
 
           if (distance < minDistance) {
             minDistance = distance;
-            closestCategory = sec.getAttribute('data-menu-section') || 'burgers';
+            closestCategory = sec.cat;
           }
-        });
+        }
 
         highlightSidebarCategory(closestCategory, spyOpts);
       }
@@ -2167,31 +2306,46 @@
       }
 
       function setupMenuTabs() {
-        var tabs = document.querySelectorAll('.menu-tab');
+        cachedMenuSectionEl = document.getElementById('cardapio-section');
+        var tabNodes = document.querySelectorAll('.menu-tab');
+        cachedMenuTabs = [];
 
-        function setActiveTab(selectedBtn, shouldScroll) {
-          var rawCategory = selectedBtn.getAttribute('data-category') || 'todos';
+        function setActiveTab(rawCategory, shouldScroll) {
           currentMenuFilter = rawCategory === 'todos' ? 'all' : rawCategory;
 
           renderMenu(rawCategory);
           lastHighlightedCategory = null;
           highlightSidebarCategory(rawCategory, { isManualClick: true });
 
-          if (shouldScroll) {
-            var menuSection = document.getElementById('cardapio-section');
-            if (menuSection) {
-              menuSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+          if (shouldScroll && cachedMenuSectionEl) {
+            cachedMenuSectionEl.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            });
           }
         }
 
-        tabs.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            setActiveTab(btn, true);
-          });
-        });
+        for (var i = 0; i < tabNodes.length; i++) {
+          (function (btn) {
+            var cat = btn.getAttribute('data-category') || 'todos';
+            cachedMenuTabs.push({
+              btn: btn,
+              cat: cat,
+              emojiEl: btn.querySelector('.tab-emoji'),
+              badgeEl: null,
+            });
+            btn.addEventListener('click', function () {
+              setActiveTab(cat, true);
+            });
+          })(tabNodes[i]);
+        }
 
-        // Dispara no scroll da window e de qualquer container rolável (capture: true)
+        function handleViewportChange() {
+          refreshScrollMetrics();
+          scheduleScrollSpyUpdate();
+        }
+
+        // Dispara no scroll da window e de qualquer container rolável (capture + passive)
         window.addEventListener('scroll', scheduleScrollSpyUpdate, {
           passive: true,
         });
@@ -2199,7 +2353,10 @@
           passive: true,
           capture: true,
         });
-        window.addEventListener('resize', scheduleScrollSpyUpdate, {
+        window.addEventListener('resize', handleViewportChange, {
+          passive: true,
+        });
+        window.addEventListener('orientationchange', handleViewportChange, {
           passive: true,
         });
 
@@ -2281,12 +2438,18 @@
           });
         }
 
+        var qrLoadedUrl = null;
+
         function openQrModal() {
           if (!qrModal) return;
           if (qrImg) {
-            qrImg.src =
-              'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' +
-              encodeURIComponent(window.location.href);
+            var currentUrl = window.location.href;
+            if (qrLoadedUrl !== currentUrl) {
+              qrImg.src =
+                'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' +
+                encodeURIComponent(currentUrl);
+              qrLoadedUrl = currentUrl;
+            }
           }
           qrModal.classList.remove('hidden');
           qrModal.classList.add('flex');
@@ -2349,10 +2512,7 @@
         document.body.classList.add('christmas-theme');
 
         // Não gera partículas em dispositivos com animações reduzidas
-        if (
-          window.matchMedia &&
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
+        if (prefersReducedMotion()) {
           return;
         }
 
@@ -2413,13 +2573,45 @@
         setupShareAndQr();
         updateStoreStatuses();
 
-        // Atualiza automaticamente a cada minuto (e ao voltar para a aba)
-        setInterval(updateStoreStatuses, 60000);
-        document.addEventListener('visibilitychange', function () {
+        // Habilita feedback :active imediato no iOS Safari sem bloquear a rolagem
+        document.addEventListener('touchstart', function () {}, { passive: true });
+
+        // Atualiza métricas quando fontes/imagens finalizarem o carregamento
+        window.addEventListener('load', refreshScrollMetrics, { passive: true });
+
+        // Pausa animações contínuas em segundo plano e atualiza horários ao voltar
+        function syncTabVisibility() {
+          if (document.hidden) {
+            document.body.classList.add('animations-paused');
+          } else {
+            document.body.classList.remove('animations-paused');
+            updateStoreStatuses();
+          }
+        }
+
+        document.addEventListener('visibilitychange', syncTabVisibility);
+        window.addEventListener(
+          'pagehide',
+          function () {
+            document.body.classList.add('animations-paused');
+          },
+          { passive: true }
+        );
+        window.addEventListener(
+          'pageshow',
+          function () {
+            document.body.classList.remove('animations-paused');
+            updateStoreStatuses();
+          },
+          { passive: true }
+        );
+
+        // Atualiza automaticamente a cada minuto (somente se a aba estiver visível)
+        setInterval(function () {
           if (!document.hidden) {
             updateStoreStatuses();
           }
-        });
+        }, 60000);
       });
     </script>
   </body>
