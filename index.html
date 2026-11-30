@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="pt-BR" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -228,10 +228,15 @@
       .sticky-menu-bar {
         position: -webkit-sticky;
         position: sticky;
-        top: 18vh;
+        top: 120px;
         align-self: flex-start;
         z-index: 20;
         padding-right: env(safe-area-inset-right, 0px);
+      }
+
+      #cardapio-section,
+      #menu-container {
+        overflow-anchor: none;
       }
 
       .tap-clean {
@@ -361,15 +366,25 @@
       }
 
       .emoji-burst-particle {
-        position: fixed;
+        position: absolute;
         top: 0;
         left: 0;
         pointer-events: none;
         user-select: none;
         -webkit-user-select: none;
-        z-index: 50;
         line-height: 1;
         animation: emojiBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      #emoji-burst-layer {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 50;
+        contain: layout style;
       }
 
       .tab-emoji {
@@ -479,7 +494,7 @@
 
       @keyframes snowFall {
         0% {
-          transform: translate3d(0, -10vh, 0);
+          transform: translate3d(0, -24px, 0);
           opacity: 0;
         }
         12% {
@@ -489,14 +504,14 @@
           opacity: var(--op, 0.38);
         }
         100% {
-          transform: translate3d(var(--drift, 24px), 108vh, 0);
+          transform: translate3d(var(--drift, 24px), 1150px, 0);
           opacity: 0;
         }
       }
 
       @keyframes emberRise {
         0% {
-          transform: translate3d(0, 105vh, 0) scale(0.7);
+          transform: translate3d(0, 1050px, 0) scale(0.7);
           opacity: 0;
         }
         18% {
@@ -506,7 +521,7 @@
           opacity: var(--op, 0.35);
         }
         100% {
-          transform: translate3d(var(--drift, -18px), -8vh, 0) scale(0.25);
+          transform: translate3d(var(--drift, -18px), -24px, 0) scale(0.25);
           opacity: 0;
         }
       }
@@ -521,6 +536,13 @@
       }
 
       #christmas-atmosphere {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
         contain: layout style;
       }
 
@@ -645,9 +667,12 @@
     <!-- === INÍCIO DECORAÇÃO NATAL (ATMOSFERA + MOLDURA PINHEIRO/PISCA-PISCA) === -->
     <div
       id="christmas-atmosphere"
-      class="snow-effect christmas-only pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      class="snow-effect christmas-only"
       aria-hidden="true"
     ></div>
+
+    <!-- Camada fixa isolada para explosões de emojis (sem 100vh) -->
+    <div id="emoji-burst-layer" aria-hidden="true"></div>
 
     <!-- Moldura Superior Natalina (Ramos de Pinheiro Nevados, Pisca-Pisca e Bolas) -->
     <div
@@ -1255,61 +1280,67 @@
               role="tablist"
               aria-label="Categorias do cardápio"
               aria-orientation="vertical"
-              class="sticky-menu-bar flex min-w-[118px] shrink-0 flex-col items-end gap-2 sm:min-w-[144px]"
+              class="sticky-menu-bar flex w-[108px] shrink-0 flex-col items-end gap-2 sm:w-[128px]"
             >
               <button
                 type="button"
                 role="tab"
                 data-category="todos"
                 aria-selected="true"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">Todos</span>
+                <span class="christmas-tab-badge christmas-only pointer-events-none absolute -right-1 -top-1.5 text-[11px] leading-none opacity-0 transition-opacity duration-200" aria-hidden="true">🎅</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 data-category="burgers"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2 py-1.5 text-xs font-bold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm"
               >
-                <span class="tab-emoji">🍔</span> Burgers
+                <span class="tab-emoji">🍔</span>&nbsp;Burgers
+                <span class="christmas-tab-badge christmas-only pointer-events-none absolute -right-1 -top-1.5 text-[11px] leading-none opacity-0 transition-opacity duration-200" aria-hidden="true">❄️</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 data-category="hotdog"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2 py-1.5 text-xs font-bold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm"
               >
-                <span class="tab-emoji">🌭</span> Hot Dog
+                <span class="tab-emoji">🌭</span>&nbsp;Hot Dog
+                <span class="christmas-tab-badge christmas-only pointer-events-none absolute -right-1 -top-1.5 text-[11px] leading-none opacity-0 transition-opacity duration-200" aria-hidden="true">❄️</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 data-category="porcoes"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2 py-1.5 text-xs font-bold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm"
               >
-                <span class="tab-emoji">🍟</span> Porções
+                <span class="tab-emoji">🍟</span>&nbsp;Porções
+                <span class="christmas-tab-badge christmas-only pointer-events-none absolute -right-1 -top-1.5 text-[11px] leading-none opacity-0 transition-opacity duration-200" aria-hidden="true">❄️</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 data-category="espetinhos"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2 py-1.5 text-xs font-bold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm"
               >
-                <span class="tab-emoji">🍢</span> Espetinhos
+                <span class="tab-emoji">🍢</span>&nbsp;Espetinhos
+                <span class="christmas-tab-badge christmas-only pointer-events-none absolute -right-1 -top-1.5 text-[11px] leading-none opacity-0 transition-opacity duration-200" aria-hidden="true">❄️</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 data-category="bebidas"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2 py-1.5 text-xs font-bold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm"
               >
-                <span class="tab-emoji">🥤</span> Bebidas
+                <span class="tab-emoji">🥤</span>&nbsp;Bebidas
+                <span class="christmas-tab-badge christmas-only pointer-events-none absolute -right-1 -top-1.5 text-[11px] leading-none opacity-0 transition-opacity duration-200" aria-hidden="true">❄️</span>
               </button>
             </div>
           </div>
@@ -2090,11 +2121,13 @@
         bebidas: '🥤',
       };
 
+      var cachedEmojiBurstLayer = null;
+
       var TAB_ACTIVE_CLASS = MODO_NATAL
-        ? 'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-amber-300/70 bg-gradient-to-r from-[#dc2626] to-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-red-600/30 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm'
-        : 'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
+        ? 'menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-amber-300/70 bg-gradient-to-r from-[#dc2626] to-[#FF6B00] px-2 py-1.5 text-xs font-bold text-white shadow-lg shadow-red-600/30 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm'
+        : 'menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm';
       var TAB_INACTIVE_CLASS =
-        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
+        'menu-tab tap-clean touch-manipulation relative inline-flex h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2 py-1.5 text-xs font-bold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:h-[38px] sm:px-3 sm:py-2 sm:text-sm';
 
       var CHRISTMAS_BURST_EXTRAS = ['❄️', '🎁', '🎄'];
 
@@ -2185,7 +2218,11 @@
           })(slots[idx], idx);
         }
 
-        document.body.appendChild(frag);
+        if (!cachedEmojiBurstLayer) {
+          cachedEmojiBurstLayer =
+            document.getElementById('emoji-burst-layer') || document.body;
+        }
+        cachedEmojiBurstLayer.appendChild(frag);
       }
 
       function highlightSidebarCategory(newCategory, options) {
@@ -2197,38 +2234,31 @@
         if (!isManualClick && targetCat === currentActiveCategory) return;
         currentActiveCategory = targetCat;
 
-        // 1. Limpeza obrigatória: remove destaque e floco de neve de TODOS os botões
+        // 1. Limpeza obrigatória: remove destaque e oculta badge de TODOS os botões (sem reflow)
         var matchedEntry = null;
         for (var i = 0; i < cachedMenuTabs.length; i++) {
           var tab = cachedMenuTabs[i];
           tab.btn.setAttribute('aria-selected', 'false');
           tab.btn.className = TAB_INACTIVE_CLASS;
 
-          var badges = tab.btn.querySelectorAll('.christmas-tab-badge');
-          for (var b = 0; b < badges.length; b++) {
-            if (badges[b].parentNode) {
-              badges[b].parentNode.removeChild(badges[b]);
-            }
+          if (tab.badgeEl) {
+            tab.badgeEl.classList.remove('opacity-100');
+            tab.badgeEl.classList.add('opacity-0');
           }
-          tab.badgeEl = null;
 
           if (tab.cat === targetCat) {
             matchedEntry = tab;
           }
         }
 
-        // 2. Aplica destaque exclusivamente no único botão vencedor
+        // 2. Aplica destaque exclusivamente no único botão vencedor (sem alterar largura/altura)
         if (matchedEntry) {
           matchedEntry.btn.setAttribute('aria-selected', 'true');
           matchedEntry.btn.className = TAB_ACTIVE_CLASS;
 
-          if (MODO_NATAL) {
-            var badge = document.createElement('span');
-            badge.className = 'christmas-tab-badge ml-1 text-[11px]';
-            badge.setAttribute('aria-hidden', 'true');
-            badge.textContent = matchedEntry.cat === 'todos' ? '🎅' : '❄️';
-            matchedEntry.btn.appendChild(badge);
-            matchedEntry.badgeEl = badge;
+          if (MODO_NATAL && matchedEntry.badgeEl) {
+            matchedEntry.badgeEl.classList.remove('opacity-0');
+            matchedEntry.badgeEl.classList.add('opacity-100');
           }
 
           if (!silent) {
@@ -2244,7 +2274,8 @@
 
       function computeScrollSpyCategory() {
         var vh = cachedViewportHeight;
-        var triggerLine = vh * 0.35;
+        // Linha fixa em pixels (imune ao sobe-e-desce da barra de endereço do Safari iOS)
+        var triggerLine = 220;
         var HYSTERESIS_HALF = 15; // 30px de margem total anti-oscilação
 
         // Regra do final da página para ativar Bebidas
@@ -2385,7 +2416,7 @@
               btn: btn,
               cat: cat,
               emojiEl: btn.querySelector('.tab-emoji'),
-              badgeEl: null,
+              badgeEl: btn.querySelector('.christmas-tab-badge'),
             });
             btn.addEventListener('click', function () {
               setActiveTab(cat, true);
