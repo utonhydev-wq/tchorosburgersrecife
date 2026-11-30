@@ -254,12 +254,6 @@
         animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
 
-      /* Renderização sob demanda para seções inferiores do cardápio */
-      .menu-section-lazy {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 280px;
-      }
-
       /* Plaquinha pendurada de Aberto / Fechado (100% GPU: transform & opacity) */
       @keyframes signSwing {
         0%,
@@ -1261,7 +1255,7 @@
               role="tablist"
               aria-label="Categorias do cardápio"
               aria-orientation="vertical"
-              class="sticky-menu-bar flex shrink-0 flex-col items-end gap-2"
+              class="sticky-menu-bar flex min-w-[118px] shrink-0 flex-col items-end gap-2 sm:min-w-[144px]"
             >
               <button
                 type="button"
@@ -2029,14 +2023,10 @@
               })
               .join('');
 
-            var lazyClass = sectionIdx > 0 ? ' menu-section-lazy' : '';
-
             return (
               '<section data-menu-section="' +
               escapeHtml(category.id) +
-              '" class="menu-panel-enter' +
-              lazyClass +
-              ' rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
+              '" class="menu-panel-enter rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
               '<div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-b border-white/[0.08] pb-2.5 sm:mb-3 sm:gap-x-3 sm:pb-3">' +
               '<h3 class="font-display text-sm font-extrabold tracking-tight text-white sm:text-lg">' +
               escapeHtml(category.title) +
@@ -2074,9 +2064,20 @@
         refreshScrollMetrics();
       }
 
+      var SECTION_ORDER = [
+        'todos',
+        'burgers',
+        'hotdog',
+        'porcoes',
+        'espetinhos',
+        'bebidas',
+      ];
       var currentMenuFilter = 'all';
-      var lastHighlightedCategory = null;
+      var currentActiveCategory = null;
+      var pendingScrollCategory = null;
       var scrollSpyRafId = null;
+      var scrollSpyDebounceTimer = null;
+      var scrollSpyLockUntil = 0;
       var lastEmojiBurstTime = 0;
 
       var CATEGORY_EMOJIS = {
@@ -2187,112 +2188,157 @@
         document.body.appendChild(frag);
       }
 
-      function highlightSidebarCategory(activeCat, options) {
+      function highlightSidebarCategory(newCategory, options) {
         var opts = options || {};
         var isManualClick = Boolean(opts.isManualClick);
         var silent = Boolean(opts.silent);
+        var targetCat = newCategory === 'all' ? 'todos' : newCategory;
 
-        if (!isManualClick && lastHighlightedCategory === activeCat) return;
-        lastHighlightedCategory = activeCat;
+        if (!isManualClick && targetCat === currentActiveCategory) return;
+        currentActiveCategory = targetCat;
 
+        // 1. Limpeza obrigatória: remove destaque e floco de neve de TODOS os botões
         var matchedEntry = null;
         for (var i = 0; i < cachedMenuTabs.length; i++) {
           var tab = cachedMenuTabs[i];
-          var isMatch =
-            tab.cat === activeCat || (activeCat === 'all' && tab.cat === 'todos');
+          tab.btn.setAttribute('aria-selected', 'false');
+          tab.btn.className = TAB_INACTIVE_CLASS;
 
-          tab.btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-          tab.btn.className = isMatch ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS;
-
-          // Enfeite sutil de floco de neve ao lado da aba ativa no Modo Natal
-          if (MODO_NATAL && isMatch) {
-            if (!tab.badgeEl) {
-              var badge = document.createElement('span');
-              badge.className = 'christmas-tab-badge ml-1 text-[11px]';
-              badge.setAttribute('aria-hidden', 'true');
-              badge.textContent = tab.cat === 'todos' ? '🎅' : '❄️';
-              tab.btn.appendChild(badge);
-              tab.badgeEl = badge;
+          var badges = tab.btn.querySelectorAll('.christmas-tab-badge');
+          for (var b = 0; b < badges.length; b++) {
+            if (badges[b].parentNode) {
+              badges[b].parentNode.removeChild(badges[b]);
             }
-          } else if (tab.badgeEl) {
-            if (tab.badgeEl.parentNode) {
-              tab.badgeEl.parentNode.removeChild(tab.badgeEl);
-            }
-            tab.badgeEl = null;
           }
+          tab.badgeEl = null;
 
-          if (isMatch) matchedEntry = tab;
+          if (tab.cat === targetCat) {
+            matchedEntry = tab;
+          }
         }
 
-        if (!silent && matchedEntry) {
-          triggerCategoryEmojiBurst(
-            activeCat,
-            matchedEntry.btn,
-            matchedEntry.emojiEl,
-            isManualClick
-          );
+        // 2. Aplica destaque exclusivamente no único botão vencedor
+        if (matchedEntry) {
+          matchedEntry.btn.setAttribute('aria-selected', 'true');
+          matchedEntry.btn.className = TAB_ACTIVE_CLASS;
+
+          if (MODO_NATAL) {
+            var badge = document.createElement('span');
+            badge.className = 'christmas-tab-badge ml-1 text-[11px]';
+            badge.setAttribute('aria-hidden', 'true');
+            badge.textContent = matchedEntry.cat === 'todos' ? '🎅' : '❄️';
+            matchedEntry.btn.appendChild(badge);
+            matchedEntry.badgeEl = badge;
+          }
+
+          if (!silent) {
+            triggerCategoryEmojiBurst(
+              targetCat,
+              matchedEntry.btn,
+              matchedEntry.emojiEl,
+              isManualClick
+            );
+          }
         }
       }
 
-      function updateActiveCategoryOnScroll(silent) {
-        if (currentMenuFilter !== 'all') return;
-        if (!cachedMenuSections.length) return;
-
+      function computeScrollSpyCategory() {
         var vh = cachedViewportHeight;
-        var refLine = vh * 0.4;
-        var spyOpts = { isManualClick: false, silent: Boolean(silent) };
+        var triggerLine = vh * 0.35;
+        var HYSTERESIS_HALF = 15; // 30px de margem total anti-oscilação
 
-        // 1. Regra obrigatória para Bebidas (topo acima de 75% da tela ou fim da página)
+        // Regra do final da página para ativar Bebidas
         var scrollTop =
           window.scrollY ||
           window.pageYOffset ||
           document.documentElement.scrollTop ||
           0;
         var docHeight = document.documentElement.scrollHeight;
-        var nearPageBottom = scrollTop + vh >= docHeight - 80;
-
-        if (cachedBebidasSection) {
-          var bebidasRect = cachedBebidasSection.getBoundingClientRect();
-          if (bebidasRect.top < vh * 0.75 || nearPageBottom) {
-            highlightSidebarCategory('bebidas', spyOpts);
-            return;
-          }
-        } else if (nearPageBottom) {
-          highlightSidebarCategory('bebidas', spyOpts);
-          return;
+        if (scrollTop + vh >= docHeight - 60) {
+          return 'bebidas';
         }
 
-        // Se ainda estiver no topo da página (antes de entrar no cardápio), destaca "Todos"
-        var firstRect = cachedMenuSections[0].el.getBoundingClientRect();
-        if (firstRect.top > vh * 0.75) {
-          highlightSidebarCategory('todos', spyOpts);
-          return;
-        }
-
-        // 2. Verifica qual seção está mais próxima da linha de referência (40% da tela)
-        var closestCategory = 'burgers';
-        var minDistance = Infinity;
+        // Percorre todas as seções em ordem fixa e escolhe apenas a última cujo top <= triggerLine
+        var currentIdx = SECTION_ORDER.indexOf(currentActiveCategory);
+        var winner = 'todos';
 
         for (var i = 0; i < cachedMenuSections.length; i++) {
           var sec = cachedMenuSections[i];
-          var rect = sec.el.getBoundingClientRect();
-          var distance = 0;
+          var secOrderIdx = SECTION_ORDER.indexOf(sec.cat);
+          var rectTop = sec.el.getBoundingClientRect().top;
 
-          if (rect.top > refLine) {
-            distance = rect.top - refLine;
-          } else if (rect.bottom < refLine) {
-            distance = refLine - rect.bottom;
-          } else {
-            distance = 0;
+          var threshold = triggerLine;
+          if (currentIdx !== -1) {
+            if (secOrderIdx > currentIdx) {
+              threshold = triggerLine - HYSTERESIS_HALF;
+            } else if (secOrderIdx <= currentIdx) {
+              threshold = triggerLine + HYSTERESIS_HALF;
+            }
           }
 
-          if (distance < minDistance) {
-            minDistance = distance;
-            closestCategory = sec.cat;
+          if (rectTop <= threshold) {
+            winner = sec.cat;
           }
         }
 
-        highlightSidebarCategory(closestCategory, spyOpts);
+        return winner;
+      }
+
+      function updateActiveCategoryOnScroll(silent) {
+        if (currentMenuFilter !== 'all') return;
+        if (!cachedMenuSections.length) return;
+
+        if (silent) {
+          var initialCategory = computeScrollSpyCategory();
+          highlightSidebarCategory(initialCategory, {
+            isManualClick: false,
+            silent: true,
+          });
+          return;
+        }
+
+        if (Date.now() < scrollSpyLockUntil) return;
+
+        var newCategory = computeScrollSpyCategory();
+
+        // Se permanece na categoria atual, cancela qualquer troca pendente
+        if (newCategory === currentActiveCategory) {
+          if (scrollSpyDebounceTimer !== null) {
+            clearTimeout(scrollSpyDebounceTimer);
+            scrollSpyDebounceTimer = null;
+          }
+          pendingScrollCategory = null;
+          return;
+        }
+
+        // Mantém o timer rodando se o candidato for o mesmo durante os 100ms
+        if (
+          pendingScrollCategory === newCategory &&
+          scrollSpyDebounceTimer !== null
+        ) {
+          return;
+        }
+
+        pendingScrollCategory = newCategory;
+        if (scrollSpyDebounceTimer !== null) {
+          clearTimeout(scrollSpyDebounceTimer);
+        }
+
+        // Trava anti-oscilação global: debounce de 100ms antes de confirmar a troca
+        scrollSpyDebounceTimer = setTimeout(function () {
+          scrollSpyDebounceTimer = null;
+          if (currentMenuFilter !== 'all') return;
+          if (Date.now() < scrollSpyLockUntil) return;
+
+          var confirmedCategory = computeScrollSpyCategory();
+          pendingScrollCategory = null;
+          if (confirmedCategory !== currentActiveCategory) {
+            highlightSidebarCategory(confirmedCategory, {
+              isManualClick: false,
+              silent: false,
+            });
+          }
+        }, 100);
       }
 
       function scheduleScrollSpyUpdate() {
@@ -2313,8 +2359,15 @@
         function setActiveTab(rawCategory, shouldScroll) {
           currentMenuFilter = rawCategory === 'todos' ? 'all' : rawCategory;
 
+          if (scrollSpyDebounceTimer !== null) {
+            clearTimeout(scrollSpyDebounceTimer);
+            scrollSpyDebounceTimer = null;
+          }
+          pendingScrollCategory = null;
+          scrollSpyLockUntil = shouldScroll ? Date.now() + 550 : 0;
+
           renderMenu(rawCategory);
-          lastHighlightedCategory = null;
+          currentActiveCategory = null;
           highlightSidebarCategory(rawCategory, { isManualClick: true });
 
           if (shouldScroll && cachedMenuSectionEl) {
