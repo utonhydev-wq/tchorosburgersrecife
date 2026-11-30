@@ -54,8 +54,7 @@
       content="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
     />
 
-    <!-- Preconnect para carregamento rápido da logo e fontes -->
-    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
+    <!-- Google Fonts: Outfit (Display) + Plus Jakarta Sans (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -94,8 +93,8 @@
       };
     </script>
 
-    <!-- Lucide Icons via CDN (defer para não bloquear a renderização inicial) -->
-    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
       :root {
@@ -103,17 +102,8 @@
       }
 
       html,
-      body,
-      .main-shell {
+      body {
         overflow-x: clip;
-      }
-
-      a,
-      button,
-      [role='button'],
-      [role='tab'] {
-        -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
       }
 
       body {
@@ -144,7 +134,7 @@
       @keyframes fadeUp {
         from {
           opacity: 0;
-          transform: translate3d(0, 12px, 0);
+          transform: translateY(12px);
         }
         to {
           opacity: 1;
@@ -155,11 +145,11 @@
       @keyframes tabFadeIn {
         from {
           opacity: 0;
-          transform: translate3d(0, 6px, 0);
+          transform: translateY(6px);
         }
         to {
           opacity: 1;
-          transform: translate3d(0, 0, 0);
+          transform: translateY(0);
         }
       }
 
@@ -242,11 +232,11 @@
       @keyframes modalIn {
         from {
           opacity: 0;
-          transform: translate3d(0, 8px, 0) scale(0.95);
+          transform: scale(0.95) translateY(8px);
         }
         to {
           opacity: 1;
-          transform: translate3d(0, 0, 0) scale(1);
+          transform: scale(1) translateY(0);
         }
       }
 
@@ -254,40 +244,40 @@
         animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
 
-      /* Renderização sob demanda para seções inferiores do cardápio */
-      .menu-section-lazy {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 280px;
-      }
-
-      /* Plaquinha pendurada de Aberto / Fechado (100% GPU: transform & opacity) */
+      /* Plaquinha pendurada de Aberto / Fechado */
       @keyframes signSwing {
         0%,
         100% {
-          transform: translate3d(0, 0, 0) rotate(-1.4deg);
+          transform: rotate(-1.4deg);
         }
         50% {
-          transform: translate3d(0, 0, 0) rotate(1.4deg);
+          transform: rotate(1.4deg);
         }
       }
 
-      @keyframes openGlowOpacity {
+      @keyframes openGlow {
         0%,
         100% {
-          opacity: 0;
+          box-shadow: 0 0 12px rgba(52, 211, 153, 0.35), inset 0 0 8px rgba(52, 211, 153, 0.12);
+          border-color: rgba(52, 211, 153, 0.78);
         }
         50% {
-          opacity: 1;
+          box-shadow: 0 0 20px rgba(52, 211, 153, 0.6), inset 0 0 12px rgba(52, 211, 153, 0.22);
+          border-color: rgba(110, 231, 183, 0.95);
         }
       }
 
       @keyframes closedBreathe {
         0%,
         100% {
-          opacity: 0.84;
+          opacity: 0.86;
+          box-shadow: 0 0 8px rgba(239, 68, 68, 0.2), inset 0 0 6px rgba(239, 68, 68, 0.08);
+          border-color: rgba(239, 68, 68, 0.55);
         }
         50% {
           opacity: 1;
+          box-shadow: 0 0 14px rgba(239, 68, 68, 0.36), inset 0 0 9px rgba(239, 68, 68, 0.14);
+          border-color: rgba(248, 113, 113, 0.8);
         }
       }
 
@@ -307,25 +297,10 @@
       }
 
       .sign-open-glow {
-        position: relative;
-        box-shadow: 0 0 12px rgba(52, 211, 153, 0.35), inset 0 0 8px rgba(52, 211, 153, 0.12);
-      }
-
-      .sign-open-glow::before,
-      .christmas-sign-open::before {
-        content: '';
-        position: absolute;
-        inset: -1px;
-        border-radius: inherit;
-        border: 1px solid rgba(110, 231, 183, 0.95);
-        box-shadow: 0 0 20px rgba(52, 211, 153, 0.58), inset 0 0 12px rgba(52, 211, 153, 0.22);
-        pointer-events: none;
-        opacity: 0;
-        animation: openGlowOpacity 2.4s ease-in-out infinite;
+        animation: openGlow 2.4s ease-in-out infinite;
       }
 
       .sign-closed-breathe {
-        box-shadow: 0 0 12px rgba(239, 68, 68, 0.3), inset 0 0 7px rgba(239, 68, 68, 0.12);
         animation: closedBreathe 3.4s ease-in-out infinite;
       }
 
@@ -353,16 +328,16 @@
 
       @keyframes emojiPop {
         0% {
-          transform: translate3d(0, 0, 0) scale(1);
+          transform: scale(1);
         }
         40% {
-          transform: translate3d(0, 0, 0) scale(1.36) rotate(-8deg);
+          transform: scale(1.36) rotate(-8deg);
         }
         75% {
-          transform: translate3d(0, 0, 0) scale(0.92) rotate(4deg);
+          transform: scale(0.92) rotate(4deg);
         }
         100% {
-          transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+          transform: scale(1) rotate(0deg);
         }
       }
 
@@ -375,6 +350,7 @@
         -webkit-user-select: none;
         z-index: 50;
         line-height: 1;
+        will-change: transform, opacity;
         animation: emojiBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
@@ -387,238 +363,112 @@
         animation: emojiPop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
       }
 
-      /* ===========================================================
-         === INÍCIO TEMA DE NATAL (REMOVER OU DESATIVAR EM JANEIRO) ===
-         Para voltar ao visual comum rapidamente, basta mudar
-         `const MODO_NATAL = false;` no topo do <script> ou remover
-         este bloco de CSS e os blocos marcados com DECORAÇÃO NATAL.
-      =========================================================== */
-      body.christmas-theme {
-        background-color: #0d0d0d;
-        background-image:
-          radial-gradient(ellipse 95% 460px at 50% -100px, rgba(74, 13, 13, 0.85), rgba(20, 10, 9, 0.5) 55%, transparent 82%),
-          radial-gradient(ellipse 42% 55% at 0% 25%, rgba(74, 13, 13, 0.36), transparent 70%),
-          radial-gradient(ellipse 42% 55% at 100% 25%, rgba(74, 13, 13, 0.36), transparent 70%),
-          radial-gradient(ellipse 70% 340px at 50% 100%, rgba(255, 107, 0, 0.12), transparent 65%);
+      /* INÍCIO NATAL */
+      /* 1. Neve discreta ultra-leve (GPU: translate3d + opacity) */
+      .xmas-snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+        overflow: hidden;
       }
 
-      body:not(.christmas-theme) .christmas-only {
-        display: none !important;
+      @keyframes xmasSnowFall {
+        0% {
+          transform: translate3d(0, -12px, 0);
+          opacity: 0;
+        }
+        10% {
+          opacity: var(--op, 0.4);
+        }
+        90% {
+          opacity: var(--op, 0.4);
+        }
+        100% {
+          transform: translate3d(var(--drift, 14px), 105vh, 0);
+          opacity: 0;
+        }
       }
 
-      /* Moldura fina natalina vermelha & dourada nos cards */
-      body.christmas-theme .christmas-border {
-        border-color: rgba(220, 38, 38, 0.36) !important;
-        box-shadow:
-          0 0 0 1px rgba(245, 158, 11, 0.14) inset,
-          0 10px 28px rgba(0, 0, 0, 0.38);
+      .xmas-flake {
+        position: absolute;
+        top: -10px;
+        left: var(--x, 50%);
+        width: var(--sz, 3px);
+        height: var(--sz, 3px);
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+        will-change: transform, opacity;
+        animation: xmasSnowFall var(--dur, 14s) linear var(--del, 0s) infinite;
       }
 
-      body.christmas-theme .christmas-border:hover {
-        border-color: rgba(250, 204, 21, 0.5) !important;
+      /* 2. Luzes pisca-pisca suaves no topo */
+      @keyframes xmasBulbGlow {
+        0%,
+        100% {
+          opacity: 0.42;
+          filter: drop-shadow(0 0 2px var(--glow, rgba(250, 204, 21, 0.45)));
+        }
+        50% {
+          opacity: 1;
+          filter: drop-shadow(0 0 7px var(--glow, rgba(250, 204, 21, 0.85)));
+        }
       }
 
-      /* Brilho de pisca-pisca dourado/vermelho nos botões */
-      body.christmas-theme .christmas-btn {
+      .xmas-bulb {
+        will-change: opacity, filter;
+        animation: xmasBulbGlow var(--bdur, 3s) ease-in-out var(--bdel, 0s) infinite;
+      }
+
+      /* 3. Gorro de Natal na logo (balanço bem sutil) */
+      @keyframes xmasHatSway {
+        0%,
+        100% {
+          transform: rotate(-4deg);
+        }
+        50% {
+          transform: rotate(2deg);
+        }
+      }
+
+      .xmas-santa-hat {
+        transform-origin: 45% 85%;
+        will-change: transform;
+        animation: xmasHatSway 4.8s ease-in-out infinite;
+      }
+
+      /* 4. Brilho dourado (shimmer) ao tocar/passar o mouse nos botões */
+      .xmas-shimmer {
         position: relative;
         overflow: hidden;
       }
 
-      body.christmas-theme .christmas-btn::after {
+      .xmas-shimmer::after {
         content: '';
-        position: absolute;
-        inset: -2px;
-        background: linear-gradient(
-          115deg,
-          transparent 20%,
-          rgba(253, 224, 71, 0.32) 45%,
-          rgba(248, 113, 113, 0.28) 55%,
-          transparent 80%
-        );
-        transform: translate3d(-125%, 0, 0);
-        transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-        pointer-events: none;
-      }
-
-      body.christmas-theme .christmas-btn:hover::after,
-      body.christmas-theme .christmas-btn:active::after {
-        transform: translate3d(125%, 0, 0);
-      }
-
-      body.christmas-theme .christmas-btn:hover,
-      body.christmas-theme .christmas-btn:active {
-        box-shadow:
-          0 0 16px rgba(250, 204, 21, 0.42),
-          0 0 26px rgba(220, 38, 38, 0.32) !important;
-      }
-
-      /* Destaque vermelho-natalino com sombra dourada no aviso */
-      body.christmas-theme .christmas-headline {
-        color: #ff3b30 !important;
-        text-shadow:
-          0 0 18px rgba(250, 204, 21, 0.52),
-          0 2px 6px rgba(0, 0, 0, 0.85);
-      }
-
-      /* Pisca-pisca sutil (fairy lights) */
-      @keyframes fairyTwinkle {
-        0%,
-        100% {
-          opacity: 0.45;
-          transform: scale(0.92);
-        }
-        50% {
-          opacity: 1;
-          transform: scale(1.18);
-        }
-      }
-
-      @keyframes ornamentSway {
-        0%,
-        100% {
-          transform: rotate(-3deg);
-        }
-        50% {
-          transform: rotate(3deg);
-        }
-      }
-
-      @keyframes snowFall {
-        0% {
-          transform: translate3d(0, -10vh, 0);
-          opacity: 0;
-        }
-        12% {
-          opacity: var(--op, 0.38);
-        }
-        88% {
-          opacity: var(--op, 0.38);
-        }
-        100% {
-          transform: translate3d(var(--drift, 24px), 108vh, 0);
-          opacity: 0;
-        }
-      }
-
-      @keyframes emberRise {
-        0% {
-          transform: translate3d(0, 105vh, 0) scale(0.7);
-          opacity: 0;
-        }
-        18% {
-          opacity: var(--op, 0.55);
-        }
-        82% {
-          opacity: var(--op, 0.35);
-        }
-        100% {
-          transform: translate3d(var(--drift, -18px), -8vh, 0) scale(0.25);
-          opacity: 0;
-        }
-      }
-
-      @keyframes signSnowDrift {
-        0% {
-          transform: translate3d(0, 0, 0);
-        }
-        100% {
-          transform: translate3d(0, 24px, 0);
-        }
-      }
-
-      #christmas-atmosphere {
-        contain: layout style;
-      }
-
-      .fairy-a {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: fairyTwinkle 2.4s ease-in-out infinite;
-      }
-
-      .fairy-b {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: fairyTwinkle 2.9s ease-in-out 0.9s infinite;
-      }
-
-      .fairy-c {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: fairyTwinkle 3.3s ease-in-out 1.6s infinite;
-      }
-
-      .ornament-sway {
-        transform-box: fill-box;
-        transform-origin: top center;
-        animation: ornamentSway 4.2s ease-in-out infinite;
-      }
-
-      .snow-particle {
-        position: absolute;
-        top: 0;
-        border-radius: 9999px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 70%, transparent 100%);
-        pointer-events: none;
-        animation: snowFall var(--dur, 12s) linear var(--delay, 0s) infinite;
-      }
-
-      .ember-spark {
-        position: absolute;
-        top: 0;
-        border-radius: 9999px;
-        background: radial-gradient(circle, #fde047 0%, #ff6b00 55%, transparent 100%);
-        box-shadow: 0 0 6px rgba(255, 107, 0, 0.65);
-        pointer-events: none;
-        animation: emberRise var(--dur, 9s) ease-in var(--delay, 0s) infinite;
-      }
-
-      /* Plaquinhas Natalinas (madeira/metal + luzes de Natal + nevasca acelerada por GPU) */
-      .christmas-sign-open {
-        background-image: linear-gradient(180deg, rgba(6, 78, 59, 0.94) 0%, rgba(4, 47, 38, 0.97) 100%);
-        box-shadow: 0 0 14px rgba(52, 211, 153, 0.38), inset 0 0 8px rgba(52, 211, 153, 0.12);
-      }
-
-      .christmas-sign-snow {
         position: absolute;
         inset: 0;
-        border-radius: inherit;
-        overflow: hidden;
         pointer-events: none;
+        background: linear-gradient(
+          112deg,
+          transparent 22%,
+          rgba(250, 204, 21, 0.24) 46%,
+          rgba(255, 255, 255, 0.28) 51%,
+          rgba(250, 204, 21, 0.2) 56%,
+          transparent 78%
+        );
+        transform: translate3d(-125%, 0, 0);
+        opacity: 0;
+        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
       }
 
-      .christmas-sign-snow::before {
-        content: '';
-        position: absolute;
-        inset: -24px 0 0 0;
-        background-image:
-          radial-gradient(1.5px 1.5px at 18% 25%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
-          radial-gradient(1.2px 1.2px at 76% 65%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
-        background-size: 24px 24px, 24px 24px;
-        animation: signSnowDrift 4.5s linear infinite;
+      .xmas-shimmer:hover::after,
+      .xmas-shimmer:active::after,
+      .xmas-shimmer:focus-visible::after {
+        transform: translate3d(125%, 0, 0);
+        opacity: 1;
       }
-
-      .christmas-sign-closed {
-        background-image: linear-gradient(180deg, rgba(69, 10, 10, 0.94) 0%, rgba(31, 7, 7, 0.97) 100%);
-      }
-      /* === FIM TEMA DE NATAL === */
-
-      /* Pausa automática das animações contínuas quando a aba está em segundo plano */
-      body.animations-paused .pulse-ring,
-      body.animations-paused .sign-open-swing,
-      body.animations-paused .sign-open-glow::before,
-      body.animations-paused .christmas-sign-open::before,
-      body.animations-paused .christmas-sign-snow::before,
-      body.animations-paused .sign-closed-breathe,
-      body.animations-paused .sign-closed-dot,
-      body.animations-paused .fairy-a,
-      body.animations-paused .fairy-b,
-      body.animations-paused .fairy-c,
-      body.animations-paused .ornament-sway,
-      body.animations-paused .snow-particle,
-      body.animations-paused .ember-spark {
-        animation-play-state: paused !important;
-      }
+      /* FIM NATAL */
 
       /* Respect reduced motion preferences */
       @media (prefers-reduced-motion: reduce) {
@@ -627,154 +477,83 @@
         .pulse-ring,
         .modal-enter,
         .sign-open-swing,
-        .sign-open-glow::before,
-        .christmas-sign-open::before,
-        .christmas-sign-snow::before,
+        .sign-open-glow,
         .sign-closed-breathe,
         .sign-closed-dot,
         .emoji-burst-particle,
         .tab-emoji-pop,
-        .fairy-a,
-        .fairy-b,
-        .fairy-c,
-        .ornament-sway,
-        .snow-particle,
-        .ember-spark {
+        .xmas-flake,
+        .xmas-bulb,
+        .xmas-santa-hat {
           animation: none !important;
           transition: none !important;
+        }
+        .xmas-snow,
+        .xmas-shimmer::after {
+          display: none !important;
         }
       }
     </style>
   </head>
 
-  <body class="christmas-theme ember-backdrop min-h-screen selection:bg-ember-500/30 selection:text-white">
-    <!-- === INÍCIO DECORAÇÃO NATAL (ATMOSFERA + MOLDURA PINHEIRO/PISCA-PISCA) === -->
-    <div
-      id="christmas-atmosphere"
-      class="snow-effect christmas-only pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      aria-hidden="true"
-    ></div>
+  <body class="ember-backdrop relative min-h-screen selection:bg-ember-500/30 selection:text-white">
+    <!-- INÍCIO NATAL -->
+    <!-- Neve discreta em queda (18 flocos CSS ultra-leves) -->
+    <div class="xmas-snow" aria-hidden="true">
+      <span class="xmas-flake" style="--x: 4%; --sz: 3px; --op: 0.38; --dur: 14s; --del: -2s; --drift: 14px;"></span>
+      <span class="xmas-flake" style="--x: 10%; --sz: 2px; --op: 0.28; --dur: 17s; --del: -9s; --drift: -12px;"></span>
+      <span class="xmas-flake" style="--x: 16%; --sz: 4px; --op: 0.45; --dur: 13s; --del: -5s; --drift: 16px;"></span>
+      <span class="xmas-flake" style="--x: 22%; --sz: 2px; --op: 0.30; --dur: 19s; --del: -12s; --drift: -10px;"></span>
+      <span class="xmas-flake" style="--x: 28%; --sz: 3px; --op: 0.42; --dur: 15s; --del: -1s; --drift: 12px;"></span>
+      <span class="xmas-flake" style="--x: 34%; --sz: 5px; --op: 0.50; --dur: 12s; --del: -7s; --drift: -16px;"></span>
+      <span class="xmas-flake" style="--x: 41%; --sz: 2px; --op: 0.26; --dur: 18s; --del: -14s; --drift: 10px;"></span>
+      <span class="xmas-flake" style="--x: 47%; --sz: 3px; --op: 0.40; --dur: 14.5s; --del: -4s; --drift: -14px;"></span>
+      <span class="xmas-flake" style="--x: 53%; --sz: 4px; --op: 0.48; --dur: 13.5s; --del: -10s; --drift: 18px;"></span>
+      <span class="xmas-flake" style="--x: 59%; --sz: 2px; --op: 0.32; --dur: 16.5s; --del: -6s; --drift: -12px;"></span>
+      <span class="xmas-flake" style="--x: 65%; --sz: 3px; --op: 0.36; --dur: 15.5s; --del: -13s; --drift: 15px;"></span>
+      <span class="xmas-flake" style="--x: 71%; --sz: 5px; --op: 0.52; --dur: 11.5s; --del: -3s; --drift: -15px;"></span>
+      <span class="xmas-flake" style="--x: 76%; --sz: 2px; --op: 0.25; --dur: 19s; --del: -8s; --drift: 11px;"></span>
+      <span class="xmas-flake" style="--x: 82%; --sz: 4px; --op: 0.44; --dur: 13s; --del: -11s; --drift: -14px;"></span>
+      <span class="xmas-flake" style="--x: 87%; --sz: 3px; --op: 0.35; --dur: 16s; --del: -2.5s; --drift: 12px;"></span>
+      <span class="xmas-flake" style="--x: 92%; --sz: 4px; --op: 0.46; --dur: 14s; --del: -7.5s; --drift: -16px;"></span>
+      <span class="xmas-flake" style="--x: 96%; --sz: 2px; --op: 0.30; --dur: 17.5s; --del: -15s; --drift: -8px;"></span>
+      <span class="xmas-flake" style="--x: 50%; --sz: 3px; --op: 0.34; --dur: 16s; --del: -9.5s; --drift: 13px;"></span>
+    </div>
 
-    <!-- Moldura Superior Natalina (Ramos de Pinheiro Nevados, Pisca-Pisca e Bolas) -->
+    <!-- Fio discreto de luzinhas pisca-pisca no topo -->
     <div
-      class="christmas-only pointer-events-none fixed inset-x-0 top-0 z-10 overflow-hidden"
       aria-hidden="true"
+      class="pointer-events-none absolute left-0 right-0 top-0 z-10 overflow-hidden"
     >
       <svg
-        viewBox="0 0 1200 110"
-        preserveAspectRatio="xMidYMin slice"
-        class="h-16 w-full sm:h-24"
+        viewBox="0 0 1200 28"
+        preserveAspectRatio="none"
+        class="h-6 w-full sm:h-7"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <!-- Ramos de pinheiro à esquerda -->
         <path
-          d="M-20 0 Q120 46 280 28 Q420 12 520 4 L520 -10 L-20 -10 Z"
-          fill="#14532d"
-          opacity="0.88"
+          d="M0 4 Q 100 18 200 6 T 400 6 T 600 6 T 800 6 T 1000 6 T 1200 4"
+          stroke="rgba(255,255,255,0.14)"
+          stroke-width="1.4"
         />
-        <path
-          d="M-10 0 Q135 58 295 34 Q395 18 470 4"
-          stroke="#166534"
-          stroke-width="14"
-          stroke-linecap="round"
-        />
-        <path
-          d="M-5 2 Q130 48 285 28 Q380 14 455 2"
-          stroke="rgba(255,255,255,0.42)"
-          stroke-width="3"
-          stroke-dasharray="14 18"
-          stroke-linecap="round"
-        />
-        <!-- Ramos de pinheiro à direita -->
-        <path
-          d="M1220 0 Q1080 46 920 28 Q780 12 680 4 L680 -10 L1220 -10 Z"
-          fill="#14532d"
-          opacity="0.88"
-        />
-        <path
-          d="M1210 0 Q1065 58 905 34 Q805 18 730 4"
-          stroke="#166534"
-          stroke-width="14"
-          stroke-linecap="round"
-        />
-        <path
-          d="M1205 2 Q1070 48 915 28 Q820 14 745 2"
-          stroke="rgba(255,255,255,0.42)"
-          stroke-width="3"
-          stroke-dasharray="14 18"
-          stroke-linecap="round"
-        />
-        <!-- Fio de pisca-pisca cruzando o topo -->
-        <path
-          d="M0 16 Q200 54 410 22 Q600 -2 790 22 Q1000 54 1200 16"
-          stroke="rgba(250,204,21,0.35)"
-          stroke-width="1.5"
-          fill="none"
-        />
-        <!-- Luzinhas (Fairy Lights) -->
-        <circle cx="72" cy="28" r="4" fill="#FDE047" class="fairy-a" />
-        <circle cx="156" cy="39" r="3.5" fill="#F87171" class="fairy-b" />
-        <circle cx="242" cy="37" r="4" fill="#FB923C" class="fairy-c" />
-        <circle cx="332" cy="29" r="3.5" fill="#4ADE80" class="fairy-a" />
-        <circle cx="435" cy="18" r="3.5" fill="#FDE047" class="fairy-b" />
-        <circle cx="765" cy="18" r="3.5" fill="#FDE047" class="fairy-c" />
-        <circle cx="868" cy="29" r="3.5" fill="#4ADE80" class="fairy-b" />
-        <circle cx="958" cy="37" r="4" fill="#FB923C" class="fairy-a" />
-        <circle cx="1044" cy="39" r="3.5" fill="#F87171" class="fairy-c" />
-        <circle cx="1128" cy="28" r="4" fill="#FDE047" class="fairy-b" />
-        <!-- Bolas de Natal pendentes nos cantos -->
-        <g class="ornament-sway">
-          <line x1="112" y1="32" x2="112" y2="54" stroke="#FACC15" stroke-width="1.4" />
-          <circle cx="112" cy="64" r="10" fill="#dc2626" />
-          <circle cx="109" cy="61" r="3" fill="rgba(255,255,255,0.45)" />
-        </g>
-        <g class="ornament-sway">
-          <line x1="204" y1="38" x2="204" y2="54" stroke="#FACC15" stroke-width="1.2" />
-          <circle cx="204" cy="62" r="8" fill="#f59e0b" />
-          <circle cx="201.5" cy="59.5" r="2.4" fill="rgba(255,255,255,0.5)" />
-        </g>
-        <g class="ornament-sway">
-          <line x1="1088" y1="32" x2="1088" y2="54" stroke="#FACC15" stroke-width="1.4" />
-          <circle cx="1088" cy="64" r="10" fill="#dc2626" />
-          <circle cx="1085" cy="61" r="3" fill="rgba(255,255,255,0.45)" />
-        </g>
-        <g class="ornament-sway">
-          <line x1="996" y1="38" x2="996" y2="54" stroke="#FACC15" stroke-width="1.2" />
-          <circle cx="996" cy="62" r="8" fill="#f59e0b" />
-          <circle cx="993.5" cy="59.5" r="2.4" fill="rgba(255,255,255,0.5)" />
-        </g>
+        <circle class="xmas-bulb" cx="65" cy="12" r="3.4" fill="#ef4444" style="--glow: rgba(239,68,68,0.85); --bdur: 2.8s; --bdel: 0s;" />
+        <circle class="xmas-bulb" cx="165" cy="11" r="3.4" fill="#facc15" style="--glow: rgba(250,204,21,0.85); --bdur: 3.2s; --bdel: -0.9s;" />
+        <circle class="xmas-bulb" cx="265" cy="12" r="3.4" fill="#34d399" style="--glow: rgba(52,211,153,0.85); --bdur: 2.6s; --bdel: -1.6s;" />
+        <circle class="xmas-bulb" cx="365" cy="11" r="3.4" fill="#FF6B00" style="--glow: rgba(255,107,0,0.9); --bdur: 3.4s; --bdel: -0.4s;" />
+        <circle class="xmas-bulb" cx="465" cy="12" r="3.4" fill="#ef4444" style="--glow: rgba(239,68,68,0.85); --bdur: 3.0s; --bdel: -1.2s;" />
+        <circle class="xmas-bulb" cx="565" cy="11" r="3.4" fill="#facc15" style="--glow: rgba(250,204,21,0.85); --bdur: 2.7s; --bdel: -2.1s;" />
+        <circle class="xmas-bulb" cx="665" cy="12" r="3.4" fill="#34d399" style="--glow: rgba(52,211,153,0.85); --bdur: 3.3s; --bdel: -0.6s;" />
+        <circle class="xmas-bulb" cx="765" cy="11" r="3.4" fill="#FF6B00" style="--glow: rgba(255,107,0,0.9); --bdur: 2.9s; --bdel: -1.8s;" />
+        <circle class="xmas-bulb" cx="865" cy="12" r="3.4" fill="#ef4444" style="--glow: rgba(239,68,68,0.85); --bdur: 3.1s; --bdel: -0.3s;" />
+        <circle class="xmas-bulb" cx="965" cy="11" r="3.4" fill="#facc15" style="--glow: rgba(250,204,21,0.85); --bdur: 2.6s; --bdel: -1.4s;" />
+        <circle class="xmas-bulb" cx="1065" cy="12" r="3.4" fill="#34d399" style="--glow: rgba(52,211,153,0.85); --bdur: 3.4s; --bdel: -2.3s;" />
+        <circle class="xmas-bulb" cx="1145" cy="10" r="3.4" fill="#FF6B00" style="--glow: rgba(255,107,0,0.9); --bdur: 2.8s; --bdel: -0.8s;" />
       </svg>
     </div>
+    <!-- FIM NATAL -->
 
-    <!-- Ramos laterais sutis em telas maiores -->
-    <div
-      class="christmas-only pointer-events-none fixed left-0 top-28 z-10 hidden opacity-70 lg:block"
-      aria-hidden="true"
-    >
-      <svg width="56" height="220" viewBox="0 0 56 220" fill="none">
-        <path d="M0 0 Q30 55 12 110 Q26 165 0 220" stroke="#14532d" stroke-width="10" stroke-linecap="round" />
-        <path d="M2 10 Q24 58 10 110 Q20 162 2 210" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="10 14" />
-        <circle cx="19" cy="48" r="3.5" fill="#FDE047" class="fairy-a" />
-        <circle cx="13" cy="112" r="3.5" fill="#F87171" class="fairy-b" />
-        <circle cx="17" cy="170" r="3.5" fill="#FB923C" class="fairy-c" />
-      </svg>
-    </div>
-    <div
-      class="christmas-only pointer-events-none fixed right-0 top-28 z-10 hidden opacity-70 lg:block"
-      aria-hidden="true"
-    >
-      <svg width="56" height="220" viewBox="0 0 56 220" fill="none">
-        <path d="M56 0 Q26 55 44 110 Q30 165 56 220" stroke="#14532d" stroke-width="10" stroke-linecap="round" />
-        <path d="M54 10 Q32 58 46 110 Q36 162 54 210" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="10 14" />
-        <circle cx="37" cy="48" r="3.5" fill="#FDE047" class="fairy-b" />
-        <circle cx="43" cy="112" r="3.5" fill="#F87171" class="fairy-c" />
-        <circle cx="39" cy="170" r="3.5" fill="#FB923C" class="fairy-a" />
-      </svg>
-    </div>
-    <!-- === FIM DECORAÇÃO NATAL === -->
-
-    <div class="main-shell relative z-10 mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8">
+    <div class="relative z-20 mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8">
       <!-- Botões de Ação Rápida (Canto Superior Direito) -->
       <div
         class="mb-2 flex w-full items-center justify-end gap-2 sm:mb-0"
@@ -785,7 +564,7 @@
           type="button"
           aria-label="Compartilhar Bio Site"
           title="Compartilhar"
-          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/95 text-zinc-100 transition-colors duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-400 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-zinc-100 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-400 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -811,7 +590,7 @@
           type="button"
           aria-label="Exibir QR Code do Bio Site"
           title="QR Code"
-          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/95 text-ember-400 transition-colors duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-ember-400 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -844,64 +623,51 @@
       <!-- 1. CABEÇALHO (HEADER)                                     -->
       <!-- ========================================================= -->
       <header class="animate-fade-up flex flex-col items-center text-center sm:-mt-3">
-        <!-- Logo Circular com borda laranja sutil, brilho, gorro natalino e fallback elegante -->
-        <div class="relative mb-5 mt-3">
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute -inset-2.5 rounded-full bg-gradient-to-tr from-red-700/35 via-ember-500/35 to-ember-gold/30 blur-xl"
-          ></div>
-
-          <!-- === INÍCIO DECORAÇÃO NATAL: GORRO DO PAPAI NOEL NA LOGO === -->
+        <!-- Logo Circular com borda laranja sutil, brilho e fallback elegante -->
+        <div class="relative mb-5">
+          <!-- INÍCIO NATAL -->
+          <!-- Gorro de Papai Noel no topo da logo com balanço suave -->
           <svg
-            viewBox="0 0 100 84"
-            class="christmas-only pointer-events-none absolute -right-3 -top-7 z-20 h-16 w-20 rotate-[16deg] drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)] sm:-right-4 sm:-top-8 sm:h-20 sm:w-24"
             aria-hidden="true"
+            viewBox="0 0 64 52"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="xmas-santa-hat pointer-events-none absolute -right-2.5 -top-5 z-20 h-11 w-14 select-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.55)] sm:-right-3 sm:-top-6 sm:h-12 sm:w-16"
           >
-            <defs>
-              <linearGradient id="santaRed" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ef4444" />
-                <stop offset="65%" stop-color="#b91c1c" />
-                <stop offset="100%" stop-color="#7f1d1d" />
-              </linearGradient>
-            </defs>
-            <!-- Corpo do gorro -->
             <path
-              d="M16 58 C24 22, 56 8, 86 24 C74 30, 74 44, 78 52 C64 40, 46 46, 16 58 Z"
-              fill="url(#santaRed)"
+              d="M11 33 C15 14, 33 4, 51 14 C55 16.5, 57 21, 55 26 C51 22, 46 21, 41 24 C36 27, 36 31, 39 36 Z"
+              fill="#dc2626"
             />
-            <!-- Brilho suave do tecido -->
             <path
-              d="M28 45 C36 25, 55 18, 72 22"
-              stroke="rgba(255,255,255,0.22)"
-              stroke-width="3"
-              stroke-linecap="round"
-              fill="none"
-            />
-            <!-- Pompom branco -->
-            <circle cx="84" cy="27" r="9.5" fill="#f8fafc" />
-            <circle cx="81.5" cy="24.5" r="3" fill="#ffffff" />
-            <!-- Barra fofa branca na base -->
-            <rect x="8" y="51" width="66" height="16" rx="8" fill="#f8fafc" />
-            <path
-              d="M16 57 H64"
-              stroke="rgba(203,213,225,0.55)"
+              d="M14 31 C18 16, 33 8, 48 15"
+              stroke="#f87171"
               stroke-width="2"
               stroke-linecap="round"
+              opacity="0.45"
             />
+            <rect
+              x="6"
+              y="30"
+              width="37"
+              height="10"
+              rx="5"
+              transform="rotate(14 6 30)"
+              fill="#f8fafc"
+            />
+            <circle cx="56" cy="25" r="5.2" fill="#f8fafc" />
           </svg>
-          <!-- === FIM DECORAÇÃO NATAL: GORRO NA LOGO === -->
-
+          <!-- FIM NATAL -->
           <div
-            class="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-ember-500/75 bg-charcoal-900 shadow-[0_0_28px_rgba(255,107,0,0.3)] sm:h-32 sm:w-32"
+            aria-hidden="true"
+            class="pointer-events-none absolute -inset-2 rounded-full bg-gradient-to-tr from-ember-red/30 via-ember-500/35 to-ember-gold/25 blur-xl"
+          ></div>
+          <div
+            class="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-ember-500/70 bg-charcoal-900 shadow-[0_0_28px_rgba(255,107,0,0.28)] sm:h-32 sm:w-32"
           >
             <img
               id="brand-logo-img"
               src="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
               alt="Logo Tchoro’s Burger"
-              width="128"
-              height="128"
-              fetchpriority="high"
-              decoding="async"
               referrerpolicy="no-referrer"
               class="h-full w-full object-cover"
               onerror="handleLogoFallback()"
@@ -925,10 +691,9 @@
 
         <!-- Nome da Marca -->
         <h1
-          class="text-balance inline-flex items-center justify-center gap-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+          class="text-balance font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
         >
-          <span>Tchoro’s Burger</span>
-          <span class="christmas-only text-2xl sm:text-3xl" aria-hidden="true">🎄</span>
+          Tchoro’s Burger
         </h1>
 
         <!-- Slogan -->
@@ -949,31 +714,17 @@
         <div
           role="note"
           aria-label="Aviso importante sobre entregas"
-          class="christmas-border relative mt-6 w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#2a0c0a] via-[#140a09] to-[#0f0f0f] px-5 pb-5 pt-6 text-center shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+          class="mt-6 w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#2a0c0a] via-[#140a09] to-[#0f0f0f] px-5 pb-5 pt-6 text-center shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
         >
-          <!-- === INÍCIO DECORAÇÃO NATAL: GELO / NEVE NO TOPO DO AVISO === -->
-          <svg
-            viewBox="0 0 600 22"
-            preserveAspectRatio="none"
-            class="christmas-only pointer-events-none absolute inset-x-0 top-0 h-4 w-full opacity-80"
-            aria-hidden="true"
-          >
-            <path
-              d="M0 0 H600 V8 Q565 18 530 10 Q490 2 450 13 Q405 21 360 10 Q315 2 270 14 Q225 22 180 11 Q135 2 90 13 Q45 20 0 9 Z"
-              fill="rgba(248,250,252,0.88)"
-            />
-          </svg>
-          <!-- === FIM DECORAÇÃO NATAL === -->
-          <div class="relative flex flex-col items-center">
+          <div class="flex flex-col items-center">
             <p
               class="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FACC15]"
             >
               <i data-lucide="shopping-bag" class="h-3.5 w-3.5 shrink-0"></i>
               <span>RETIRADA NO LOCAL</span>
-              <span class="christmas-only text-[13px] leading-none" aria-hidden="true">❄️</span>
             </p>
             <p
-              class="christmas-headline mt-2 font-display text-2xl font-black uppercase leading-none tracking-tight text-white sm:text-[32px]"
+              class="mt-2 font-display text-2xl font-black uppercase leading-none tracking-tight text-white sm:text-[32px]"
             >
               NÃO FAZEMOS ENTREGAS!
             </p>
@@ -983,7 +734,7 @@
           </div>
           <div
             aria-hidden="true"
-            class="mx-auto mt-5 h-px w-full bg-gradient-to-r from-transparent via-amber-400/25 to-transparent"
+            class="mx-auto mt-5 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent"
           ></div>
         </div>
       </header>
@@ -1014,22 +765,11 @@
             <!-- LOJA 1 -->
             <article
               data-store-id="loja1"
-              class="christmas-border group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 pt-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5 sm:pt-5"
+              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
             >
-              <!-- Tampa de neve e azevinho natalino -->
-              <svg viewBox="0 0 240 14" preserveAspectRatio="none" class="christmas-only pointer-events-none absolute inset-x-0 top-0 h-2.5 w-full opacity-75" aria-hidden="true">
-                <path d="M0 0 H240 V5 Q210 13 180 6 Q145 0 115 8 Q80 14 45 6 Q20 1 0 7 Z" fill="rgba(248,250,252,0.85)" />
-              </svg>
-              <svg viewBox="0 0 28 24" class="christmas-only pointer-events-none absolute right-2 top-2 h-4 w-5 opacity-90" aria-hidden="true">
-                <path d="M14 12 C8 5, 2 7, 3 13 C7 14, 11 14, 14 12 Z" fill="#15803d" />
-                <path d="M14 12 C20 5, 26 7, 25 13 C21 14, 17 14, 14 12 Z" fill="#16a34a" />
-                <circle cx="14" cy="13" r="2.6" fill="#dc2626" />
-                <circle cx="11.5" cy="15.2" r="2.1" fill="#ef4444" />
-                <circle cx="16.5" cy="15.2" r="2.1" fill="#b91c1c" />
-              </svg>
               <div>
                 <h3
-                  class="pr-4 font-display text-sm font-bold leading-snug text-white sm:text-base"
+                  class="font-display text-sm font-bold leading-snug text-white sm:text-base"
                 >
                   🍔 Loja 1 — Cajueiro Seco
                 </h3>
@@ -1046,7 +786,7 @@
                   href="https://maps.app.goo.gl/fw4QEdniSHUpZb3t6"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="christmas-btn inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                  class="xmas-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
                 >
                   <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
                   <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
@@ -1064,21 +804,11 @@
             <!-- LOJA 2 -->
             <article
               data-store-id="loja2"
-              class="christmas-border group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 pt-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5 sm:pt-5"
+              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
             >
-              <svg viewBox="0 0 240 14" preserveAspectRatio="none" class="christmas-only pointer-events-none absolute inset-x-0 top-0 h-2.5 w-full opacity-75" aria-hidden="true">
-                <path d="M0 0 H240 V6 Q205 13 170 5 Q135 0 100 9 Q65 14 35 6 Q15 1 0 6 Z" fill="rgba(248,250,252,0.85)" />
-              </svg>
-              <svg viewBox="0 0 28 24" class="christmas-only pointer-events-none absolute right-2 top-2 h-4 w-5 opacity-90" aria-hidden="true">
-                <path d="M14 12 C8 5, 2 7, 3 13 C7 14, 11 14, 14 12 Z" fill="#15803d" />
-                <path d="M14 12 C20 5, 26 7, 25 13 C21 14, 17 14, 14 12 Z" fill="#16a34a" />
-                <circle cx="14" cy="13" r="2.6" fill="#dc2626" />
-                <circle cx="11.5" cy="15.2" r="2.1" fill="#ef4444" />
-                <circle cx="16.5" cy="15.2" r="2.1" fill="#b91c1c" />
-              </svg>
               <div>
                 <h3
-                  class="pr-4 font-display text-sm font-bold leading-snug text-white sm:text-base"
+                  class="font-display text-sm font-bold leading-snug text-white sm:text-base"
                 >
                   🍔 Loja 2 — Nova Divinéia (Canal)
                 </h3>
@@ -1095,7 +825,7 @@
                   href="https://maps.app.goo.gl/rJJm7aXWDivH3CCv7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="christmas-btn inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                  class="xmas-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
                 >
                   <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
                   <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
@@ -1113,21 +843,11 @@
             <!-- LOJA 3 -->
             <article
               data-store-id="loja3"
-              class="christmas-border group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 pt-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5 sm:pt-5"
+              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
             >
-              <svg viewBox="0 0 240 14" preserveAspectRatio="none" class="christmas-only pointer-events-none absolute inset-x-0 top-0 h-2.5 w-full opacity-75" aria-hidden="true">
-                <path d="M0 0 H240 V5 Q215 12 185 6 Q150 1 120 8 Q85 14 50 5 Q20 1 0 7 Z" fill="rgba(248,250,252,0.85)" />
-              </svg>
-              <svg viewBox="0 0 28 24" class="christmas-only pointer-events-none absolute right-2 top-2 h-4 w-5 opacity-90" aria-hidden="true">
-                <path d="M14 12 C8 5, 2 7, 3 13 C7 14, 11 14, 14 12 Z" fill="#15803d" />
-                <path d="M14 12 C20 5, 26 7, 25 13 C21 14, 17 14, 14 12 Z" fill="#16a34a" />
-                <circle cx="14" cy="13" r="2.6" fill="#dc2626" />
-                <circle cx="11.5" cy="15.2" r="2.1" fill="#ef4444" />
-                <circle cx="16.5" cy="15.2" r="2.1" fill="#b91c1c" />
-              </svg>
               <div>
                 <h3
-                  class="pr-4 font-display text-sm font-bold leading-snug text-white sm:text-base"
+                  class="font-display text-sm font-bold leading-snug text-white sm:text-base"
                 >
                   🍔 Loja 3 — Praça de Nova Divinéia
                 </h3>
@@ -1144,7 +864,7 @@
                   href="https://maps.app.goo.gl/u9Bmorizg9qujyfM7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="christmas-btn inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                  class="xmas-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
                 >
                   <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
                   <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
@@ -1159,28 +879,17 @@
               </div>
             </article>
 
-            <!-- LOJA 4 (DESTAQUE NOVA 🎄🔥) -->
+            <!-- LOJA 4 (DESTAQUE NOVA 🔥) -->
             <article
               data-store-id="loja4"
-              class="christmas-border group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-ember-500/50 bg-gradient-to-b from-ember-500/[0.14] via-charcoal-900 to-charcoal-900 p-3.5 pt-4 shadow-[0_0_24px_rgba(255,107,0,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-400 sm:p-5 sm:pt-5"
+              class="group relative flex flex-col justify-between rounded-2xl border border-ember-500/50 bg-gradient-to-b from-ember-500/[0.12] via-charcoal-900 to-charcoal-900 p-3.5 shadow-[0_0_24px_rgba(255,107,0,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-400 sm:p-5"
             >
-              <svg viewBox="0 0 240 14" preserveAspectRatio="none" class="christmas-only pointer-events-none absolute inset-x-0 top-0 h-2.5 w-full opacity-80" aria-hidden="true">
-                <path d="M0 0 H240 V6 Q205 13 175 6 Q140 0 105 9 Q70 14 35 6 Q15 1 0 6 Z" fill="rgba(248,250,252,0.9)" />
-              </svg>
-              <svg viewBox="0 0 28 24" class="christmas-only pointer-events-none absolute right-2 top-2 h-4 w-5 opacity-95" aria-hidden="true">
-                <path d="M14 12 C8 5, 2 7, 3 13 C7 14, 11 14, 14 12 Z" fill="#15803d" />
-                <path d="M14 12 C20 5, 26 7, 25 13 C21 14, 17 14, 14 12 Z" fill="#16a34a" />
-                <circle cx="14" cy="13" r="2.6" fill="#dc2626" />
-                <circle cx="11.5" cy="15.2" r="2.1" fill="#ef4444" />
-                <circle cx="16.5" cy="15.2" r="2.1" fill="#b91c1c" />
-              </svg>
               <div>
                 <div class="mb-1.5 flex items-center justify-between gap-1">
                   <span
-                    id="loja4-badge"
                     class="inline-flex items-center gap-0.5 rounded-md bg-gradient-to-r from-[#dc2626] via-[#FF6B00] to-[#f59e0b] px-2 py-0.5 font-display text-[10px] font-extrabold tracking-wider text-white shadow-[0_2px_10px_rgba(255,107,0,0.35)] sm:text-[11px]"
                   >
-                    NOVA 🎄🔥
+                    NOVA 🔥
                   </span>
                 </div>
                 <h3
@@ -1201,7 +910,7 @@
                   href="https://maps.app.goo.gl/ULRNtcQGoqSBEphU6?g_st=ac"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="christmas-btn inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-ember-500 to-ember-gold px-3 py-2 text-xs font-extrabold tracking-wide text-charcoal-950 shadow-[0_6px_20px_rgba(255,107,0,0.34)] transition-all duration-200 hover:brightness-110 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-gold sm:text-sm"
+                  class="xmas-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-ember-500 to-ember-gold px-3 py-2 text-xs font-extrabold tracking-wide text-charcoal-950 shadow-[0_6px_20px_rgba(255,107,0,0.34)] transition-all duration-200 hover:brightness-110 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-gold sm:text-sm"
                 >
                   <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
                   <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
@@ -1233,15 +942,12 @@
           class="scroll-mt-4"
         >
           <div class="animate-fade-up delay-2 text-center">
-            <div class="inline-flex items-center justify-center gap-2">
-              <span class="christmas-only text-lg sm:text-xl" aria-hidden="true">🎅</span>
-              <h2
-                id="menu-heading"
-                class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
-              >
-                CARDÁPIO DE NATAL 🎄🔥
-              </h2>
-            </div>
+            <h2
+              id="menu-heading"
+              class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+            >
+              CARDÁPIO 🔥
+            </h2>
             <p class="mt-1.5 text-sm text-zinc-400">
               Pedidos e retirada diretamente no balcão
             </p>
@@ -1339,7 +1045,7 @@
             href="https://www.instagram.com/tchorosburgers_recife?knvt=Z29xNW02b3Y2Zzd5"
             target="_blank"
             rel="noopener noreferrer"
-            class="christmas-btn christmas-border group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-ember-500/35 bg-gradient-to-r from-charcoal-900 via-[#22171a] to-charcoal-900 px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/70 hover:shadow-[0_10px_28px_rgba(255,107,0,0.18)] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+            class="xmas-shimmer group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-ember-500/35 bg-gradient-to-r from-charcoal-900 via-[#22171a] to-charcoal-900 px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/70 hover:shadow-[0_10px_28px_rgba(255,107,0,0.18)] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
           >
             <div class="flex items-center gap-3.5">
               <span
@@ -1378,13 +1084,13 @@
 
           <!-- INÍCIO TRABALHE CONOSCO -->
           <div
-            class="christmas-border rounded-2xl border border-white/[0.08] bg-charcoal-900 p-4 sm:p-5"
+            class="rounded-2xl border border-white/[0.08] bg-charcoal-900 p-4 sm:p-5"
           >
             <a
               href="https://wa.me/558193931111?text=Ol%C3%A1!%20Gostaria%20de%20enviar%20meu%20curr%C3%ADculo%20para%20trabalhar%20no%20Tchoro's."
               target="_blank"
               rel="noopener noreferrer"
-              class="christmas-btn group flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-600/15 px-4 py-3.5 text-center font-display text-sm font-bold text-emerald-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-600/25 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:text-base"
+              class="xmas-shimmer group flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-600/15 px-4 py-3.5 text-center font-display text-sm font-bold text-emerald-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-600/25 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:text-base"
             >
               <i
                 data-lucide="file-text"
@@ -1465,11 +1171,10 @@
         <div class="mt-5 inline-flex items-center justify-center rounded-2xl bg-white p-3.5 shadow-lg">
           <img
             id="qr-code-img"
+            src=""
             alt="QR Code do Bio Site Tchoro’s Burger"
             width="240"
             height="240"
-            loading="lazy"
-            decoding="async"
             class="h-52 w-52 rounded-lg object-contain sm:h-56 sm:w-56"
           />
         </div>
@@ -1478,7 +1183,7 @@
           <button
             id="qr-copy-link-btn"
             type="button"
-            class="tap-clean inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF6B00] px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-colors duration-200 hover:bg-ember-400 active:scale-[0.98]"
+            class="tap-clean inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF6B00] px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 hover:bg-ember-400 active:scale-[0.98]"
           >
             Copiar Link
           </button>
@@ -1500,7 +1205,7 @@
       id="copy-toast"
       role="status"
       aria-live="polite"
-      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-full border border-white/15 bg-zinc-900/95 px-5 py-2.5 text-sm font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-[transform,opacity] duration-200"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-full border border-white/15 bg-zinc-900/95 px-5 py-2.5 text-sm font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-250"
     >
       Link copiado! ✅
     </div>
@@ -1510,13 +1215,6 @@
     <!-- =========================================================== -->
     <script>
       'use strict';
-
-      /* ---------------------------------------------------------
-         MODO NATAL (DESATIVAÇÃO RÁPIDA EM JANEIRO)
-         Altere para `false` em janeiro para voltar imediatamente
-         ao tema padrão sem neve, gorros ou enfeites natalinos.
-      --------------------------------------------------------- */
-      const MODO_NATAL = true;
 
       /* ---------------------------------------------------------
          DATAS ESPECIAIS / FERIADOS (TODAS AS 4 LOJAS FECHADAS)
@@ -1645,112 +1343,51 @@
         );
       }
 
-      var cachedClockEl = null;
-      var cachedStoreCards = null;
-      var reducedMotionQuery = window.matchMedia
-        ? window.matchMedia('(prefers-reduced-motion: reduce)')
-        : null;
-
-      function prefersReducedMotion() {
-        return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
-      }
-
       function updateStoreStatuses() {
         var timeInfo = getBrasiliaTimeInfo();
 
-        if (!cachedClockEl) {
-          cachedClockEl = document.getElementById('brasilia-clock');
-        }
-        if (cachedClockEl && cachedClockEl.textContent !== timeInfo.formattedTime) {
-          cachedClockEl.textContent = timeInfo.formattedTime;
+        var clockEl = document.getElementById('brasilia-clock');
+        if (clockEl) {
+          clockEl.textContent = timeInfo.formattedTime;
         }
 
-        if (!cachedStoreCards) {
-          cachedStoreCards = Array.prototype.slice
-            .call(document.querySelectorAll('[data-store-id]'))
-            .map(function (card) {
-              return {
-                storeId: card.getAttribute('data-store-id'),
-                statusEl: card.querySelector('.store-status'),
-                lastState: null,
-              };
-            });
-        }
+        var cards = document.querySelectorAll('[data-store-id]');
+        cards.forEach(function (card) {
+          var storeId = card.getAttribute('data-store-id');
+          var statusEl = card.querySelector('.store-status');
+          if (!statusEl) return;
 
-        for (var i = 0; i < cachedStoreCards.length; i++) {
-          var entry = cachedStoreCards[i];
-          if (!entry.statusEl) continue;
-
-          var open = isStoreOpen(entry.storeId, timeInfo);
-          var stateKey = (open ? 'open' : 'closed') + (MODO_NATAL ? '-xmas' : '');
-          if (entry.lastState === stateKey) continue;
-          entry.lastState = stateKey;
+          var open = isStoreOpen(storeId, timeInfo);
 
           if (open) {
-            if (MODO_NATAL) {
-              entry.statusEl.innerHTML =
-                '<div class="sign-open-swing inline-flex flex-col items-center select-none">' +
-                '<svg width="46" height="11" viewBox="0 0 46 11" fill="none" class="block -mb-px" aria-hidden="true">' +
-                '<path d="M10 11L23 2.5L36 11" stroke="rgba(250,204,21,0.55)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
-                '<circle cx="23" cy="2.5" r="2.2" fill="#FACC15"/>' +
-                '</svg>' +
-                '<div class="christmas-sign-open relative inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/90 px-3 py-1.5 sm:px-3.5">' +
-                '<span class="christmas-sign-snow" aria-hidden="true"></span>' +
-                '<span class="fairy-a pointer-events-none absolute -top-1 left-2 h-1.5 w-1.5 rounded-full bg-yellow-300 shadow-[0_0_5px_#fde047]" aria-hidden="true"></span>' +
-                '<span class="fairy-b pointer-events-none absolute -top-1 right-2 h-1.5 w-1.5 rounded-full bg-red-400 shadow-[0_0_5px_#f87171]" aria-hidden="true"></span>' +
-                '<span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">' +
-                '<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>' +
-                '<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.95)]"></span>' +
-                '</span>' +
-                '<span class="relative font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-emerald-200 sm:text-xs">ABERTO</span>' +
-                '</div>' +
-                '</div>';
-            } else {
-              entry.statusEl.innerHTML =
-                '<div class="sign-open-swing inline-flex flex-col items-center select-none">' +
-                '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
-                '<path d="M9 10L21 2.5L33 10" stroke="rgba(110,231,183,0.45)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
-                '<circle cx="21" cy="2.5" r="2" fill="#34d399"/>' +
-                '</svg>' +
-                '<div class="sign-open-glow inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/80 bg-emerald-950/90 px-3 py-1 sm:px-3.5 sm:py-1.5">' +
-                '<span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">' +
-                '<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>' +
-                '<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>' +
-                '</span>' +
-                '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-emerald-300 sm:text-xs">ABERTO</span>' +
-                '</div>' +
-                '</div>';
-            }
+            statusEl.innerHTML =
+              '<div class="sign-open-swing inline-flex flex-col items-center select-none">' +
+              '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
+              '<path d="M9 10L21 2.5L33 10" stroke="rgba(110,231,183,0.45)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="21" cy="2.5" r="2" fill="#34d399"/>' +
+              '</svg>' +
+              '<div class="sign-open-glow inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/80 bg-emerald-950/60 px-3 py-1 shadow-[0_0_12px_rgba(52,211,153,0.35)] backdrop-blur-sm sm:px-3.5 sm:py-1.5">' +
+              '<span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">' +
+              '<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>' +
+              '<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>' +
+              '</span>' +
+              '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-emerald-300 sm:text-xs">ABERTO</span>' +
+              '</div>' +
+              '</div>';
           } else {
-            if (MODO_NATAL) {
-              entry.statusEl.innerHTML =
-                '<div class="inline-flex flex-col items-center select-none">' +
-                '<svg width="46" height="11" viewBox="0 0 46 11" fill="none" class="block -mb-px" aria-hidden="true">' +
-                '<path d="M10 11L23 2.5L36 11" stroke="rgba(250,204,21,0.42)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
-                '<circle cx="23" cy="2.5" r="2.2" fill="#ef4444"/>' +
-                '</svg>' +
-                '<div class="christmas-sign-closed sign-closed-breathe relative inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/80 px-3 py-1.5 sm:px-3.5">' +
-                '<span class="fairy-b pointer-events-none absolute -top-1 left-2 h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_4px_#fbbf24]" aria-hidden="true"></span>' +
-                '<span class="fairy-c pointer-events-none absolute -top-1 right-2 h-1.5 w-1.5 rounded-full bg-red-400 shadow-[0_0_4px_#f87171]" aria-hidden="true"></span>' +
-                '<span class="sign-closed-dot inline-flex h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.9)]" aria-hidden="true"></span>' +
-                '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-red-200 sm:text-xs">FECHADO</span>' +
-                '</div>' +
-                '</div>';
-            } else {
-              entry.statusEl.innerHTML =
-                '<div class="inline-flex flex-col items-center select-none">' +
-                '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
-                '<path d="M9 10L21 2.5L33 10" stroke="rgba(248,113,113,0.4)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
-                '<circle cx="21" cy="2.5" r="2" fill="#ef4444"/>' +
-                '</svg>' +
-                '<div class="sign-closed-breathe inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/70 bg-red-950/90 px-3 py-1 sm:px-3.5 sm:py-1.5">' +
-                '<span class="sign-closed-dot inline-flex h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.85)]" aria-hidden="true"></span>' +
-                '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-red-300 sm:text-xs">FECHADO</span>' +
-                '</div>' +
-                '</div>';
-            }
+            statusEl.innerHTML =
+              '<div class="inline-flex flex-col items-center select-none">' +
+              '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
+              '<path d="M9 10L21 2.5L33 10" stroke="rgba(248,113,113,0.4)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="21" cy="2.5" r="2" fill="#ef4444"/>' +
+              '</svg>' +
+              '<div class="sign-closed-breathe inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/70 bg-red-950/60 px-3 py-1 shadow-[0_0_10px_rgba(239,68,68,0.25)] backdrop-blur-sm sm:px-3.5 sm:py-1.5">' +
+              '<span class="sign-closed-dot inline-flex h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.85)]" aria-hidden="true"></span>' +
+              '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-red-300 sm:text-xs">FECHADO</span>' +
+              '</div>' +
+              '</div>';
           }
-        }
+        });
       }
 
       /* ---------------------------------------------------------
@@ -1952,29 +1589,9 @@
         );
       }
 
-      var cachedMenuContainer = null;
-      var cachedMenuSectionEl = null;
-      var cachedMenuTabs = [];
-      var cachedMenuSections = [];
-      var cachedBebidasSection = null;
-      var cachedViewportHeight =
-        window.innerHeight || document.documentElement.clientHeight || 667;
-      var cachedDocHeight = 0;
-
-      function refreshScrollMetrics() {
-        cachedViewportHeight =
-          window.innerHeight || document.documentElement.clientHeight || 667;
-        cachedDocHeight = Math.max(
-          document.documentElement.scrollHeight,
-          document.body.scrollHeight
-        );
-      }
-
       function renderMenu(activeCategory) {
-        if (!cachedMenuContainer) {
-          cachedMenuContainer = document.getElementById('menu-container');
-        }
-        if (!cachedMenuContainer) return;
+        var container = document.getElementById('menu-container');
+        if (!container) return;
 
         var filtered =
           activeCategory === 'todos'
@@ -1984,7 +1601,7 @@
               });
 
         var html = filtered
-          .map(function (category, sectionIdx) {
+          .map(function (category) {
             var listClass = category.compactGrid
               ? 'grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6'
               : 'divide-y divide-white/[0.06]';
@@ -2029,14 +1646,10 @@
               })
               .join('');
 
-            var lazyClass = sectionIdx > 0 ? ' menu-section-lazy' : '';
-
             return (
               '<section data-menu-section="' +
               escapeHtml(category.id) +
-              '" class="menu-panel-enter' +
-              lazyClass +
-              ' rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
+              '" class="menu-panel-enter rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
               '<div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-b border-white/[0.08] pb-2.5 sm:mb-3 sm:gap-x-3 sm:pb-3">' +
               '<h3 class="font-display text-sm font-extrabold tracking-tight text-white sm:text-lg">' +
               escapeHtml(category.title) +
@@ -2057,21 +1670,7 @@
           })
           .join('');
 
-        cachedMenuContainer.innerHTML = html;
-
-        // Armazena referências das seções fora do evento de rolagem (evita querySelectorAll no scroll)
-        var nodeList = cachedMenuContainer.querySelectorAll('[data-menu-section]');
-        cachedMenuSections = [];
-        cachedBebidasSection = null;
-        for (var i = 0; i < nodeList.length; i++) {
-          var secEl = nodeList[i];
-          var secCat = secEl.getAttribute('data-menu-section') || 'burgers';
-          cachedMenuSections.push({ el: secEl, cat: secCat });
-          if (secCat === 'bebidas') {
-            cachedBebidasSection = secEl;
-          }
-        }
-        refreshScrollMetrics();
+        container.innerHTML = html;
       }
 
       var currentMenuFilter = 'all';
@@ -2089,19 +1688,19 @@
         bebidas: '🥤',
       };
 
-      var TAB_ACTIVE_CLASS = MODO_NATAL
-        ? 'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-amber-300/70 bg-gradient-to-r from-[#dc2626] to-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-red-600/30 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm'
-        : 'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-colors duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
+      var TAB_ACTIVE_CLASS =
+        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
       var TAB_INACTIVE_CLASS =
-        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-colors duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
+        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
 
-      var CHRISTMAS_BURST_EXTRAS = ['❄️', '🎁', '🎄'];
-
-      function triggerCategoryEmojiBurst(category, sourceBtn, tabEmoji, isManualClick) {
+      function triggerCategoryEmojiBurst(category, sourceBtn, isManualClick) {
         if (!sourceBtn) return;
 
         // Respeita prefers-reduced-motion
-        if (prefersReducedMotion()) {
+        if (
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
           return;
         }
 
@@ -2113,6 +1712,7 @@
         lastEmojiBurstTime = now;
 
         // Feedback elástico (pop de 300ms) no emoji do botão
+        var tabEmoji = sourceBtn.querySelector('.tab-emoji');
         if (tabEmoji) {
           tabEmoji.classList.remove('tab-emoji-pop');
           void tabEmoji.offsetWidth;
@@ -2120,10 +1720,10 @@
         }
 
         var rect = sourceBtn.getBoundingClientRect();
-        var vh = cachedViewportHeight;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
         if (rect.width === 0 || rect.bottom < 0 || rect.top > vh) return;
 
-        var baseEmoji = CATEGORY_EMOJIS[category] || '🔥';
+        var emoji = CATEGORY_EMOJIS[category] || '🔥';
         var originX = rect.left + rect.width * 0.42;
         var originY = rect.top + rect.height * 0.45;
         var maxRight = Math.max(
@@ -2140,51 +1740,36 @@
           { dx: 2 + Math.random() * maxRight, dy: -36 - Math.random() * 14, rot: 22 + Math.random() * 14 },
         ];
 
-        var frag = document.createDocumentFragment();
+        slots.forEach(function (slot, idx) {
+          var particle = document.createElement('span');
+          particle.className = 'emoji-burst-particle';
+          /* INÍCIO NATAL */
+          var particleEmoji = idx === 1 || idx === 4 ? '❄️' : emoji;
+          particle.textContent = particleEmoji;
+          /* FIM NATAL */
+          particle.setAttribute('aria-hidden', 'true');
+          particle.style.left = Math.round(originX) + 'px';
+          particle.style.top = Math.round(originY) + 'px';
+          particle.style.fontSize = 15 + Math.floor(Math.random() * 5) + 'px';
+          particle.style.setProperty('--tx', Math.round(slot.dx) + 'px');
+          particle.style.setProperty('--ty', Math.round(slot.dy) + 'px');
+          particle.style.setProperty('--rot', Math.round(slot.rot) + 'deg');
+          particle.style.setProperty('--sc', (0.96 + Math.random() * 0.24).toFixed(2));
+          particle.style.animationDelay = idx * 20 + 'ms';
 
-        for (var idx = 0; idx < slots.length; idx++) {
-          (function (slot, i) {
-            var particle = document.createElement('span');
-            particle.className = 'emoji-burst-particle';
-            // No modo Natal, mistura o emoji da categoria com ❄️, 🎁 e 🎄
-            var particleEmoji =
-              MODO_NATAL && (i === 1 || i === 3)
-                ? CHRISTMAS_BURST_EXTRAS[Math.floor(Math.random() * CHRISTMAS_BURST_EXTRAS.length)]
-                : baseEmoji;
-            particle.textContent = particleEmoji;
-            particle.setAttribute('aria-hidden', 'true');
-            particle.style.left = Math.round(originX) + 'px';
-            particle.style.top = Math.round(originY) + 'px';
-            particle.style.fontSize = 15 + Math.floor(Math.random() * 5) + 'px';
-            particle.style.setProperty('--tx', Math.round(slot.dx) + 'px');
-            particle.style.setProperty('--ty', Math.round(slot.dy) + 'px');
-            particle.style.setProperty('--rot', Math.round(slot.rot) + 'deg');
-            particle.style.setProperty('--sc', (0.96 + Math.random() * 0.24).toFixed(2));
-            particle.style.animationDelay = i * 20 + 'ms';
-
-            var removed = false;
-            var fallbackTimer = null;
-
-            function cleanup() {
-              if (removed) return;
-              removed = true;
-              if (fallbackTimer !== null) {
-                clearTimeout(fallbackTimer);
-                fallbackTimer = null;
-              }
-              if (particle.parentNode) {
-                particle.parentNode.removeChild(particle);
-              }
+          var removed = false;
+          function cleanup() {
+            if (removed) return;
+            removed = true;
+            if (particle.parentNode) {
+              particle.parentNode.removeChild(particle);
             }
+          }
 
-            particle.addEventListener('animationend', cleanup, { once: true });
-            particle.addEventListener('animationcancel', cleanup, { once: true });
-            fallbackTimer = setTimeout(cleanup, 760);
-            frag.appendChild(particle);
-          })(slots[idx], idx);
-        }
-
-        document.body.appendChild(frag);
+          particle.addEventListener('animationend', cleanup, { once: true });
+          setTimeout(cleanup, 800);
+          document.body.appendChild(particle);
+        });
       }
 
       function highlightSidebarCategory(activeCat, options) {
@@ -2195,64 +1780,48 @@
         if (!isManualClick && lastHighlightedCategory === activeCat) return;
         lastHighlightedCategory = activeCat;
 
-        var matchedEntry = null;
-        for (var i = 0; i < cachedMenuTabs.length; i++) {
-          var tab = cachedMenuTabs[i];
+        var matchedBtn = null;
+        var tabs = document.querySelectorAll('.menu-tab');
+        tabs.forEach(function (btn) {
+          var btnCat = btn.getAttribute('data-category');
           var isMatch =
-            tab.cat === activeCat || (activeCat === 'all' && tab.cat === 'todos');
+            btnCat === activeCat || (activeCat === 'all' && btnCat === 'todos');
 
-          tab.btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-          tab.btn.className = isMatch ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS;
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          btn.className = isMatch ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS;
+          if (isMatch) matchedBtn = btn;
+        });
 
-          // Enfeite sutil de floco de neve ao lado da aba ativa no Modo Natal
-          if (MODO_NATAL && isMatch) {
-            if (!tab.badgeEl) {
-              var badge = document.createElement('span');
-              badge.className = 'christmas-tab-badge ml-1 text-[11px]';
-              badge.setAttribute('aria-hidden', 'true');
-              badge.textContent = tab.cat === 'todos' ? '🎅' : '❄️';
-              tab.btn.appendChild(badge);
-              tab.badgeEl = badge;
-            }
-          } else if (tab.badgeEl) {
-            if (tab.badgeEl.parentNode) {
-              tab.badgeEl.parentNode.removeChild(tab.badgeEl);
-            }
-            tab.badgeEl = null;
-          }
-
-          if (isMatch) matchedEntry = tab;
-        }
-
-        if (!silent && matchedEntry) {
-          triggerCategoryEmojiBurst(
-            activeCat,
-            matchedEntry.btn,
-            matchedEntry.emojiEl,
-            isManualClick
-          );
+        if (!silent && matchedBtn) {
+          triggerCategoryEmojiBurst(activeCat, matchedBtn, isManualClick);
         }
       }
 
       function updateActiveCategoryOnScroll(silent) {
         if (currentMenuFilter !== 'all') return;
-        if (!cachedMenuSections.length) return;
 
-        var vh = cachedViewportHeight;
+        var sections = document.querySelectorAll('[data-menu-section]');
+        if (!sections.length) return;
+
+        var vh = window.innerHeight || document.documentElement.clientHeight;
         var refLine = vh * 0.4;
         var spyOpts = { isManualClick: false, silent: Boolean(silent) };
 
         // 1. Regra obrigatória para Bebidas (topo acima de 75% da tela ou fim da página)
+        var bebidasSection = document.querySelector('[data-menu-section="bebidas"]');
         var scrollTop =
           window.scrollY ||
           window.pageYOffset ||
           document.documentElement.scrollTop ||
           0;
-        var docHeight = document.documentElement.scrollHeight;
+        var docHeight = Math.max(
+          document.documentElement.scrollHeight,
+          document.body.scrollHeight
+        );
         var nearPageBottom = scrollTop + vh >= docHeight - 80;
 
-        if (cachedBebidasSection) {
-          var bebidasRect = cachedBebidasSection.getBoundingClientRect();
+        if (bebidasSection) {
+          var bebidasRect = bebidasSection.getBoundingClientRect();
           if (bebidasRect.top < vh * 0.75 || nearPageBottom) {
             highlightSidebarCategory('bebidas', spyOpts);
             return;
@@ -2263,7 +1832,7 @@
         }
 
         // Se ainda estiver no topo da página (antes de entrar no cardápio), destaca "Todos"
-        var firstRect = cachedMenuSections[0].el.getBoundingClientRect();
+        var firstRect = sections[0].getBoundingClientRect();
         if (firstRect.top > vh * 0.75) {
           highlightSidebarCategory('todos', spyOpts);
           return;
@@ -2273,9 +1842,8 @@
         var closestCategory = 'burgers';
         var minDistance = Infinity;
 
-        for (var i = 0; i < cachedMenuSections.length; i++) {
-          var sec = cachedMenuSections[i];
-          var rect = sec.el.getBoundingClientRect();
+        sections.forEach(function (sec) {
+          var rect = sec.getBoundingClientRect();
           var distance = 0;
 
           if (rect.top > refLine) {
@@ -2288,9 +1856,9 @@
 
           if (distance < minDistance) {
             minDistance = distance;
-            closestCategory = sec.cat;
+            closestCategory = sec.getAttribute('data-menu-section') || 'burgers';
           }
-        }
+        });
 
         highlightSidebarCategory(closestCategory, spyOpts);
       }
@@ -2306,46 +1874,31 @@
       }
 
       function setupMenuTabs() {
-        cachedMenuSectionEl = document.getElementById('cardapio-section');
-        var tabNodes = document.querySelectorAll('.menu-tab');
-        cachedMenuTabs = [];
+        var tabs = document.querySelectorAll('.menu-tab');
 
-        function setActiveTab(rawCategory, shouldScroll) {
+        function setActiveTab(selectedBtn, shouldScroll) {
+          var rawCategory = selectedBtn.getAttribute('data-category') || 'todos';
           currentMenuFilter = rawCategory === 'todos' ? 'all' : rawCategory;
 
           renderMenu(rawCategory);
           lastHighlightedCategory = null;
           highlightSidebarCategory(rawCategory, { isManualClick: true });
 
-          if (shouldScroll && cachedMenuSectionEl) {
-            cachedMenuSectionEl.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start',
-            });
+          if (shouldScroll) {
+            var menuSection = document.getElementById('cardapio-section');
+            if (menuSection) {
+              menuSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }
         }
 
-        for (var i = 0; i < tabNodes.length; i++) {
-          (function (btn) {
-            var cat = btn.getAttribute('data-category') || 'todos';
-            cachedMenuTabs.push({
-              btn: btn,
-              cat: cat,
-              emojiEl: btn.querySelector('.tab-emoji'),
-              badgeEl: null,
-            });
-            btn.addEventListener('click', function () {
-              setActiveTab(cat, true);
-            });
-          })(tabNodes[i]);
-        }
+        tabs.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setActiveTab(btn, true);
+          });
+        });
 
-        function handleViewportChange() {
-          refreshScrollMetrics();
-          scheduleScrollSpyUpdate();
-        }
-
-        // Dispara no scroll da window e de qualquer container rolável (capture + passive)
+        // Dispara no scroll da window e de qualquer container rolável (capture: true)
         window.addEventListener('scroll', scheduleScrollSpyUpdate, {
           passive: true,
         });
@@ -2353,10 +1906,7 @@
           passive: true,
           capture: true,
         });
-        window.addEventListener('resize', handleViewportChange, {
-          passive: true,
-        });
-        window.addEventListener('orientationchange', handleViewportChange, {
+        window.addEventListener('resize', scheduleScrollSpyUpdate, {
           passive: true,
         });
 
@@ -2438,18 +1988,12 @@
           });
         }
 
-        var qrLoadedUrl = null;
-
         function openQrModal() {
           if (!qrModal) return;
           if (qrImg) {
-            var currentUrl = window.location.href;
-            if (qrLoadedUrl !== currentUrl) {
-              qrImg.src =
-                'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' +
-                encodeURIComponent(currentUrl);
-              qrLoadedUrl = currentUrl;
-            }
+            qrImg.src =
+              'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' +
+              encodeURIComponent(window.location.href);
           }
           qrModal.classList.remove('hidden');
           qrModal.classList.add('flex');
@@ -2496,66 +2040,6 @@
       }
 
       /* ---------------------------------------------------------
-         === INÍCIO TEMA DE NATAL JS (NEVE + FAÍSCAS DE BRASA) ===
-      --------------------------------------------------------- */
-      function initChristmasTheme() {
-        var menuHeading = document.getElementById('menu-heading');
-        var loja4Badge = document.getElementById('loja4-badge');
-
-        if (!MODO_NATAL) {
-          document.body.classList.remove('christmas-theme');
-          if (menuHeading) menuHeading.textContent = 'CARDÁPIO 🔥';
-          if (loja4Badge) loja4Badge.textContent = 'NOVA 🔥';
-          return;
-        }
-
-        document.body.classList.add('christmas-theme');
-
-        // Não gera partículas em dispositivos com animações reduzidas
-        if (prefersReducedMotion()) {
-          return;
-        }
-
-        var container = document.getElementById('christmas-atmosphere');
-        if (!container) return;
-
-        var frag = document.createDocumentFragment();
-
-        // 18 flocos de neve leves e discretos
-        for (var i = 0; i < 18; i++) {
-          var flake = document.createElement('span');
-          flake.className = 'snow-particle';
-          var size = 2.5 + Math.random() * 3.5;
-          flake.style.width = size.toFixed(1) + 'px';
-          flake.style.height = size.toFixed(1) + 'px';
-          flake.style.left = (Math.random() * 100).toFixed(2) + '%';
-          flake.style.setProperty('--dur', (10 + Math.random() * 10).toFixed(1) + 's');
-          flake.style.setProperty('--delay', (-Math.random() * 14).toFixed(1) + 's');
-          flake.style.setProperty('--drift', (Math.random() * 44 - 22).toFixed(0) + 'px');
-          flake.style.setProperty('--op', (0.18 + Math.random() * 0.25).toFixed(2));
-          frag.appendChild(flake);
-        }
-
-        // 12 faíscas de brasa subindo suavemente ao fundo
-        for (var j = 0; j < 12; j++) {
-          var spark = document.createElement('span');
-          spark.className = 'ember-spark';
-          var sparkSize = 2 + Math.random() * 2.5;
-          spark.style.width = sparkSize.toFixed(1) + 'px';
-          spark.style.height = sparkSize.toFixed(1) + 'px';
-          spark.style.left = (8 + Math.random() * 84).toFixed(2) + '%';
-          spark.style.setProperty('--dur', (7 + Math.random() * 7).toFixed(1) + 's');
-          spark.style.setProperty('--delay', (-Math.random() * 10).toFixed(1) + 's');
-          spark.style.setProperty('--drift', (Math.random() * 40 - 20).toFixed(0) + 'px');
-          spark.style.setProperty('--op', (0.28 + Math.random() * 0.3).toFixed(2));
-          frag.appendChild(spark);
-        }
-
-        container.appendChild(frag);
-      }
-      /* === FIM TEMA DE NATAL JS === */
-
-      /* ---------------------------------------------------------
          5. INICIALIZAÇÃO
       --------------------------------------------------------- */
       document.addEventListener('DOMContentLoaded', function () {
@@ -2568,50 +2052,17 @@
           yearEl.textContent = new Date().getFullYear();
         }
 
-        initChristmasTheme();
         setupMenuTabs();
         setupShareAndQr();
         updateStoreStatuses();
 
-        // Habilita feedback :active imediato no iOS Safari sem bloquear a rolagem
-        document.addEventListener('touchstart', function () {}, { passive: true });
-
-        // Atualiza métricas quando fontes/imagens finalizarem o carregamento
-        window.addEventListener('load', refreshScrollMetrics, { passive: true });
-
-        // Pausa animações contínuas em segundo plano e atualiza horários ao voltar
-        function syncTabVisibility() {
-          if (document.hidden) {
-            document.body.classList.add('animations-paused');
-          } else {
-            document.body.classList.remove('animations-paused');
-            updateStoreStatuses();
-          }
-        }
-
-        document.addEventListener('visibilitychange', syncTabVisibility);
-        window.addEventListener(
-          'pagehide',
-          function () {
-            document.body.classList.add('animations-paused');
-          },
-          { passive: true }
-        );
-        window.addEventListener(
-          'pageshow',
-          function () {
-            document.body.classList.remove('animations-paused');
-            updateStoreStatuses();
-          },
-          { passive: true }
-        );
-
-        // Atualiza automaticamente a cada minuto (somente se a aba estiver visível)
-        setInterval(function () {
+        // Atualiza automaticamente a cada minuto (e ao voltar para a aba)
+        setInterval(updateStoreStatuses, 60000);
+        document.addEventListener('visibilitychange', function () {
           if (!document.hidden) {
             updateStoreStatuses();
           }
-        }, 60000);
+        });
       });
     </script>
   </body>
