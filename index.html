@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Tchoro’s Burger — A 1ª Hamburgueria na Brasa de Cajueiro Seco</title>
     <meta
       name="description"
@@ -54,9 +54,20 @@
       content="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
     />
 
-    <!-- Google Fonts: Outfit (Display) + Plus Jakarta Sans (Body) -->
+    <!-- Preconnect & Preload de recursos críticos -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+    <link rel="dns-prefetch" href="https://api.qrserver.com" />
+    <link
+      rel="preload"
+      as="image"
+      href="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
+      fetchpriority="high"
+    />
+
+    <!-- Google Fonts: Outfit (Display) + Plus Jakarta Sans (Body) -->
     <link
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -93,25 +104,40 @@
       };
     </script>
 
-    <!-- Lucide Icons via CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
     <style>
       :root {
         color-scheme: dark;
+        --snow-end: 105vh;
+      }
+
+      @supports (height: 100lvh) {
+        :root {
+          --snow-end: 105lvh;
+        }
       }
 
       html,
       body {
         overflow-x: clip;
+        overscroll-behavior-x: none;
+        -webkit-text-size-adjust: 100%;
       }
 
       body {
+        min-height: 100vh;
+        min-height: 100svh;
         background-color: #0f0f0f;
         color: #f4f4f5;
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+      }
+
+      a,
+      button,
+      [role='tab'] {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
       }
 
       /* Subtle charcoal-grill ambient glow at the top */
@@ -196,15 +222,6 @@
         animation: statusPulse 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
       }
 
-      /* Hide scrollbar for mobile horizontal tab bar */
-      .no-scrollbar::-webkit-scrollbar {
-        display: none;
-      }
-      .no-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-      }
-
       /* Optical compensation and clean headline balance */
       .text-balance {
         text-wrap: balance;
@@ -214,13 +231,20 @@
         font-variant-numeric: tabular-nums;
       }
 
+      /* Isolamento seguro de layout/style em cards e seções do cardápio */
+      .perf-card {
+        contain: layout style;
+      }
+
       /* iOS Safari & Android touch / sticky compatibility */
       .sticky-menu-bar {
         position: -webkit-sticky;
         position: sticky;
         top: 18vh;
+        top: 18svh;
         align-self: flex-start;
         z-index: 20;
+        contain: layout style;
         padding-right: env(safe-area-inset-right, 0px);
       }
 
@@ -244,7 +268,7 @@
         animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
 
-      /* Plaquinha pendurada de Aberto / Fechado */
+      /* Plaquinha pendurada de Aberto / Fechado (100% compositor: transform + opacity) */
       @keyframes signSwing {
         0%,
         100% {
@@ -255,29 +279,23 @@
         }
       }
 
-      @keyframes openGlow {
+      @keyframes openGlowOpacity {
         0%,
         100% {
-          box-shadow: 0 0 12px rgba(52, 211, 153, 0.35), inset 0 0 8px rgba(52, 211, 153, 0.12);
-          border-color: rgba(52, 211, 153, 0.78);
+          opacity: 0.35;
         }
         50% {
-          box-shadow: 0 0 20px rgba(52, 211, 153, 0.6), inset 0 0 12px rgba(52, 211, 153, 0.22);
-          border-color: rgba(110, 231, 183, 0.95);
+          opacity: 1;
         }
       }
 
       @keyframes closedBreathe {
         0%,
         100% {
-          opacity: 0.86;
-          box-shadow: 0 0 8px rgba(239, 68, 68, 0.2), inset 0 0 6px rgba(239, 68, 68, 0.08);
-          border-color: rgba(239, 68, 68, 0.55);
+          opacity: 0.84;
         }
         50% {
           opacity: 1;
-          box-shadow: 0 0 14px rgba(239, 68, 68, 0.36), inset 0 0 9px rgba(239, 68, 68, 0.14);
-          border-color: rgba(248, 113, 113, 0.8);
         }
       }
 
@@ -293,14 +311,31 @@
 
       .sign-open-swing {
         transform-origin: top center;
+        will-change: transform;
+        backface-visibility: hidden;
         animation: signSwing 3.6s ease-in-out infinite;
       }
 
       .sign-open-glow {
-        animation: openGlow 2.4s ease-in-out infinite;
+        position: relative;
+        box-shadow: 0 0 12px rgba(52, 211, 153, 0.35), inset 0 0 8px rgba(52, 211, 153, 0.12);
+      }
+
+      .sign-open-glow::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        pointer-events: none;
+        border: 1px solid rgba(110, 231, 183, 0.9);
+        box-shadow: 0 0 20px rgba(52, 211, 153, 0.55), inset 0 0 12px rgba(52, 211, 153, 0.2);
+        will-change: opacity;
+        animation: openGlowOpacity 2.4s ease-in-out infinite;
       }
 
       .sign-closed-breathe {
+        box-shadow: 0 0 11px rgba(239, 68, 68, 0.28), inset 0 0 7px rgba(239, 68, 68, 0.11);
+        will-change: opacity;
         animation: closedBreathe 3.4s ease-in-out infinite;
       }
 
@@ -350,6 +385,7 @@
         -webkit-user-select: none;
         z-index: 50;
         line-height: 1;
+        contain: layout style;
         will-change: transform, opacity;
         animation: emojiBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
@@ -371,6 +407,7 @@
         pointer-events: none;
         z-index: 10;
         overflow: hidden;
+        contain: strict;
       }
 
       @keyframes xmasSnowFall {
@@ -385,7 +422,7 @@
           opacity: var(--op, 0.4);
         }
         100% {
-          transform: translate3d(var(--drift, 14px), 105vh, 0);
+          transform: translate3d(var(--drift, 14px), var(--snow-end, 105vh), 0);
           opacity: 0;
         }
       }
@@ -399,25 +436,24 @@
         border-radius: 9999px;
         background: rgba(255, 255, 255, 0.92);
         box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+        backface-visibility: hidden;
         will-change: transform, opacity;
         animation: xmasSnowFall var(--dur, 14s) linear var(--del, 0s) infinite;
       }
 
-      /* 2. Luzes pisca-pisca suaves no topo */
+      /* 2. Luzes pisca-pisca suaves no topo (100% compositor: apenas opacity, sem repaint de filter) */
       @keyframes xmasBulbGlow {
         0%,
         100% {
           opacity: 0.42;
-          filter: drop-shadow(0 0 2px var(--glow, rgba(250, 204, 21, 0.45)));
         }
         50% {
           opacity: 1;
-          filter: drop-shadow(0 0 7px var(--glow, rgba(250, 204, 21, 0.85)));
         }
       }
 
       .xmas-bulb {
-        will-change: opacity, filter;
+        will-change: opacity;
         animation: xmasBulbGlow var(--bdur, 3s) ease-in-out var(--bdel, 0s) infinite;
       }
 
@@ -435,6 +471,7 @@
       .xmas-santa-hat {
         transform-origin: 45% 85%;
         will-change: transform;
+        backface-visibility: hidden;
         animation: xmasHatSway 4.8s ease-in-out infinite;
       }
 
@@ -468,7 +505,31 @@
         transform: translate3d(125%, 0, 0);
         opacity: 1;
       }
+
+      /* Em telas touch (iPhone/Android), evita estado :hover preso após o toque */
+      @media (hover: none) {
+        .xmas-shimmer:hover::after {
+          transform: translate3d(-125%, 0, 0);
+          opacity: 0;
+        }
+        .xmas-shimmer:active::after {
+          transform: translate3d(125%, 0, 0);
+          opacity: 1;
+        }
+      }
       /* FIM NATAL */
+
+      /* Pausa animações contínuas quando a aba está em segundo plano (economia de bateria/GPU no celular) */
+      html.page-hidden .pulse-ring,
+      html.page-hidden .sign-open-swing,
+      html.page-hidden .sign-open-glow::before,
+      html.page-hidden .sign-closed-breathe,
+      html.page-hidden .sign-closed-dot,
+      html.page-hidden .xmas-flake,
+      html.page-hidden .xmas-bulb,
+      html.page-hidden .xmas-santa-hat {
+        animation-play-state: paused !important;
+      }
 
       /* Respect reduced motion preferences */
       @media (prefers-reduced-motion: reduce) {
@@ -477,7 +538,7 @@
         .pulse-ring,
         .modal-enter,
         .sign-open-swing,
-        .sign-open-glow,
+        .sign-open-glow::before,
         .sign-closed-breathe,
         .sign-closed-dot,
         .emoji-burst-particle,
@@ -537,23 +598,26 @@
           stroke="rgba(255,255,255,0.14)"
           stroke-width="1.4"
         />
-        <circle class="xmas-bulb" cx="65" cy="12" r="3.4" fill="#ef4444" style="--glow: rgba(239,68,68,0.85); --bdur: 2.8s; --bdel: 0s;" />
-        <circle class="xmas-bulb" cx="165" cy="11" r="3.4" fill="#facc15" style="--glow: rgba(250,204,21,0.85); --bdur: 3.2s; --bdel: -0.9s;" />
-        <circle class="xmas-bulb" cx="265" cy="12" r="3.4" fill="#34d399" style="--glow: rgba(52,211,153,0.85); --bdur: 2.6s; --bdel: -1.6s;" />
-        <circle class="xmas-bulb" cx="365" cy="11" r="3.4" fill="#FF6B00" style="--glow: rgba(255,107,0,0.9); --bdur: 3.4s; --bdel: -0.4s;" />
-        <circle class="xmas-bulb" cx="465" cy="12" r="3.4" fill="#ef4444" style="--glow: rgba(239,68,68,0.85); --bdur: 3.0s; --bdel: -1.2s;" />
-        <circle class="xmas-bulb" cx="565" cy="11" r="3.4" fill="#facc15" style="--glow: rgba(250,204,21,0.85); --bdur: 2.7s; --bdel: -2.1s;" />
-        <circle class="xmas-bulb" cx="665" cy="12" r="3.4" fill="#34d399" style="--glow: rgba(52,211,153,0.85); --bdur: 3.3s; --bdel: -0.6s;" />
-        <circle class="xmas-bulb" cx="765" cy="11" r="3.4" fill="#FF6B00" style="--glow: rgba(255,107,0,0.9); --bdur: 2.9s; --bdel: -1.8s;" />
-        <circle class="xmas-bulb" cx="865" cy="12" r="3.4" fill="#ef4444" style="--glow: rgba(239,68,68,0.85); --bdur: 3.1s; --bdel: -0.3s;" />
-        <circle class="xmas-bulb" cx="965" cy="11" r="3.4" fill="#facc15" style="--glow: rgba(250,204,21,0.85); --bdur: 2.6s; --bdel: -1.4s;" />
-        <circle class="xmas-bulb" cx="1065" cy="12" r="3.4" fill="#34d399" style="--glow: rgba(52,211,153,0.85); --bdur: 3.4s; --bdel: -2.3s;" />
-        <circle class="xmas-bulb" cx="1145" cy="10" r="3.4" fill="#FF6B00" style="--glow: rgba(255,107,0,0.9); --bdur: 2.8s; --bdel: -0.8s;" />
+        <g class="xmas-bulb" style="--bdur: 2.8s; --bdel: 0s;"><circle cx="65" cy="12" r="8" fill="#ef4444" opacity="0.28" /><circle cx="65" cy="12" r="3.4" fill="#ef4444" /></g>
+        <g class="xmas-bulb" style="--bdur: 3.2s; --bdel: -0.9s;"><circle cx="165" cy="11" r="8" fill="#facc15" opacity="0.28" /><circle cx="165" cy="11" r="3.4" fill="#facc15" /></g>
+        <g class="xmas-bulb" style="--bdur: 2.6s; --bdel: -1.6s;"><circle cx="265" cy="12" r="8" fill="#34d399" opacity="0.28" /><circle cx="265" cy="12" r="3.4" fill="#34d399" /></g>
+        <g class="xmas-bulb" style="--bdur: 3.4s; --bdel: -0.4s;"><circle cx="365" cy="11" r="8" fill="#FF6B00" opacity="0.3" /><circle cx="365" cy="11" r="3.4" fill="#FF6B00" /></g>
+        <g class="xmas-bulb" style="--bdur: 3.0s; --bdel: -1.2s;"><circle cx="465" cy="12" r="8" fill="#ef4444" opacity="0.28" /><circle cx="465" cy="12" r="3.4" fill="#ef4444" /></g>
+        <g class="xmas-bulb" style="--bdur: 2.7s; --bdel: -2.1s;"><circle cx="565" cy="11" r="8" fill="#facc15" opacity="0.28" /><circle cx="565" cy="11" r="3.4" fill="#facc15" /></g>
+        <g class="xmas-bulb" style="--bdur: 3.3s; --bdel: -0.6s;"><circle cx="665" cy="12" r="8" fill="#34d399" opacity="0.28" /><circle cx="665" cy="12" r="3.4" fill="#34d399" /></g>
+        <g class="xmas-bulb" style="--bdur: 2.9s; --bdel: -1.8s;"><circle cx="765" cy="11" r="8" fill="#FF6B00" opacity="0.3" /><circle cx="765" cy="11" r="3.4" fill="#FF6B00" /></g>
+        <g class="xmas-bulb" style="--bdur: 3.1s; --bdel: -0.3s;"><circle cx="865" cy="12" r="8" fill="#ef4444" opacity="0.28" /><circle cx="865" cy="12" r="3.4" fill="#ef4444" /></g>
+        <g class="xmas-bulb" style="--bdur: 2.6s; --bdel: -1.4s;"><circle cx="965" cy="11" r="8" fill="#facc15" opacity="0.28" /><circle cx="965" cy="11" r="3.4" fill="#facc15" /></g>
+        <g class="xmas-bulb" style="--bdur: 3.4s; --bdel: -2.3s;"><circle cx="1065" cy="12" r="8" fill="#34d399" opacity="0.28" /><circle cx="1065" cy="12" r="3.4" fill="#34d399" /></g>
+        <g class="xmas-bulb" style="--bdur: 2.8s; --bdel: -0.8s;"><circle cx="1145" cy="10" r="8" fill="#FF6B00" opacity="0.3" /><circle cx="1145" cy="10" r="3.4" fill="#FF6B00" /></g>
       </svg>
     </div>
     <!-- FIM NATAL -->
 
-    <div class="relative z-20 mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8">
+    <div
+      class="relative z-20 mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8"
+      style="padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));"
+    >
       <!-- Botões de Ação Rápida (Canto Superior Direito) -->
       <div
         class="mb-2 flex w-full items-center justify-end gap-2 sm:mb-0"
@@ -564,7 +628,7 @@
           type="button"
           aria-label="Compartilhar Bio Site"
           title="Compartilhar"
-          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-zinc-100 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-400 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-zinc-100 backdrop-blur-md transition-[transform,border-color,color] duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-400 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -590,7 +654,7 @@
           type="button"
           aria-label="Exibir QR Code do Bio Site"
           title="QR Code"
-          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-ember-400 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+          class="tap-clean inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/80 text-ember-400 backdrop-blur-md transition-[transform,border-color,color] duration-200 hover:scale-105 hover:border-ember-500/60 hover:text-ember-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -668,6 +732,11 @@
               id="brand-logo-img"
               src="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
               alt="Logo Tchoro’s Burger"
+              width="128"
+              height="128"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
               referrerpolicy="no-referrer"
               class="h-full w-full object-cover"
               onerror="handleLogoFallback()"
@@ -720,7 +789,21 @@
             <p
               class="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FACC15]"
             >
-              <i data-lucide="shopping-bag" class="h-3.5 w-3.5 shrink-0"></i>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
               <span>RETIRADA NO LOCAL</span>
             </p>
             <p
@@ -760,12 +843,47 @@
             </p>
           </div>
 
+          <!-- Aviso Automático de Feriado / Data Especial (visível apenas nas datas de DATAS_FECHADAS) -->
+          <div
+            id="holiday-closed-banner"
+            role="status"
+            aria-live="polite"
+            class="mb-4 hidden rounded-2xl border border-red-500/35 bg-gradient-to-br from-[#2a0c0c] via-[#170b0b] to-charcoal-900 px-4 py-3.5 text-center shadow-[0_10px_26px_rgba(239,68,68,0.14)] sm:px-5 sm:py-4"
+          >
+            <div class="flex flex-col items-center justify-center gap-1">
+              <p class="inline-flex items-center justify-center gap-2 font-display text-sm font-extrabold text-red-200 sm:text-base">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-4 w-4 shrink-0 text-red-400"
+                  aria-hidden="true"
+                >
+                  <path d="M8 2v4"></path>
+                  <path d="M16 2v4"></path>
+                  <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                  <path d="M3 10h18"></path>
+                  <path d="m14 14-4 4"></path>
+                  <path d="m10 14 4 4"></path>
+                </svg>
+                <span>Todas as lojas fechadas hoje</span>
+              </p>
+              <p class="text-xs font-medium text-red-300/80 sm:text-[13px]">
+                <span id="holiday-closed-date" class="tabular-nums">--/--/----</span> · Não haverá atendimento
+              </p>
+            </div>
+          </div>
+
           <!-- Grid estritamente 2x2 (2 colunas no celular e desktop) -->
           <div id="stores-grid" class="grid grid-cols-2 gap-3 sm:gap-4">
             <!-- LOJA 1 -->
             <article
               data-store-id="loja1"
-              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
+              class="perf-card group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
             >
               <div>
                 <h3
@@ -786,14 +904,14 @@
                   href="https://maps.app.goo.gl/fw4QEdniSHUpZb3t6"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="xmas-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                  class="xmas-shimmer tap-clean inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-[transform,background-color] duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
                 >
-                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
                   <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
                 </a>
 
                 <div
-                  class="store-status mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]"
+                  class="store-status mt-2.5 flex min-h-[42px] items-center justify-center gap-2 text-xs font-semibold sm:min-h-[46px] sm:text-[13px]"
                   aria-live="polite"
                 >
                   <span class="text-zinc-400">Verificando...</span>
@@ -804,7 +922,7 @@
             <!-- LOJA 2 -->
             <article
               data-store-id="loja2"
-              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
+              class="perf-card group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
             >
               <div>
                 <h3
@@ -825,14 +943,14 @@
                   href="https://maps.app.goo.gl/rJJm7aXWDivH3CCv7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="xmas-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                  class="xmas-shimmer tap-clean inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-[transform,background-color] duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
                 >
-                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
                   <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
                 </a>
 
                 <div
-                  class="store-status mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]"
+                  class="store-status mt-2.5 flex min-h-[42px] items-center justify-center gap-2 text-xs font-semibold sm:min-h-[46px] sm:text-[13px]"
                   aria-live="polite"
                 >
                   <span class="text-zinc-400">Verificando...</span>
@@ -843,7 +961,7 @@
             <!-- LOJA 3 -->
             <article
               data-store-id="loja3"
-              class="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
+              class="perf-card group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3.5 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-ember-500/40 hover:bg-charcoal-850 sm:p-5"
             >
               <div>
                 <h3
@@ -864,14 +982,14 @@
                   href="https://maps.app.goo.gl/u9Bmorizg9qujyfM7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="xmas-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-all duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
+                  class="xmas-shimmer tap-clean inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-ember-500 px-3 py-2 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(255,107,0,0.28)] transition-[transform,background-color] duration-200 hover:bg-ember-400 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:text-sm"
                 >
-                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
                   <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
                 </a>
 
                 <div
-                  class="store-status mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]"
+                  class="store-status mt-2.5 flex min-h-[42px] items-center justify-center gap-2 text-xs font-semibold sm:min-h-[46px] sm:text-[13px]"
                   aria-live="polite"
                 >
                   <span class="text-zinc-400">Verificando...</span>
@@ -882,7 +1000,7 @@
             <!-- LOJA 4 (DESTAQUE NOVA 🔥) -->
             <article
               data-store-id="loja4"
-              class="group relative flex flex-col justify-between rounded-2xl border border-ember-500/50 bg-gradient-to-b from-ember-500/[0.12] via-charcoal-900 to-charcoal-900 p-3.5 shadow-[0_0_24px_rgba(255,107,0,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-400 sm:p-5"
+              class="perf-card group relative flex flex-col justify-between rounded-2xl border border-ember-500/50 bg-gradient-to-b from-ember-500/[0.12] via-charcoal-900 to-charcoal-900 p-3.5 shadow-[0_0_24px_rgba(255,107,0,0.1)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-ember-400 sm:p-5"
             >
               <div>
                 <div class="mb-1.5 flex items-center justify-between gap-1">
@@ -910,14 +1028,14 @@
                   href="https://maps.app.goo.gl/ULRNtcQGoqSBEphU6?g_st=ac"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="xmas-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-ember-500 to-ember-gold px-3 py-2 text-xs font-extrabold tracking-wide text-charcoal-950 shadow-[0_6px_20px_rgba(255,107,0,0.34)] transition-all duration-200 hover:brightness-110 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-gold sm:text-sm"
+                  class="xmas-shimmer tap-clean inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-ember-500 to-ember-gold px-3 py-2 text-xs font-extrabold tracking-wide text-charcoal-950 shadow-[0_6px_20px_rgba(255,107,0,0.34)] transition-[transform,filter] duration-200 hover:brightness-110 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-gold sm:text-sm"
                 >
-                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"></i>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
                   <span class="whitespace-nowrap">LOCALIZAÇÃO</span>
                 </a>
 
                 <div
-                  class="store-status mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]"
+                  class="store-status mt-2.5 flex min-h-[42px] items-center justify-center gap-2 text-xs font-semibold sm:min-h-[46px] sm:text-[13px]"
                   aria-live="polite"
                 >
                   <span class="text-zinc-400">Verificando...</span>
@@ -974,7 +1092,7 @@
                 role="tab"
                 data-category="todos"
                 aria-selected="true"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-[transform,border-color,background-color,color] duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">Todos</span>
               </button>
@@ -983,7 +1101,7 @@
                 role="tab"
                 data-category="burgers"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-[transform,border-color,background-color,color] duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🍔</span> Burgers
               </button>
@@ -992,7 +1110,7 @@
                 role="tab"
                 data-category="hotdog"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-[transform,border-color,background-color,color] duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🌭</span> Hot Dog
               </button>
@@ -1001,7 +1119,7 @@
                 role="tab"
                 data-category="porcoes"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-[transform,border-color,background-color,color] duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🍟</span> Porções
               </button>
@@ -1010,7 +1128,7 @@
                 role="tab"
                 data-category="espetinhos"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-[transform,border-color,background-color,color] duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🍢</span> Espetinhos
               </button>
@@ -1019,7 +1137,7 @@
                 role="tab"
                 data-category="bebidas"
                 aria-selected="false"
-                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
+                class="menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-[transform,border-color,background-color,color] duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm"
               >
                 <span class="tab-emoji">🥤</span> Bebidas
               </button>
@@ -1045,7 +1163,7 @@
             href="https://www.instagram.com/tchorosburgers_recife?knvt=Z29xNW02b3Y2Zzd5"
             target="_blank"
             rel="noopener noreferrer"
-            class="xmas-shimmer group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-ember-500/35 bg-gradient-to-r from-charcoal-900 via-[#22171a] to-charcoal-900 px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ember-500/70 hover:shadow-[0_10px_28px_rgba(255,107,0,0.18)] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
+            class="xmas-shimmer tap-clean group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-ember-500/35 bg-gradient-to-r from-charcoal-900 via-[#22171a] to-charcoal-900 px-5 py-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-ember-500/70 hover:shadow-[0_10px_28px_rgba(255,107,0,0.18)] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
           >
             <div class="flex items-center gap-3.5">
               <span
@@ -1076,10 +1194,21 @@
                 </span>
               </div>
             </div>
-            <i
-              data-lucide="external-link"
-              class="h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ember-400"
-            ></i>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4 shrink-0 text-zinc-400 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-ember-400"
+              aria-hidden="true"
+            >
+              <path d="M15 3h6v6"></path>
+              <path d="M10 14 21 3"></path>
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            </svg>
           </a>
 
           <!-- INÍCIO TRABALHE CONOSCO -->
@@ -1090,12 +1219,25 @@
               href="https://wa.me/558193931111?text=Ol%C3%A1!%20Gostaria%20de%20enviar%20meu%20curr%C3%ADculo%20para%20trabalhar%20no%20Tchoro's."
               target="_blank"
               rel="noopener noreferrer"
-              class="xmas-shimmer group flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-600/15 px-4 py-3.5 text-center font-display text-sm font-bold text-emerald-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-600/25 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:text-base"
+              class="xmas-shimmer tap-clean group flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-600/15 px-4 py-3.5 text-center font-display text-sm font-bold text-emerald-100 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-600/25 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:text-base"
             >
-              <i
-                data-lucide="file-text"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
                 class="h-4 w-4 shrink-0 text-emerald-400 sm:h-5 sm:w-5"
-              ></i>
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                <path d="M10 9H8"></path>
+                <path d="M16 13H8"></path>
+                <path d="M16 17H8"></path>
+              </svg>
               <span>Trabalhe Conosco — Envie seu currículo! 📄</span>
             </a>
             <p class="mt-2.5 text-center text-xs leading-relaxed text-zinc-400">
@@ -1130,17 +1272,17 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="qr-modal-title"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      class="fixed inset-0 z-50 hidden items-center justify-center overscroll-contain bg-black/75 p-4 backdrop-blur-sm"
     >
       <div
         id="qr-modal-card"
-        class="modal-enter relative w-full max-w-sm rounded-3xl border border-white/10 bg-charcoal-900 p-6 text-center shadow-[0_24px_64px_rgba(0,0,0,0.75)]"
+        class="modal-enter relative w-full max-w-sm overscroll-contain rounded-3xl border border-white/10 bg-charcoal-900 p-6 text-center shadow-[0_24px_64px_rgba(0,0,0,0.75)]"
       >
         <button
           id="qr-modal-close-x"
           type="button"
           aria-label="Fechar modal"
-          class="tap-clean absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-zinc-800/80 text-zinc-300 transition-colors hover:border-ember-500/50 hover:text-white active:scale-95"
+          class="tap-clean absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-zinc-800/80 text-zinc-300 transition-[transform,border-color,color] duration-200 hover:border-ember-500/50 hover:text-white active:scale-95"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -1171,10 +1313,11 @@
         <div class="mt-5 inline-flex items-center justify-center rounded-2xl bg-white p-3.5 shadow-lg">
           <img
             id="qr-code-img"
-            src=""
             alt="QR Code do Bio Site Tchoro’s Burger"
             width="240"
             height="240"
+            loading="lazy"
+            decoding="async"
             class="h-52 w-52 rounded-lg object-contain sm:h-56 sm:w-56"
           />
         </div>
@@ -1183,14 +1326,14 @@
           <button
             id="qr-copy-link-btn"
             type="button"
-            class="tap-clean inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF6B00] px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 hover:bg-ember-400 active:scale-[0.98]"
+            class="tap-clean inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF6B00] px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-[transform,background-color] duration-200 hover:bg-ember-400 active:scale-[0.98]"
           >
             Copiar Link
           </button>
           <button
             id="qr-modal-close-btn"
             type="button"
-            class="tap-clean inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/10 bg-zinc-800 px-4 py-2.5 font-display text-sm font-semibold text-zinc-200 transition-colors hover:border-white/20 hover:bg-zinc-700 active:scale-[0.98]"
+            class="tap-clean inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/10 bg-zinc-800 px-4 py-2.5 font-display text-sm font-semibold text-zinc-200 transition-[transform,border-color,background-color] duration-200 hover:border-white/20 hover:bg-zinc-700 active:scale-[0.98]"
           >
             Fechar
           </button>
@@ -1205,7 +1348,8 @@
       id="copy-toast"
       role="status"
       aria-live="polite"
-      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-full border border-white/15 bg-zinc-900/95 px-5 py-2.5 text-sm font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-250"
+      class="pointer-events-none fixed left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-full border border-white/15 bg-zinc-900/95 px-5 py-2.5 text-sm font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-md transition-[transform,opacity] duration-200"
+      style="bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));"
     >
       Link copiado! ✅
     </div>
@@ -1284,20 +1428,73 @@
         Sat: 6,
       };
 
-      function getBrasiliaTimeInfo() {
-        var now = new Date();
-        var formatter = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'America/Sao_Paulo',
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          weekday: 'short',
-          hour: '2-digit',
-          minute: '2-digit',
-          hourCycle: 'h23',
-        });
+      var BRASILIA_FORMATTER = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Sao_Paulo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      });
 
-        var parts = formatter.formatToParts(now);
+      var SIGN_OPEN_HTML =
+        '<div class="sign-open-swing inline-flex flex-col items-center select-none">' +
+        '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
+        '<path d="M9 10L21 2.5L33 10" stroke="rgba(110,231,183,0.45)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="21" cy="2.5" r="2" fill="#34d399"/>' +
+        '</svg>' +
+        '<div class="sign-open-glow inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/80 bg-emerald-950/85 px-3 py-1 sm:px-3.5 sm:py-1.5">' +
+        '<span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">' +
+        '<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>' +
+        '<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>' +
+        '</span>' +
+        '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-emerald-300 sm:text-xs">ABERTO</span>' +
+        '</div>' +
+        '</div>';
+
+      var SIGN_CLOSED_HTML =
+        '<div class="inline-flex flex-col items-center select-none">' +
+        '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
+        '<path d="M9 10L21 2.5L33 10" stroke="rgba(248,113,113,0.4)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="21" cy="2.5" r="2" fill="#ef4444"/>' +
+        '</svg>' +
+        '<div class="sign-closed-breathe inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/70 bg-red-950/85 px-3 py-1 sm:px-3.5 sm:py-1.5">' +
+        '<span class="sign-closed-dot inline-flex h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.85)]" aria-hidden="true"></span>' +
+        '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-red-300 sm:text-xs">FECHADO</span>' +
+        '</div>' +
+        '</div>';
+
+      var cachedClockEl = null;
+      var cachedHolidayBannerEl = null;
+      var cachedHolidayDateEl = null;
+      var cachedStoreEntries = [];
+      var lastFormattedTime = '';
+      var lastHolidayClosedState = null;
+      var lastHolidayDateKey = '';
+
+      function initStoreElements() {
+        cachedClockEl = document.getElementById('brasilia-clock');
+        cachedHolidayBannerEl = document.getElementById('holiday-closed-banner');
+        cachedHolidayDateEl = document.getElementById('holiday-closed-date');
+        cachedStoreEntries = [];
+        var cards = document.querySelectorAll('[data-store-id]');
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var statusEl = card.querySelector('.store-status');
+          if (statusEl) {
+            cachedStoreEntries.push({
+              id: card.getAttribute('data-store-id'),
+              statusEl: statusEl,
+              lastOpen: null,
+            });
+          }
+        }
+      }
+
+      function getBrasiliaTimeInfo() {
+        var parts = BRASILIA_FORMATTER.formatToParts(new Date());
         var year = '1970';
         var month = '01';
         var day = '01';
@@ -1306,36 +1503,41 @@
         var minute = 0;
 
         for (var i = 0; i < parts.length; i++) {
-          if (parts[i].type === 'year') year = parts[i].value;
-          if (parts[i].type === 'month') month = parts[i].value;
-          if (parts[i].type === 'day') day = parts[i].value;
-          if (parts[i].type === 'weekday') weekdayStr = parts[i].value;
-          if (parts[i].type === 'hour') hour = parseInt(parts[i].value, 10) % 24;
-          if (parts[i].type === 'minute') minute = parseInt(parts[i].value, 10);
+          var part = parts[i];
+          if (part.type === 'year') year = part.value;
+          else if (part.type === 'month') month = part.value;
+          else if (part.type === 'day') day = part.value;
+          else if (part.type === 'weekday') weekdayStr = part.value;
+          else if (part.type === 'hour') hour = parseInt(part.value, 10) % 24;
+          else if (part.type === 'minute') minute = parseInt(part.value, 10);
         }
 
         return {
           dateKey: year + '-' + month + '-' + day,
+          formattedDate: day + '/' + month + '/' + year,
           dayIndex: WEEKDAY_MAP[weekdayStr],
           hour: hour,
           minute: minute,
           totalMinutes: hour * 60 + minute,
           formattedTime:
-            String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0'),
+            (hour < 10 ? '0' : '') + hour + ':' + (minute < 10 ? '0' : '') + minute,
         };
       }
 
-      function isStoreOpen(storeId, timeInfo) {
+      function isHolidayClosedDate(dateKey) {
+        return DATAS_FECHADAS.indexOf(dateKey) !== -1;
+      }
+
+      function isStoreOpen(storeId, timeInfo, holidayClosed) {
         // Prioridade máxima: se a data atual (Brasília) estiver em DATAS_FECHADAS, todas as 4 lojas ficam fechadas o dia inteiro
-        if (DATAS_FECHADAS.indexOf(timeInfo.dateKey) !== -1) {
+        if (holidayClosed) {
           return false;
         }
 
         var schedule = STORE_SCHEDULES[storeId];
         if (!schedule) return false;
 
-        var isOpenDay = schedule.days.indexOf(timeInfo.dayIndex) !== -1;
-        if (!isOpenDay) return false;
+        if (schedule.days.indexOf(timeInfo.dayIndex) === -1) return false;
 
         return (
           timeInfo.totalMinutes >= schedule.openMinutes &&
@@ -1345,49 +1547,36 @@
 
       function updateStoreStatuses() {
         var timeInfo = getBrasiliaTimeInfo();
+        var holidayClosed = isHolidayClosedDate(timeInfo.dateKey);
 
-        var clockEl = document.getElementById('brasilia-clock');
-        if (clockEl) {
-          clockEl.textContent = timeInfo.formattedTime;
+        if (cachedClockEl && lastFormattedTime !== timeInfo.formattedTime) {
+          cachedClockEl.textContent = timeInfo.formattedTime;
+          lastFormattedTime = timeInfo.formattedTime;
         }
 
-        var cards = document.querySelectorAll('[data-store-id]');
-        cards.forEach(function (card) {
-          var storeId = card.getAttribute('data-store-id');
-          var statusEl = card.querySelector('.store-status');
-          if (!statusEl) return;
-
-          var open = isStoreOpen(storeId, timeInfo);
-
-          if (open) {
-            statusEl.innerHTML =
-              '<div class="sign-open-swing inline-flex flex-col items-center select-none">' +
-              '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
-              '<path d="M9 10L21 2.5L33 10" stroke="rgba(110,231,183,0.45)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
-              '<circle cx="21" cy="2.5" r="2" fill="#34d399"/>' +
-              '</svg>' +
-              '<div class="sign-open-glow inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/80 bg-emerald-950/60 px-3 py-1 shadow-[0_0_12px_rgba(52,211,153,0.35)] backdrop-blur-sm sm:px-3.5 sm:py-1.5">' +
-              '<span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">' +
-              '<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>' +
-              '<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>' +
-              '</span>' +
-              '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-emerald-300 sm:text-xs">ABERTO</span>' +
-              '</div>' +
-              '</div>';
-          } else {
-            statusEl.innerHTML =
-              '<div class="inline-flex flex-col items-center select-none">' +
-              '<svg width="42" height="10" viewBox="0 0 42 10" fill="none" class="block -mb-px" aria-hidden="true">' +
-              '<path d="M9 10L21 2.5L33 10" stroke="rgba(248,113,113,0.4)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
-              '<circle cx="21" cy="2.5" r="2" fill="#ef4444"/>' +
-              '</svg>' +
-              '<div class="sign-closed-breathe inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/70 bg-red-950/60 px-3 py-1 shadow-[0_0_10px_rgba(239,68,68,0.25)] backdrop-blur-sm sm:px-3.5 sm:py-1.5">' +
-              '<span class="sign-closed-dot inline-flex h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.85)]" aria-hidden="true"></span>' +
-              '<span class="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.14em] text-red-300 sm:text-xs">FECHADO</span>' +
-              '</div>' +
-              '</div>';
+        if (cachedHolidayBannerEl) {
+          if (lastHolidayClosedState !== holidayClosed) {
+            cachedHolidayBannerEl.classList.toggle('hidden', !holidayClosed);
+            lastHolidayClosedState = holidayClosed;
           }
-        });
+          if (
+            holidayClosed &&
+            cachedHolidayDateEl &&
+            lastHolidayDateKey !== timeInfo.dateKey
+          ) {
+            cachedHolidayDateEl.textContent = timeInfo.formattedDate;
+            lastHolidayDateKey = timeInfo.dateKey;
+          }
+        }
+
+        for (var i = 0; i < cachedStoreEntries.length; i++) {
+          var entry = cachedStoreEntries[i];
+          var open = isStoreOpen(entry.id, timeInfo, holidayClosed);
+          if (entry.lastOpen !== open) {
+            entry.lastOpen = open;
+            entry.statusEl.innerHTML = open ? SIGN_OPEN_HTML : SIGN_CLOSED_HTML;
+          }
+        }
       }
 
       /* ---------------------------------------------------------
@@ -1589,9 +1778,24 @@
         );
       }
 
+      var cachedMenuContainer = null;
+      var cachedMenuSections = [];
+      var cachedMenuTabs = [];
+      var cachedDocHeight = 0;
+      var prefersReducedMotionQuery =
+        window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+      function refreshCachedDocHeight() {
+        cachedDocHeight = document.documentElement
+          ? document.documentElement.scrollHeight
+          : 0;
+      }
+
       function renderMenu(activeCategory) {
-        var container = document.getElementById('menu-container');
-        if (!container) return;
+        if (!cachedMenuContainer) {
+          cachedMenuContainer = document.getElementById('menu-container');
+        }
+        if (!cachedMenuContainer) return;
 
         var filtered =
           activeCategory === 'todos'
@@ -1649,7 +1853,7 @@
             return (
               '<section data-menu-section="' +
               escapeHtml(category.id) +
-              '" class="menu-panel-enter rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
+              '" class="perf-card menu-panel-enter rounded-2xl border border-white/[0.08] bg-charcoal-900 p-3 sm:p-6">' +
               '<div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-b border-white/[0.08] pb-2.5 sm:mb-3 sm:gap-x-3 sm:pb-3">' +
               '<h3 class="font-display text-sm font-extrabold tracking-tight text-white sm:text-lg">' +
               escapeHtml(category.title) +
@@ -1670,12 +1874,24 @@
           })
           .join('');
 
-        container.innerHTML = html;
+        cachedMenuContainer.innerHTML = html;
+
+        // Atualiza cache das seções renderizadas (evita querySelectorAll durante o scroll)
+        var sectionNodes = cachedMenuContainer.querySelectorAll('[data-menu-section]');
+        cachedMenuSections = [];
+        for (var i = 0; i < sectionNodes.length; i++) {
+          var secEl = sectionNodes[i];
+          var secId = secEl.getAttribute('data-menu-section') || 'burgers';
+          cachedMenuSections.push({ el: secEl, id: secId });
+        }
+
+        refreshCachedDocHeight();
       }
 
       var currentMenuFilter = 'all';
       var lastHighlightedCategory = null;
       var scrollSpyRafId = null;
+      var resizeDebounceTimer = null;
       var lastEmojiBurstTime = 0;
 
       var CATEGORY_EMOJIS = {
@@ -1689,18 +1905,15 @@
       };
 
       var TAB_ACTIVE_CLASS =
-        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
+        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-[#FF6B00] bg-[#FF6B00] px-2.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition-[transform,border-color,background-color,color] duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
       var TAB_INACTIVE_CLASS =
-        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-all duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
+        'menu-tab tap-clean touch-manipulation min-h-[36px] whitespace-nowrap rounded-full border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition-[transform,border-color,background-color,color] duration-200 hover:border-ember-500/40 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400 sm:min-h-[38px] sm:px-3.5 sm:py-2 sm:text-sm';
 
-      function triggerCategoryEmojiBurst(category, sourceBtn, isManualClick) {
+      function triggerCategoryEmojiBurst(category, sourceBtn, isManualClick, cachedEmojiEl) {
         if (!sourceBtn) return;
 
         // Respeita prefers-reduced-motion
-        if (
-          window.matchMedia &&
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
+        if (prefersReducedMotionQuery && prefersReducedMotionQuery.matches) {
           return;
         }
 
@@ -1711,25 +1924,27 @@
         }
         lastEmojiBurstTime = now;
 
-        // Feedback elástico (pop de 300ms) no emoji do botão
-        var tabEmoji = sourceBtn.querySelector('.tab-emoji');
-        if (tabEmoji) {
-          tabEmoji.classList.remove('tab-emoji-pop');
-          void tabEmoji.offsetWidth;
-          tabEmoji.classList.add('tab-emoji-pop');
-        }
-
+        // 1. Leituras de layout em lote ANTES de qualquer escrita no DOM (evita layout thrashing)
         var rect = sourceBtn.getBoundingClientRect();
         var vh = window.innerHeight || document.documentElement.clientHeight;
+        var vw = window.innerWidth || document.documentElement.clientWidth;
         if (rect.width === 0 || rect.bottom < 0 || rect.top > vh) return;
+
+        // 2. Feedback elástico (pop de 300ms) com double-rAF sem forçar reflow síncrono
+        var tabEmoji = cachedEmojiEl || sourceBtn.querySelector('.tab-emoji');
+        if (tabEmoji) {
+          tabEmoji.classList.remove('tab-emoji-pop');
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              tabEmoji.classList.add('tab-emoji-pop');
+            });
+          });
+        }
 
         var emoji = CATEGORY_EMOJIS[category] || '🔥';
         var originX = rect.left + rect.width * 0.42;
         var originY = rect.top + rect.height * 0.45;
-        var maxRight = Math.max(
-          4,
-          Math.min(18, (window.innerWidth || 375) - originX - 28)
-        );
+        var maxRight = Math.max(4, Math.min(18, vw - originX - 28));
 
         // 5 partículas em arco para cima e principalmente para a esquerda (sem sair da borda direita)
         var slots = [
@@ -1740,36 +1955,44 @@
           { dx: 2 + Math.random() * maxRight, dy: -36 - Math.random() * 14, rot: 22 + Math.random() * 14 },
         ];
 
-        slots.forEach(function (slot, idx) {
-          var particle = document.createElement('span');
-          particle.className = 'emoji-burst-particle';
-          /* INÍCIO NATAL */
-          var particleEmoji = idx === 1 || idx === 4 ? '❄️' : emoji;
-          particle.textContent = particleEmoji;
-          /* FIM NATAL */
-          particle.setAttribute('aria-hidden', 'true');
-          particle.style.left = Math.round(originX) + 'px';
-          particle.style.top = Math.round(originY) + 'px';
-          particle.style.fontSize = 15 + Math.floor(Math.random() * 5) + 'px';
-          particle.style.setProperty('--tx', Math.round(slot.dx) + 'px');
-          particle.style.setProperty('--ty', Math.round(slot.dy) + 'px');
-          particle.style.setProperty('--rot', Math.round(slot.rot) + 'deg');
-          particle.style.setProperty('--sc', (0.96 + Math.random() * 0.24).toFixed(2));
-          particle.style.animationDelay = idx * 20 + 'ms';
+        var fragment = document.createDocumentFragment();
+        var roundedX = Math.round(originX) + 'px';
+        var roundedY = Math.round(originY) + 'px';
 
-          var removed = false;
-          function cleanup() {
-            if (removed) return;
-            removed = true;
-            if (particle.parentNode) {
-              particle.parentNode.removeChild(particle);
+        for (var idx = 0; idx < slots.length; idx++) {
+          (function (slot, particleIdx) {
+            var particle = document.createElement('span');
+            particle.className = 'emoji-burst-particle';
+            /* INÍCIO NATAL */
+            var particleEmoji = particleIdx === 1 || particleIdx === 4 ? '❄️' : emoji;
+            particle.textContent = particleEmoji;
+            /* FIM NATAL */
+            particle.setAttribute('aria-hidden', 'true');
+            particle.style.left = roundedX;
+            particle.style.top = roundedY;
+            particle.style.fontSize = 15 + Math.floor(Math.random() * 5) + 'px';
+            particle.style.setProperty('--tx', Math.round(slot.dx) + 'px');
+            particle.style.setProperty('--ty', Math.round(slot.dy) + 'px');
+            particle.style.setProperty('--rot', Math.round(slot.rot) + 'deg');
+            particle.style.setProperty('--sc', (0.96 + Math.random() * 0.24).toFixed(2));
+            particle.style.animationDelay = particleIdx * 20 + 'ms';
+
+            var removed = false;
+            function cleanup() {
+              if (removed) return;
+              removed = true;
+              if (particle.parentNode) {
+                particle.parentNode.removeChild(particle);
+              }
             }
-          }
 
-          particle.addEventListener('animationend', cleanup, { once: true });
-          setTimeout(cleanup, 800);
-          document.body.appendChild(particle);
-        });
+            particle.addEventListener('animationend', cleanup, { once: true });
+            setTimeout(cleanup, 800);
+            fragment.appendChild(particle);
+          })(slots[idx], idx);
+        }
+
+        document.body.appendChild(fragment);
       }
 
       function highlightSidebarCategory(activeCat, options) {
@@ -1780,86 +2003,90 @@
         if (!isManualClick && lastHighlightedCategory === activeCat) return;
         lastHighlightedCategory = activeCat;
 
-        var matchedBtn = null;
-        var tabs = document.querySelectorAll('.menu-tab');
-        tabs.forEach(function (btn) {
-          var btnCat = btn.getAttribute('data-category');
+        var matchedEntry = null;
+        for (var i = 0; i < cachedMenuTabs.length; i++) {
+          var tab = cachedMenuTabs[i];
           var isMatch =
-            btnCat === activeCat || (activeCat === 'all' && btnCat === 'todos');
+            tab.category === activeCat ||
+            (activeCat === 'all' && tab.category === 'todos');
 
-          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-          btn.className = isMatch ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS;
-          if (isMatch) matchedBtn = btn;
-        });
+          if (tab.isSelected !== isMatch) {
+            tab.isSelected = isMatch;
+            tab.btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            tab.btn.className = isMatch ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS;
+          }
+          if (isMatch) matchedEntry = tab;
+        }
 
-        if (!silent && matchedBtn) {
-          triggerCategoryEmojiBurst(activeCat, matchedBtn, isManualClick);
+        if (!silent && matchedEntry) {
+          triggerCategoryEmojiBurst(
+            activeCat,
+            matchedEntry.btn,
+            isManualClick,
+            matchedEntry.emojiEl
+          );
         }
       }
 
       function updateActiveCategoryOnScroll(silent) {
         if (currentMenuFilter !== 'all') return;
+        var sectionCount = cachedMenuSections.length;
+        if (!sectionCount) return;
 
-        var sections = document.querySelectorAll('[data-menu-section]');
-        if (!sections.length) return;
-
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        var refLine = vh * 0.4;
         var spyOpts = { isManualClick: false, silent: Boolean(silent) };
-
-        // 1. Regra obrigatória para Bebidas (topo acima de 75% da tela ou fim da página)
-        var bebidasSection = document.querySelector('[data-menu-section="bebidas"]');
+        var vh = window.innerHeight || document.documentElement.clientHeight;
         var scrollTop =
           window.scrollY ||
           window.pageYOffset ||
           document.documentElement.scrollTop ||
           0;
-        var docHeight = Math.max(
-          document.documentElement.scrollHeight,
-          document.body.scrollHeight
-        );
+        var docHeight = cachedDocHeight || document.documentElement.scrollHeight;
         var nearPageBottom = scrollTop + vh >= docHeight - 80;
 
-        if (bebidasSection) {
-          var bebidasRect = bebidasSection.getBoundingClientRect();
-          if (bebidasRect.top < vh * 0.75 || nearPageBottom) {
-            highlightSidebarCategory('bebidas', spyOpts);
-            return;
-          }
-        } else if (nearPageBottom) {
-          highlightSidebarCategory('bebidas', spyOpts);
-          return;
-        }
-
-        // Se ainda estiver no topo da página (antes de entrar no cardápio), destaca "Todos"
-        var firstRect = sections[0].getBoundingClientRect();
-        if (firstRect.top > vh * 0.75) {
-          highlightSidebarCategory('todos', spyOpts);
-          return;
-        }
-
-        // 2. Verifica qual seção está mais próxima da linha de referência (40% da tela)
+        // Leitura em lote de todas as posições uma única vez neste frame
+        var targetY = vh * 0.4;
+        var firstRectTop = Infinity;
+        var bebidasRectTop = Infinity;
         var closestCategory = 'burgers';
         var minDistance = Infinity;
 
-        sections.forEach(function (sec) {
-          var rect = sec.getBoundingClientRect();
-          var distance = 0;
+        for (var i = 0; i < sectionCount; i++) {
+          var sec = cachedMenuSections[i];
+          var rect = sec.el.getBoundingClientRect();
 
-          if (rect.top > refLine) {
-            distance = rect.top - refLine;
-          } else if (rect.bottom < refLine) {
-            distance = refLine - rect.bottom;
-          } else {
-            distance = 0;
+          if (i === 0) {
+            firstRectTop = rect.top;
+          }
+          if (sec.id === 'bebidas') {
+            bebidasRectTop = rect.top;
+          }
+
+          var distance = 0;
+          if (rect.top > targetY) {
+            distance = rect.top - targetY;
+          } else if (rect.bottom < targetY) {
+            distance = targetY - rect.bottom;
           }
 
           if (distance < minDistance) {
             minDistance = distance;
-            closestCategory = sec.getAttribute('data-menu-section') || 'burgers';
+            closestCategory = sec.id;
           }
-        });
+        }
 
+        // 1. Regra especial para "Bebidas": se a seção estiver visível ou perto do fim da página
+        if (bebidasRectTop < vh * 0.75 || nearPageBottom) {
+          highlightSidebarCategory('bebidas', spyOpts);
+          return;
+        }
+
+        // 2. Se ainda estiver no topo da página (antes do cardápio), mantém "Todos"
+        if (firstRectTop > vh * 0.55) {
+          highlightSidebarCategory('todos', spyOpts);
+          return;
+        }
+
+        // 3. Categoria mais próxima da linha de leitura (40% da viewport)
         highlightSidebarCategory(closestCategory, spyOpts);
       }
 
@@ -1873,8 +2100,20 @@
         });
       }
 
+      function handleResizeDebounced() {
+        if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
+        resizeDebounceTimer = setTimeout(function () {
+          refreshCachedDocHeight();
+          if (currentMenuFilter === 'all') {
+            scheduleScrollSpyUpdate();
+          }
+        }, 120);
+      }
+
       function setupMenuTabs() {
-        var tabs = document.querySelectorAll('.menu-tab');
+        var menuSectionEl = document.getElementById('cardapio-section');
+        var tabNodes = document.querySelectorAll('.menu-tab');
+        cachedMenuTabs = [];
 
         function setActiveTab(selectedBtn, shouldScroll) {
           var rawCategory = selectedBtn.getAttribute('data-category') || 'todos';
@@ -1884,31 +2123,38 @@
           lastHighlightedCategory = null;
           highlightSidebarCategory(rawCategory, { isManualClick: true });
 
-          if (shouldScroll) {
-            var menuSection = document.getElementById('cardapio-section');
-            if (menuSection) {
-              menuSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+          if (shouldScroll && menuSectionEl) {
+            menuSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         }
 
-        tabs.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            setActiveTab(btn, true);
-          });
-        });
+        for (var i = 0; i < tabNodes.length; i++) {
+          (function (btn) {
+            cachedMenuTabs.push({
+              btn: btn,
+              category: btn.getAttribute('data-category') || 'todos',
+              emojiEl: btn.querySelector('.tab-emoji'),
+              isSelected: btn.getAttribute('aria-selected') === 'true',
+            });
+            btn.addEventListener('click', function () {
+              setActiveTab(btn, true);
+            });
+          })(tabNodes[i]);
+        }
 
-        // Dispara no scroll da window e de qualquer container rolável (capture: true)
+        // Atualiza destaque em tempo real com um único listener passivo + requestAnimationFrame
         window.addEventListener('scroll', scheduleScrollSpyUpdate, {
           passive: true,
         });
-        document.addEventListener('scroll', scheduleScrollSpyUpdate, {
-          passive: true,
-          capture: true,
-        });
-        window.addEventListener('resize', scheduleScrollSpyUpdate, {
+        window.addEventListener('resize', handleResizeDebounced, {
           passive: true,
         });
+        window.addEventListener('orientationchange', handleResizeDebounced, {
+          passive: true,
+        });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(refreshCachedDocHeight);
+        }
 
         currentMenuFilter = 'all';
         renderMenu('todos');
@@ -1988,15 +2234,22 @@
           });
         }
 
+        var loadedQrUrl = '';
+
         function openQrModal() {
           if (!qrModal) return;
           if (qrImg) {
-            qrImg.src =
+            var nextQrUrl =
               'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=' +
               encodeURIComponent(window.location.href);
+            if (loadedQrUrl !== nextQrUrl) {
+              qrImg.src = nextQrUrl;
+              loadedQrUrl = nextQrUrl;
+            }
           }
           qrModal.classList.remove('hidden');
           qrModal.classList.add('flex');
+          document.documentElement.style.overflow = 'hidden';
           document.body.style.overflow = 'hidden';
         }
 
@@ -2004,6 +2257,7 @@
           if (!qrModal) return;
           qrModal.classList.add('hidden');
           qrModal.classList.remove('flex');
+          document.documentElement.style.overflow = '';
           document.body.style.overflow = '';
         }
 
@@ -2043,22 +2297,20 @@
          5. INICIALIZAÇÃO
       --------------------------------------------------------- */
       document.addEventListener('DOMContentLoaded', function () {
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
-        }
-
         var yearEl = document.getElementById('footer-year');
         if (yearEl) {
           yearEl.textContent = new Date().getFullYear();
         }
 
+        initStoreElements();
         setupMenuTabs();
         setupShareAndQr();
         updateStoreStatuses();
 
-        // Atualiza automaticamente a cada minuto (e ao voltar para a aba)
+        // Atualiza automaticamente a cada minuto (e pausa animações em segundo plano)
         setInterval(updateStoreStatuses, 60000);
         document.addEventListener('visibilitychange', function () {
+          document.documentElement.classList.toggle('page-hidden', document.hidden);
           if (!document.hidden) {
             updateStoreStatuses();
           }
