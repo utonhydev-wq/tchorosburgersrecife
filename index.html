@@ -3,11 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Tchoro’s Burger — A 1ª Hamburgueria na Brasa de Cajueiro Seco</title>
+    <title>Tchoro’s Burger — Hamburgueria na Brasa em Cajueiro Seco</title>
     <meta
       name="description"
-      content="Olá! Bem-vindo(a) ao Tchoro’s Burger! Aqui é pediu, pagou e levou! Confira nossas 4 unidades em Cajueiro Seco e Nova Divinéia, horários em tempo real e cardápio completo."
+      content="Hamburgueria na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres. Confira nossas 4 unidades, horários em tempo real e cardápio para retirada no local."
     />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://tchorosburgers.vercel.app/" />
     <meta name="theme-color" content="#0f0f0f" />
 
     <!-- Favicon -->
@@ -25,34 +30,317 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Tchoro’s Burger" />
+    <meta property="og:url" content="https://tchorosburgers.vercel.app/" />
     <meta
       property="og:title"
-      content="Tchoro’s Burger 🔥 A 1ª Hamburgueria na Brasa de Cajueiro Seco"
+      content="Tchoro’s Burger — Hamburgueria na Brasa em Cajueiro Seco"
     />
     <meta
       property="og:description"
-      content="Pediu, pagou e levou! Veja a localização das nossas 4 unidades, confira se estamos abertos agora e explore o cardápio na brasa. 🧡🔥"
+      content="Hamburgueria na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres. Confira nossas 4 unidades, horários em tempo real e cardápio para retirada no local."
     />
     <meta
       property="og:image"
       content="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
     />
-    <meta property="og:image:alt" content="Logo Tchoro’s Burger" />
+    <meta property="og:image:alt" content="Logo oficial do Tchoro’s Burger — Hamburgueria na Brasa" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://tchorosburgers.vercel.app/" />
     <meta
       name="twitter:title"
-      content="Tchoro’s Burger 🔥 A 1ª Hamburgueria na Brasa de Cajueiro Seco"
+      content="Tchoro’s Burger — Hamburgueria na Brasa em Cajueiro Seco"
     />
     <meta
       name="twitter:description"
-      content="Pediu, pagou e levou! Localização das 4 unidades, status em tempo real e cardápio completo para retirada no local."
+      content="Hamburgueria na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres. Confira nossas 4 unidades, horários em tempo real e cardápio para retirada no local."
     />
     <meta
       name="twitter:image"
       content="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
     />
+
+    <!-- Dados Estruturados Schema.org (SEO Local — Hamburgueria & Cardápio) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tchorosburgers.vercel.app/#website",
+            "url": "https://tchorosburgers.vercel.app/",
+            "name": "Tchoro’s Burger",
+            "alternateName": "Tchoro's Burgers",
+            "inLanguage": "pt-BR",
+            "description": "Hamburgueria na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres. Confira nossas 4 unidades, horários em tempo real e cardápio para retirada no local."
+          },
+          {
+            "@type": "FastFoodRestaurant",
+            "@id": "https://tchorosburgers.vercel.app/#organization",
+            "name": "Tchoro’s Burger",
+            "alternateName": "Tchoro's Burgers",
+            "url": "https://tchorosburgers.vercel.app/",
+            "logo": "https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png",
+            "image": "https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png",
+            "description": "A 1ª Hamburgueria na Brasa de Cajueiro Seco. Pediu, pagou e levou! Pedidos e retirada diretamente no balcão.",
+            "servesCuisine": [
+              "Hambúrguer Artesanal na Brasa",
+              "Hot Dog",
+              "Batata Frita e Porções",
+              "Espetinhos"
+            ],
+            "priceRange": "$",
+            "acceptsReservations": false,
+            "sameAs": [
+              "https://www.instagram.com/tchorosburgers_recife"
+            ],
+            "hasMenu": {
+              "@id": "https://tchorosburgers.vercel.app/#cardapio"
+            },
+            "subOrganization": [
+              { "@id": "https://tchorosburgers.vercel.app/#loja1" },
+              { "@id": "https://tchorosburgers.vercel.app/#loja2" },
+              { "@id": "https://tchorosburgers.vercel.app/#loja3" },
+              { "@id": "https://tchorosburgers.vercel.app/#loja4" }
+            ]
+          },
+          {
+            "@type": "FastFoodRestaurant",
+            "@id": "https://tchorosburgers.vercel.app/#loja1",
+            "name": "Tchoro’s Burger — Loja 1 (Cajueiro Seco)",
+            "url": "https://tchorosburgers.vercel.app/",
+            "image": "https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png",
+            "servesCuisine": "Hambúrguer Artesanal na Brasa",
+            "priceRange": "$",
+            "acceptsReservations": false,
+            "hasMap": "https://maps.app.goo.gl/fw4QEdniSHUpZb3t6",
+            "parentOrganization": {
+              "@id": "https://tchorosburgers.vercel.app/#organization"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Praça de Cajueiro Seco, em frente ao Leve Mais",
+              "addressLocality": "Cajueiro Seco",
+              "addressRegion": "PE",
+              "addressCountry": "BR"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "18:00",
+                "closes": "00:00"
+              }
+            ],
+            "hasMenu": {
+              "@id": "https://tchorosburgers.vercel.app/#cardapio"
+            }
+          },
+          {
+            "@type": "FastFoodRestaurant",
+            "@id": "https://tchorosburgers.vercel.app/#loja2",
+            "name": "Tchoro’s Burger — Loja 2 (Nova Divinéia - Canal)",
+            "url": "https://tchorosburgers.vercel.app/",
+            "image": "https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png",
+            "servesCuisine": "Hambúrguer Artesanal na Brasa",
+            "priceRange": "$",
+            "acceptsReservations": false,
+            "hasMap": "https://maps.app.goo.gl/rJJm7aXWDivH3CCv7",
+            "parentOrganization": {
+              "@id": "https://tchorosburgers.vercel.app/#organization"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rua Nova Divinéia, 227",
+              "addressLocality": "Nova Divinéia",
+              "addressRegion": "PE",
+              "addressCountry": "BR"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "18:00",
+                "closes": "00:00"
+              }
+            ],
+            "hasMenu": {
+              "@id": "https://tchorosburgers.vercel.app/#cardapio"
+            }
+          },
+          {
+            "@type": "FastFoodRestaurant",
+            "@id": "https://tchorosburgers.vercel.app/#loja3",
+            "name": "Tchoro’s Burger — Loja 3 (Praça de Nova Divinéia)",
+            "url": "https://tchorosburgers.vercel.app/",
+            "image": "https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png",
+            "servesCuisine": "Hambúrguer Artesanal na Brasa",
+            "priceRange": "$",
+            "acceptsReservations": false,
+            "hasMap": "https://maps.app.goo.gl/u9Bmorizg9qujyfM7",
+            "parentOrganization": {
+              "@id": "https://tchorosburgers.vercel.app/#organization"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Praça de Nova Divinéia",
+              "addressLocality": "Nova Divinéia",
+              "addressRegion": "PE",
+              "addressCountry": "BR"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ],
+            "hasMenu": {
+              "@id": "https://tchorosburgers.vercel.app/#cardapio"
+            }
+          },
+          {
+            "@type": "FastFoodRestaurant",
+            "@id": "https://tchorosburgers.vercel.app/#loja4",
+            "name": "Tchoro’s Burger — Loja 4 ((Vila) Prazeres)",
+            "url": "https://tchorosburgers.vercel.app/",
+            "image": "https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png",
+            "servesCuisine": "Hambúrguer Artesanal na Brasa",
+            "priceRange": "$",
+            "acceptsReservations": false,
+            "hasMap": "https://maps.app.goo.gl/ULRNtcQGoqSBEphU6?g_st=ac",
+            "parentOrganization": {
+              "@id": "https://tchorosburgers.vercel.app/#organization"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Vila Prazeres",
+              "addressLocality": "Prazeres",
+              "addressRegion": "PE",
+              "addressCountry": "BR"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "18:00",
+                "closes": "00:00"
+              }
+            ],
+            "hasMenu": {
+              "@id": "https://tchorosburgers.vercel.app/#cardapio"
+            }
+          },
+          {
+            "@type": "Menu",
+            "@id": "https://tchorosburgers.vercel.app/#cardapio",
+            "name": "Cardápio Tchoro’s Burger",
+            "url": "https://tchorosburgers.vercel.app/#cardapio-section",
+            "inLanguage": "pt-BR",
+            "hasMenuSection": [
+              {
+                "@type": "MenuSection",
+                "name": "Hambúrgueres Artesanais",
+                "description": "Feito na churrasqueira",
+                "hasMenuItem": [
+                  { "@type": "MenuItem", "name": "Tchoros X-Burger", "description": "Pão, burger, maionese e mussarela", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoros X-Salada", "description": "Pão, burger, maionese, mussarela, alface e tomate", "offers": { "@type": "Offer", "price": "12.50", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoros X-Bacon", "description": "Pão, burger, maionese, mussarela, bacon, alface e tomate", "offers": { "@type": "Offer", "price": "15.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoro’s X Calabresa", "description": "Pão, maionese, hambúrguer, queijo, alface, tomate e calabresa grelhada", "offers": { "@type": "Offer", "price": "15.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoros Burger Tradicional", "description": "Pão, burger, maionese, mussarela, cheddar, bacon, cebola roxa, picles, tomate e alface", "offers": { "@type": "Offer", "price": "17.50", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoros Burger Croks Crispy", "description": "Pão, burger, maionese, mussarela, cheddar, bacon, picles, tomate, alface e crispy", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoros Burger Caramelizado", "description": "Pão, burger, maionese, mussarela, cheddar, bacon, picles, tomate, alface e cebola caramelizada", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoro’s Doce de Leite", "description": "Pão, burger, maionese, queijos, doce de leite e bacon", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoro’s Romeu e Julieta", "description": "Pão, maionese, hambúrguer, queijos, goiabada e cream cheese", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoro’s Especial", "description": "Carne desfiada, pão, maionese, hambúrguer, queijos e catupiry", "offers": { "@type": "Offer", "price": "25.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoros Burger Furioso", "description": "Pão, burger, linguiça apimentada, geleia de pimenta, maionese, mussarela, cheddar, bacon, cebola roxa, picles, tomate e alface", "offers": { "@type": "Offer", "price": "25.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoros Burger Duplo Cheddar", "description": "Pão, 2 burgers, maionese, mussarela, cheddar, bacon, cebola roxa, picles, tomate e alface", "offers": { "@type": "Offer", "price": "25.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Tchoros Burger Belga", "description": "Pão, burger, maionese, mussarela, cheddar, bacon, linguiça toscana, cebola roxa, picles, tomate, alface e 2 anéis de cebola", "offers": { "@type": "Offer", "price": "28.00", "priceCurrency": "BRL" } }
+                ]
+              },
+              {
+                "@type": "MenuSection",
+                "name": "Monte seu Hot Dog",
+                "description": "Caprichado do seu jeito",
+                "hasMenuItem": [
+                  { "@type": "MenuItem", "name": "Hot Dog Completo", "description": "1 pão, 1 salsicha + acompanhamentos à vontade, até onde couber no pão!", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } }
+                ]
+              },
+              {
+                "@type": "MenuSection",
+                "name": "Batata Frita & Porções",
+                "description": "Crocantes e quentinhas",
+                "hasMenuItem": [
+                  { "@type": "MenuItem", "name": "Batata Frita Simples (Pequena)", "description": "Porção crocante na medida certa", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Batata Frita Simples (Grande)", "description": "Porção crocante na medida certa", "offers": { "@type": "Offer", "price": "20.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Batata Frita com Cheddar e Bacon (Pequena)", "description": "Batata crocante coberta com cheddar cremoso e bacon", "offers": { "@type": "Offer", "price": "15.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Batata Frita com Cheddar e Bacon (Grande)", "description": "Batata crocante coberta com cheddar cremoso e bacon", "offers": { "@type": "Offer", "price": "25.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Cebola Empanada (Pequena)", "description": "Anéis de cebola empanados e dourados", "offers": { "@type": "Offer", "price": "15.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Cebola Empanada (Grande)", "description": "Anéis de cebola empanados e dourados", "offers": { "@type": "Offer", "price": "25.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Adicionais (Turbine sua batata)", "description": "Cheddar, Cream Cheese, Catupiry ou Bacon", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Potinho de Maionese", "description": "Maionese especial da casa", "offers": { "@type": "Offer", "price": "2.50", "priceCurrency": "BRL" } }
+                ]
+              },
+              {
+                "@type": "MenuSection",
+                "name": "Espetinhos",
+                "description": "Todos por R$ 10,00 cada",
+                "hasMenuItem": [
+                  { "@type": "MenuItem", "name": "Espetinho de Carne", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Espetinho de Coração", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Espetinho de Carne de Sol com Queijo", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Espetinho de Carne com Bacon", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Espetinho de Frango", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Espetinho de Frango com Queijo", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Espetinho de Frango com Bacon", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Espetinho de Salsichão", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } }
+                ]
+              },
+              {
+                "@type": "MenuSection",
+                "name": "Bebidas",
+                "description": "Bem geladas para acompanhar",
+                "hasMenuItem": [
+                  { "@type": "MenuItem", "name": "Água", "offers": { "@type": "Offer", "price": "3.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Refrigerante Lata", "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "BRL" } },
+                  { "@type": "MenuItem", "name": "Guaraná Antarctica 1 Litro", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "BRL" } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    </script>
 
     <!-- Preconnect & Preload de recursos críticos -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -731,7 +1019,7 @@
             <img
               id="brand-logo-img"
               src="https://i.postimg.cc/FRsKkQfc/tchoros-burger-logo.png"
-              alt="Logo Tchoro’s Burger"
+              alt="Logo oficial do Tchoro’s Burger — Hamburgueria na Brasa"
               width="128"
               height="128"
               loading="eager"
