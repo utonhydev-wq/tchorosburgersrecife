@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Tchoro’s Burger — Hamburgueria na Brasa em Cajueiro Seco</title>
+    <title>Tchoro’s Burger — Hamburgueria Artesanal na Brasa em PE</title>
     <meta
       name="description"
-      content="Hamburgueria na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres. Confira nossas 4 unidades, horários em tempo real e cardápio para retirada no local."
+      content="Hamburgueria artesanal na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres (PE). Confira as 4 lojas do Tchoro’s Burger, horários e cardápio para retirada."
     />
     <meta
       name="robots"
@@ -33,11 +33,11 @@
     <meta property="og:url" content="https://tchorosburgersrecife.vercel.app/" />
     <meta
       property="og:title"
-      content="Tchoro’s Burger — Hamburgueria na Brasa em Cajueiro Seco"
+      content="Tchoro’s Burger — Hamburgueria Artesanal na Brasa em PE"
     />
     <meta
       property="og:description"
-      content="Hamburgueria na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres. Confira nossas 4 unidades, horários em tempo real e cardápio para retirada no local."
+      content="Hamburgueria artesanal na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres (PE). Confira as 4 lojas do Tchoro’s Burger, horários e cardápio para retirada."
     />
     <meta
       property="og:image"
@@ -50,11 +50,11 @@
     <meta name="twitter:url" content="https://tchorosburgersrecife.vercel.app/" />
     <meta
       name="twitter:title"
-      content="Tchoro’s Burger — Hamburgueria na Brasa em Cajueiro Seco"
+      content="Tchoro’s Burger — Hamburgueria Artesanal na Brasa em PE"
     />
     <meta
       name="twitter:description"
-      content="Hamburgueria na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres. Confira nossas 4 unidades, horários em tempo real e cardápio para retirada no local."
+      content="Hamburgueria artesanal na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres (PE). Confira as 4 lojas do Tchoro’s Burger, horários e cardápio para retirada."
     />
     <meta
       name="twitter:image"
@@ -73,7 +73,7 @@
             "name": "Tchoro’s Burger",
             "alternateName": "Tchoro's Burgers",
             "inLanguage": "pt-BR",
-            "description": "Hamburgueria na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres. Confira nossas 4 unidades, horários em tempo real e cardápio para retirada no local."
+            "description": "Hamburgueria artesanal na brasa em Cajueiro Seco, Nova Divinéia e Vila Prazeres (PE). Confira as 4 lojas do Tchoro’s Burger, horários e cardápio para retirada."
           },
           {
             "@type": "FastFoodRestaurant",
@@ -1366,7 +1366,16 @@
               id="menu-container"
               class="min-w-0 flex-1 space-y-5 sm:space-y-6"
               role="tabpanel"
-            ></div>
+            >
+              <noscript>
+                <div class="space-y-4 rounded-2xl border border-white/10 bg-charcoal-900 p-4 text-sm text-zinc-200">
+                  <h3>Hambúrgueres Artesanais na Brasa</h3>
+                  <p>Tchoros X-Burger (R$ 10,00) · Tchoros X-Salada (R$ 12,50) · Tchoros X-Bacon (R$ 15,00) · Tchoro’s X Calabresa (R$ 15,00) · Tchoros Burger Tradicional (R$ 17,50) · Croks Crispy, Caramelizado, Doce de Leite, Romeu e Julieta (R$ 20,00) · Especial, Furioso, Duplo Cheddar (R$ 25,00) · Belga (R$ 28,00).</p>
+                  <h3>Hot Dog, Porções, Espetinhos e Bebidas</h3>
+                  <p>Hot Dog Completo (R$ 10,00) · Batata Frita Simples (R$ 10,00 / R$ 20,00) · Batata com Cheddar e Bacon (R$ 15,00 / R$ 25,00) · Cebola Empanada (R$ 15,00 / R$ 25,00) · Espetinhos na brasa (R$ 10,00) · Água (R$ 3,00) · Refrigerante Lata (R$ 6,00) · Guaraná Antarctica 1L (R$ 10,00).</p>
+                </div>
+              </noscript>
+            </div>
 
             <!-- Barra Vertical de Categorias Fixa (Sticky) no Canto Direito -->
             <div
@@ -2584,7 +2593,7 @@
       /* ---------------------------------------------------------
          5. INICIALIZAÇÃO
       --------------------------------------------------------- */
-      document.addEventListener('DOMContentLoaded', function () {
+      function initTchorosApp() {
         var yearEl = document.getElementById('footer-year');
         if (yearEl) {
           yearEl.textContent = new Date().getFullYear();
@@ -2603,7 +2612,13 @@
             updateStoreStatuses();
           }
         });
-      });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTchorosApp);
+      } else {
+        initTchorosApp();
+      }
     </script>
   </body>
 </html>

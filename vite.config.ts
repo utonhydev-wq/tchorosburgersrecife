@@ -27,6 +27,80 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'generate-sitemap',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const siteUrl = 'https://tchorosburgersrecife.vercel.app';
+          const rootDir = __dirname;
+          const publicDir = path.resolve(rootDir, 'public');
+          const distDir = path.resolve(rootDir, 'dist');
+
+          const formatDate = (date: Date): string => date.toISOString().slice(0, 10);
+          const entries: Array<{loc: string; lastmod: string; changefreq: string; priority: string}> = [];
+
+          const indexHtmlPath = path.resolve(rootDir, 'index.html');
+          if (fs.existsSync(indexHtmlPath)) {
+            entries.push({
+              loc: `${siteUrl}/`,
+              lastmod: formatDate(fs.statSync(indexHtmlPath).mtime),
+              changefreq: 'weekly',
+              priority: '1.0',
+            });
+          }
+
+          if (fs.existsSync(publicDir)) {
+            const walkPublicHtml = (dir: string, relPrefix: string): void => {
+              for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+                if (entry.name === 'assets' && relPrefix === '') continue;
+                const fullPath = path.join(dir, entry.name);
+                const relPath = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+                if (entry.isDirectory()) {
+                  walkPublicHtml(fullPath, relPath);
+                } else if (
+                  entry.isFile() &&
+                  entry.name.endsWith('.html') &&
+                  !/^google[a-f0-9]+\.html$/i.test(entry.name) &&
+                  entry.name !== '404.html' &&
+                  entry.name !== 'index.html'
+                ) {
+                  entries.push({
+                    loc: `${siteUrl}/${relPath}`,
+                    lastmod: formatDate(fs.statSync(fullPath).mtime),
+                    changefreq: 'monthly',
+                    priority: '0.8',
+                  });
+                }
+              }
+            };
+            walkPublicHtml(publicDir, '');
+          }
+
+          const xml =
+            '<?xml version="1.0" encoding="UTF-8"?>\n' +
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+            entries
+              .map(
+                (item) =>
+                  '  <url>\n' +
+                  `    <loc>${item.loc}</loc>\n` +
+                  `    <lastmod>${item.lastmod}</lastmod>\n` +
+                  `    <changefreq>${item.changefreq}</changefreq>\n` +
+                  `    <priority>${item.priority}</priority>\n` +
+                  '  </url>',
+              )
+              .join('\n') +
+            '\n</urlset>\n';
+
+          fs.writeFileSync(path.resolve(publicDir, 'sitemap.xml'), xml, 'utf8');
+          if (fs.existsSync(distDir)) {
+            fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), xml, 'utf8');
+          }
+        },
+      },
     ],
     resolve: {
       alias: {
