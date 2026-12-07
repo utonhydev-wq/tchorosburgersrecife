@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tchorosburgers.vercel.app/sitemap.xml
+Sitemap: https://tchorosburgersrecife.vercel.app/sitemap.xml
